@@ -8,12 +8,19 @@
 
   <ItemGroup>
     <Folder Include="Config\" />
-    <Folder Include="Services\" />
+    <Folder Include="Controllers\JSON\" />
+    <Folder Include="Controllers\MessagePack\NFCe\" />
+    <Folder Include="Interfaces\" />
+    <Folder Include="Services\Config\ViewModels\Shared\" />
+    <Folder Include="Services\Config\ViewModels\Output\" />
+    <Folder Include="Services\NFCe\" />
+    <Folder Include="Services\NFe\MessagePack\" />
     <Folder Include="ViewModels\Inputs\" />
     <Folder Include="ViewModels\Outputs\" />
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="MessagePack.AspNetCoreMvcFormatter" Version="2.4.59" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
   </ItemGroup>
 
