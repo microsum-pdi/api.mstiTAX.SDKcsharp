@@ -1,0 +1,26 @@
+﻿namespace api.mstiTAX.SDK.csharp.Services.Shared.ViewModels.Input
+{
+    public class AplicarRegrasFiscaisRespostaVM
+    {
+        
+        /// <summary> 
+        /// Lista de regras fiscais que foram aplicadas aos itens da operação fiscal
+        /// <para></para> 
+        /// Exemplo:
+        /// "63593c907c043fcfc8fd4bbc - MSTI-Alíquota padrão do ICMS de: GO para: GO (1, 2, 3, 4, 5)"
+        /// <para></para> 
+        /// 
+        /// <para>63593c907c043fcfc8fd4bbc                      - Id da regra</para> 
+        /// <para>MSTI-Alíquota padrão do ICMS de: GO para: GO  - Descrição da regra</para> 
+        /// <para>(1, 2, 3, 4, 5)                               - Itens nos quais a regra foi aplicada</para> 
+        /// </summary> 
+        public List<string> RegrasAplicadasAosItens { get; set; }
+
+        /// <summary>
+        /// Lista de regras fiscais que foram aplicadas a operação fiscal (cabeçalho ou rodapé). Fora da região de detalhes (itens)
+        /// </summary>
+        public List<string> RegrasAplicadasGlobalmente { get; set; }
+
+        public OperacaoFiscalVM OperacaoFiscal { get; set; }
+    }
+}

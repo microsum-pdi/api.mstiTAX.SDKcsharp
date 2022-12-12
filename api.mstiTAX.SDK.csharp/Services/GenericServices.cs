@@ -1,5 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Extensions;
 using api.mstiTAX.SDK.csharp.Services.Config;
+using MessagePack;
 using Microsoft.Extensions.DependencyInjection;
 using Newtonsoft.Json;
 using System;
@@ -28,14 +29,13 @@ namespace api.mstiTAX.SDK.csharp.Services
             httpClient = HttpClientFactory.CreateClient();
         }
 
-        protected async Task<HttpResponseMessage> ExecutePut<T>(T dados, string url)
+        protected async Task<HttpResponseMessage> ExecutaPut<T>(T dados, string url)
         {
             var request = new HttpRequestMessage(new HttpMethod("PUT"), url);
 
             request.Headers.TryAddWithoutValidation("x-api-key", ConfigAmbienteSDKServices.configAmbienteSDK.Token);
-
-            request.Content = new StringContent(JsonConvert.SerializeObject(dados));
-            request.Content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/json");
+            request.Content = new ByteArrayContent(MessagePackSerializer.Serialize(dados));
+            request.Content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/x-msgpack");
 
             HttpResponseMessage response = await httpClient.SendAsync(request);
             return response;
@@ -47,9 +47,8 @@ namespace api.mstiTAX.SDK.csharp.Services
             var request = new HttpRequestMessage(new HttpMethod("POST"), url);
 
             request.Headers.TryAddWithoutValidation("x-api-key", ConfigAmbienteSDKServices.configAmbienteSDK.Token);
-
-            request.Content = new StringContent(JsonConvert.SerializeObject(dados));
-            request.Content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/json");
+            request.Content = new ByteArrayContent(MessagePackSerializer.Serialize(dados));
+            request.Content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/x-msgpack");
 
             HttpResponseMessage response = await httpClient.SendAsync(request);
             return response;
@@ -58,17 +57,17 @@ namespace api.mstiTAX.SDK.csharp.Services
         protected async Task<HttpResponseMessage> ExecutaGet(string url)
         {
             httpClient.DefaultRequestHeaders.Accept.Clear();
-            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/x-msgpack"));
             httpClient.AddXApiKey(ConfigAmbienteSDKServices.configAmbienteSDK.Token);
 
             HttpResponseMessage response = await httpClient.GetAsync(url);
             return response;
         }
 
-        protected async Task<HttpResponseMessage> ExecutaDelete<T>(string url)
+        protected async Task<HttpResponseMessage> ExecutaDelete(string url)
         {
             httpClient.DefaultRequestHeaders.Accept.Clear();
-            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/x-msgpack"));
             httpClient.AddXApiKey(ConfigAmbienteSDKServices.configAmbienteSDK.Token);
 
             HttpResponseMessage response = await httpClient.DeleteAsync(url);

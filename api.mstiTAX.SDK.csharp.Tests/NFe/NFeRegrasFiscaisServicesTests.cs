@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace api.mstiTAX.SDK.csharp.Controllers.MessagePack.NFe
+namespace api.mstiTAX.SDK.csharp.Tests.NFe
 {
-    public class NFeImpostosController
+    public class NFeRegrasFiscaisServicesTests
     {
 
     }
