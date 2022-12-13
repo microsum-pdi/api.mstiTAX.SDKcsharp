@@ -247,66 +247,66 @@ namespace api.mstiTAX.SDK.csharp.Services.Shared.ViewModels.Input
 
         [JsonProperty(Order = 3)]
         public ImpostoVM Imposto { get; set; }
+    }
 
-        public struct ImpostoVM
-        {
-            /// <summary> 
-            /// Informações do ICMS da Operação própria e ST
-            ///             
-            /// Tipos de retornos possíveis para emitente do Regime Normal: 
-            /// 
-            /// <para>ICMS00 - Tributada integralmente</para> 
-            /// <para>ICMS10 - Tributada e com cobrança do ICMS por substituição tributária</para> 
-            /// <para>ICMS20 - Tributação com redução de base de cálculo</para> 
-            /// <para>ICMS30 - Tributação Isenta ou não tributada e com cobrança do ICMS por substituição tributária</para> 
-            /// <para>ICMS40 - Tributação Isenta, Não tributada ou Suspensão</para> 
-            /// <para>ICMS51 - Tributação com Diferimento (a exigência do preenchimento das informações do ICMS diferido fica a critério de cada UF)</para> 
-            /// <para>ICMS60 - Tributação ICMS cobrado anteriormente por substituição tributária</para> 
-            /// <para>ICMS70 - Tributação ICMS com redução de base de cálculo e cobrança do ICMS por substituição tributária</para> 
-            /// <para>ICMS90 - Tributação ICMS: Outros</para> 
-            /// 
-            /// Tipos de retornos possíveis para emitente do Simples Nacional: 
-            /// 
-            /// <para>ICMSSN101 - Tributação ICMS pelo Simples Nacional, CSOSN=101</para> 
-            /// <para>ICMSSN102 - Tributação ICMS pelo Simples Nacional, CSOSN=102, 103, 300 ou 400</para> 
-            /// <para>ICMSSN201 - Tributação ICMS pelo Simples Nacional, CSOSN=201</para> 
-            /// <para>ICMSSN202 - Tributação ICMS pelo Simples Nacional, CSOSN=202 ou 203</para> 
-            /// <para>ICMSSN500 - Tributação ICMS pelo Simples Nacional, CSOSN=500</para> 
-            /// <para>ICMSSN900 - Tributação ICMS pelo Simples Nacional, CSOSN=900</para>             
-            /// </summary> 
-            public dynamic ICMS { get; set; }
+    public class ImpostoVM
+    {
+        /// <summary> 
+        /// Informações do ICMS da Operação própria e ST
+        ///             
+        /// Tipos de retornos possíveis para emitente do Regime Normal: 
+        /// 
+        /// <para>ICMS00 - Tributada integralmente</para> 
+        /// <para>ICMS10 - Tributada e com cobrança do ICMS por substituição tributária</para> 
+        /// <para>ICMS20 - Tributação com redução de base de cálculo</para> 
+        /// <para>ICMS30 - Tributação Isenta ou não tributada e com cobrança do ICMS por substituição tributária</para> 
+        /// <para>ICMS40 - Tributação Isenta, Não tributada ou Suspensão</para> 
+        /// <para>ICMS51 - Tributação com Diferimento (a exigência do preenchimento das informações do ICMS diferido fica a critério de cada UF)</para> 
+        /// <para>ICMS60 - Tributação ICMS cobrado anteriormente por substituição tributária</para> 
+        /// <para>ICMS70 - Tributação ICMS com redução de base de cálculo e cobrança do ICMS por substituição tributária</para> 
+        /// <para>ICMS90 - Tributação ICMS: Outros</para> 
+        /// 
+        /// Tipos de retornos possíveis para emitente do Simples Nacional: 
+        /// 
+        /// <para>ICMSSN101 - Tributação ICMS pelo Simples Nacional, CSOSN=101</para> 
+        /// <para>ICMSSN102 - Tributação ICMS pelo Simples Nacional, CSOSN=102, 103, 300 ou 400</para> 
+        /// <para>ICMSSN201 - Tributação ICMS pelo Simples Nacional, CSOSN=201</para> 
+        /// <para>ICMSSN202 - Tributação ICMS pelo Simples Nacional, CSOSN=202 ou 203</para> 
+        /// <para>ICMSSN500 - Tributação ICMS pelo Simples Nacional, CSOSN=500</para> 
+        /// <para>ICMSSN900 - Tributação ICMS pelo Simples Nacional, CSOSN=900</para>             
+        /// </summary> 
+        public dynamic ICMS { get; set; }
 
-            /// <summary>
-            /// Imposto sobre Produtos Industrializados
-            /// </summary>
-            public dynamic IPI { get; set; }
+        /// <summary>
+        /// Imposto sobre Produtos Industrializados
+        /// </summary>
+        public dynamic IPI { get; set; }
 
-            /// <summary>
-            /// Grupo Imposto de Importação
-            /// </summary>
-            public dynamic II { get; set; }
+        /// <summary>
+        /// Grupo Imposto de Importação
+        /// </summary>
+        public dynamic II { get; set; }
 
-            /// <summary>
-            /// Grupo PIS
-            /// </summary>
-            public dynamic PIS { get; set; }
+        /// <summary>
+        /// Grupo PIS
+        /// </summary>
+        public dynamic PIS { get; set; }
 
-            /// <summary>
-            /// Grupo COFINS
-            /// </summary>
-            public dynamic COFINS { get; set; }
+        /// <summary>
+        /// Grupo COFINS
+        /// </summary>
+        public dynamic COFINS { get; set; }
 
-            /// <summary> 
-            /// Informação do ICMS Interestadual 
-            /// <para></para> 
-            /// <para>Grupo a ser informado nas vendas interestaduais para consumidor final, não contribuinte do ICMS.</para> 
-            /// <para></para> 
-            /// <para>Observação: Este grupo não deve ser utilizado nas operações com veículos automotores novos efetuadas por meio de faturamento direto para o consumidor (Convênio ICMS 51/00), as quais possuem grupo de campos próprio (ICMSPart)</para> 
-            /// </summary> 
-            public dynamic ICMSUFDest { get; set; }
+        /// <summary> 
+        /// Informação do ICMS Interestadual 
+        /// <para></para> 
+        /// <para>Grupo a ser informado nas vendas interestaduais para consumidor final, não contribuinte do ICMS.</para> 
+        /// <para></para> 
+        /// <para>Observação: Este grupo não deve ser utilizado nas operações com veículos automotores novos efetuadas por meio de faturamento direto para o consumidor (Convênio ICMS 51/00), as quais possuem grupo de campos próprio (ICMSPart)</para> 
+        /// </summary> 
+        public dynamic ICMSUFDest { get; set; }
 
-            public VariaveisFiscais VariaveisFiscais { get; set; }
-        }
+        public VariaveisFiscais VariaveisFiscais { get; set; }
     }
 
     /// <summary>
