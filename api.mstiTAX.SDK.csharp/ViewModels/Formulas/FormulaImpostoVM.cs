@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace api.mstiTAX.SDK.csharp.ViewModels
+namespace api.mstiTAX.SDK.csharp.ViewModels.Formulas
 {
     public class FormulaImpostoVM
     {

@@ -2,6 +2,8 @@
 using api.mstiTAX.SDK.csharp.Services.Config;
 using api.mstiTAX.SDK.csharp.Services.Formulas;
 using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
+using api.mstiTAX.SDK.csharp.ViewModels.Formulas;
 
 namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
 {

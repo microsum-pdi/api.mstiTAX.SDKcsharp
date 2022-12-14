@@ -3,6 +3,8 @@ using api.mstiTAX.SDK.csharp.Services.Config;
 using Newtonsoft.Json;
 using api.mstiTAX.SDK.csharp.Services.NFe;
 using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Shared;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFe
 {

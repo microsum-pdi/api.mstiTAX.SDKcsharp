@@ -1,9 +1,10 @@
 ﻿using api.mstiTAX.SDK.csharp.Services.Config;
-using AutoMapper;
 using api.mstiTAX.SDK.csharp.Services.NFe;
 using Newtonsoft.Json;
 using api.mstiTAX.SDK.csharp.Enums;
 using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Shared;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFe
 {
@@ -113,7 +114,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         public async Task DuplicarRegra()
         {
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Duplicar("635adf2da3661db7936103b2");
+            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Duplicar("6399c4578259a07b725660cd");
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
@@ -130,7 +131,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         public async Task DeletaRegra()
         {
 
-            ResultVM<string> regraPack = await nFeRegrasFiscaisServices.Delete("635adf2da3661db7936103b2");
+            ResultVM<string> regraPack = await nFeRegrasFiscaisServices.Delete("6399c4508259a07b725660cc");
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
@@ -138,7 +139,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         public async Task RetornaRegraPorId()
         {
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetById("6399c4508259a07b725660cc");
+            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetById("6399c4438259a07b725660cb");
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 

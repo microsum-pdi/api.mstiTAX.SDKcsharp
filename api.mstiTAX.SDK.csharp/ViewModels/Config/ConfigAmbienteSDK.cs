@@ -1,4 +1,4 @@
-﻿namespace api.mstiTAX.SDK.csharp.ViewModels
+﻿namespace api.mstiTAX.SDK.csharp.ViewModels.Config
 {
     public class ConfigAmbienteSDK
     {

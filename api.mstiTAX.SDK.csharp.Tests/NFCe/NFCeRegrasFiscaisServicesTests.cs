@@ -3,6 +3,8 @@ using api.mstiTAX.SDK.csharp.Services.NFCe;
 using api.mstiTAX.SDK.csharp.Enums;
 using Newtonsoft.Json;
 using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Shared;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFCe
 {
@@ -117,7 +119,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
         public async Task DeletaRegra()
         {
 
-            ResultVM<string> regraPack = await nFCeRegrasFiscaisServices.Delete("6399bfce8259a07b72565dc4");
+            ResultVM<string> regraPack = await nFCeRegrasFiscaisServices.Delete("6399c2748259a07b72565dc7");
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 

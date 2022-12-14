@@ -2,6 +2,7 @@
 using api.mstiTAX.SDK.csharp.Extensions;
 using api.mstiTAX.SDK.csharp.Services.Config;
 using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 

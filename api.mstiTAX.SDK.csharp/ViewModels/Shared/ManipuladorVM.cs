@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
 
-namespace api.mstiTAX.SDK.csharp.ViewModels
+namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
     public class ManipuladorVM
     {
