@@ -1,7 +1,7 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using Newtonsoft.Json;
 
-namespace api.mstiTAX.SDKcsharp.ViewModels
+namespace api.mstiTAX.SDK.csharp.ViewModels
 {
     /// <summary>
     /// Classe base para os retornos 

@@ -1,24 +1,19 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using api.mstiTAX.SDK.csharp.Services.Config;
-using api.mstiTAX.SDK.csharp.Services.Config.ViewModels.Input;
 using api.mstiTAX.SDK.csharp.Services.Formulas;
-using api.mstiTAX.SDK.csharp.Services.Formulas.ViewModels.Input;
 using api.mstiTAX.SDK.csharp.ViewModels;
-using api.mstiTAX.SDKcsharp.ViewModels;
-using AutoMapper;
 
 namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
 {
     public class FormulasImpostosServicesTests
     {
         private FormulasImpostosServices formulasServices;
-        private readonly IMapper _mapper;
 
         public  FormulasImpostosServicesTests()
         {
             _ =  ConfigAmbienteSDKServices.ConfiguraAmbiente(
                 new ConfigAmbienteSDK("E4696408AE3810EE66C261AAD9C47B4EC27037186A693665B724518908986853", "https://localhost:5001"));
-            formulasServices = new FormulasImpostosServices(_mapper);
+            formulasServices = new();
         }
 
         [Fact]

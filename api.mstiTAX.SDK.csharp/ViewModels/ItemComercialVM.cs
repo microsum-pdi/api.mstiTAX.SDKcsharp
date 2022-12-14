@@ -1,6 +1,6 @@
 ﻿using Newtonsoft.Json;
 
-namespace api.mstiTAX.SDK.csharp.Services.Shared.ViewModels.Input
+namespace api.mstiTAX.SDK.csharp.ViewModels
 {
     public class ItemComercialVM
     {

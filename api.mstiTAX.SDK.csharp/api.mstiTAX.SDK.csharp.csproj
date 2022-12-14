@@ -19,11 +19,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Services\Config\ViewModels\Shared\" />
-    <Folder Include="Services\Config\ViewModels\Output\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <PackageReference Include="AutoMapper" Version="11.0.1" />
     <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="11.0.0" />
     <PackageReference Include="MessagePack.AspNetCoreMvcFormatter" Version="2.4.59" />

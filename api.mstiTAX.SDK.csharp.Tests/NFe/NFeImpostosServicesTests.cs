@@ -1,26 +1,20 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
-using api.mstiTAX.SDK.csharp.Services.Config.ViewModels.Input;
 using api.mstiTAX.SDK.csharp.Services.Config;
-using api.mstiTAX.SDK.csharp.Services.Shared.ViewModels.Input;
-using api.mstiTAX.SDKcsharp.ViewModels;
-using AutoMapper;
 using Newtonsoft.Json;
 using api.mstiTAX.SDK.csharp.Services.NFe;
-using System.Drawing;
-using System.IO;
+using api.mstiTAX.SDK.csharp.ViewModels;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFe
 {
     public class NFeImpostosServicesTests
     {
         private NFeImpostosServices nFeImpostosServices;
-        private readonly IMapper _mapper;
 
         public NFeImpostosServicesTests()
         {
             _ = ConfigAmbienteSDKServices.ConfiguraAmbiente(
                new ConfigAmbienteSDK("E4696408AE3810EE66C261AAD9C47B4EC27037186A693665B724518908986853", "https://localhost:5001"));
-            nFeImpostosServices = new NFeImpostosServices(_mapper);
+            nFeImpostosServices = new();
         }
 
         public static OperacaoComercialVM GetData()

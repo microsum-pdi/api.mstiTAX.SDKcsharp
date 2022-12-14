@@ -1,32 +1,21 @@
-﻿using api.mstiTAX.SDK.csharp.Services.Config.ViewModels.Input;
-using api.mstiTAX.SDK.csharp.Services.Config;
-using api.mstiTAX.SDK.csharp.Services.NFCe;
+﻿using api.mstiTAX.SDK.csharp.Services.Config;
 using AutoMapper;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using api.mstiTAX.SDK.csharp.Services.NFe;
-using api.mstiTAX.SDKcsharp.ViewModels;
-using api.mstiTAX.SDK.csharp.Services.Shared.ViewModels.Input;
 using Newtonsoft.Json;
 using api.mstiTAX.SDK.csharp.Enums;
-using api.mstiTAX.SDK.csharp.Services.Shared.ViewModels.Output;
-using System.Drawing;
+using api.mstiTAX.SDK.csharp.ViewModels;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFe
 {
     public class NFeRegrasFiscaisServicesTests
     {
         private NFeRegrasFiscaisServices nFeRegrasFiscaisServices;
-        private readonly IMapper _mapper;
 
         public NFeRegrasFiscaisServicesTests()
         {
             _ = ConfigAmbienteSDKServices.ConfiguraAmbiente(
               new ConfigAmbienteSDK("E4696408AE3810EE66C261AAD9C47B4EC27037186A693665B724518908986853", "https://localhost:5001"));
-            nFeRegrasFiscaisServices = new NFeRegrasFiscaisServices(_mapper);
+            nFeRegrasFiscaisServices = new();
         }
 
         public static RegraFiscalVM GetData()
@@ -124,7 +113,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         public async Task DuplicarRegra()
         {
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Duplicar("6393986907097f11aaf54f67");
+            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Duplicar("635adf2da3661db7936103b2");
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
@@ -149,7 +138,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         public async Task RetornaRegraPorId()
         {
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetById("6393986907097f11aaf54f69");
+            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetById("6399c4508259a07b725660cc");
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 

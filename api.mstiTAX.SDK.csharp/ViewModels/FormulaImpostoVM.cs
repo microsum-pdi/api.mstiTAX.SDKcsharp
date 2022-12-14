@@ -1,29 +1,28 @@
-﻿using MessagePack;
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace api.mstiTAX.SDK.csharp.Services.Formulas.ViewModels.Input
+namespace api.mstiTAX.SDK.csharp.ViewModels
 {
-    [MessagePackObject]
-    public class FormulaImpostoMP
+    public class FormulaImpostoVM
     {
 
-        [Key(0)]
+        [JsonProperty(Order = 1)]
         public string Id { get; set; }
 
-        [Key(1)]
+        [JsonProperty(Order = 2)]
         public string Nome { get; set; }
 
-        [Key(2)]
         public string Padrao { get; set; }
 
-        [Key(3)]
+        [JsonProperty(Order = 4)]
         public string Descricao { get; set; }
 
-        [Key(4)]
+        [JsonProperty(Order = 5)]
         public string Expressao { get; set; }
+
     }
 }

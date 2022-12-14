@@ -1,6 +1,5 @@
 ﻿using api.mstiTAX.SDK.csharp.Extensions;
-using api.mstiTAX.SDK.csharp.Services.Config.ViewModels.Input;
-using api.mstiTAX.SDKcsharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels;
 using Newtonsoft.Json;
 using System.Net.Http.Headers;
 

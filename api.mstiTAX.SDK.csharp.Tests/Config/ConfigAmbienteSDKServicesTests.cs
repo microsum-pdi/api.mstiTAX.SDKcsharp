@@ -1,7 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using api.mstiTAX.SDK.csharp.Services.Config;
-using api.mstiTAX.SDK.csharp.Services.Config.ViewModels.Input;
-using api.mstiTAX.SDKcsharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels;
 
 namespace api.mstiTAX.SDK.csharp.Tests.Config
 {

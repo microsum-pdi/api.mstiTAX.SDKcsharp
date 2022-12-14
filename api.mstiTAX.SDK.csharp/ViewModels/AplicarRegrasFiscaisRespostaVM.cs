@@ -1,8 +1,8 @@
-﻿namespace api.mstiTAX.SDK.csharp.Services.Shared.ViewModels.Input
+﻿namespace api.mstiTAX.SDK.csharp.ViewModels
 {
     public class AplicarRegrasFiscaisRespostaVM
     {
-        
+
         /// <summary> 
         /// Lista de regras fiscais que foram aplicadas aos itens da operação fiscal
         /// <para></para> 

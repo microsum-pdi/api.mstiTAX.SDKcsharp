@@ -1,65 +1,38 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using api.mstiTAX.SDK.csharp.Extensions;
-using api.mstiTAX.SDK.csharp.Helpers;
 using api.mstiTAX.SDK.csharp.Services.Config;
-using api.mstiTAX.SDK.csharp.Services.Shared.ViewModels.Input;
-using api.mstiTAX.SDK.csharp.Services.Shared.ViewModels.Output;
 using api.mstiTAX.SDK.csharp.ViewModels;
-using api.mstiTAX.SDKcsharp.ViewModels;
-using AutoMapper;
-using MessagePack;
+using Newtonsoft.Json;
 
 namespace api.mstiTAX.SDK.csharp.Services.NFCe
 {
     public class NFCeImpostosServices: GenericServices
     {
-        private readonly IMapper _mapper;
-
-        public NFCeImpostosServices(IMapper mapper)
-        {
-            _mapper = MapeamentoProfile.GetMapper();
-        }
 
         public async Task<ResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial)
         {
-            OperacaoComercialMP operacaoPack = _mapper.Map<OperacaoComercialVM, OperacaoComercialMP>(operacaoComercial);
+            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/nfce/impostos";
 
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/mp/nfce/impostos";
-
-            ResultVMPack<AplicarRegrasFiscaisRespostaMP> resultPack = new();
             ResultVM<AplicarRegrasFiscaisRespostaVM> result = new();
 
             try
             {
-                HttpResponseMessage response = await ExecutaPost(operacaoPack, url);
+                HttpResponseMessage response = await ExecutaPost(operacaoComercial, url);
 
-                var resposta = await response.Content.ReadAsStreamAsync();
+                var resposta = JsonConvert.DeserializeObject<ResultVM<AplicarRegrasFiscaisRespostaVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
-                    resultPack
+                    result
                         .WithStatusCode(EHttpStatusCode.BadRequest)
                         .WithMessage("Falha ao calcular impostos da NFC-e");
                 }
                 else
                 {
-                    resultPack = MessagePackSerializer.Deserialize<ResultVMPack<AplicarRegrasFiscaisRespostaMP>>(resposta);
+                    result = resposta;
                 }
 
-                List<AplicarRegrasFiscaisRespostaVM> aplicarRegrasPack = new();
-
-                if (resultPack != null)
-                {
-                    for (int i = 0; i < resultPack.Data.Count; i++)
-                    {
-                        AplicarRegrasFiscaisRespostaVM aplicarRegraPack = _mapper.Map<AplicarRegrasFiscaisRespostaMP, AplicarRegrasFiscaisRespostaVM>(resultPack.Data[i]);
-                        aplicarRegrasPack.Add(aplicarRegraPack);
-                    }
-                }
-
-                return result.WithStatusCode(resultPack.HttpStatusCode)
-                    .WithMessages(resultPack.Messages)
-                    .WithDatas(aplicarRegrasPack);
+                return result;
             }
             catch (Exception ex)
             {
