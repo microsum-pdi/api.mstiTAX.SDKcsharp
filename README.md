@@ -285,6 +285,8 @@ var resultNFCe = await NFCeRegrasFiscaisServices.GetAll(limit,skip,filter);
 
 var resultNFe = await NFeRegrasFiscaisServices.GetAll(limit,skip,filter);
 ````
+Nesse caso, o parâmetro `filter` realiza pesquisas nos campos `Descricao` e `EmbasamentoLegal` da Regra Fiscal.
+
 ####3.5. Obter uma Regra específica
 ````csharp
 // Configuração do ambiente
