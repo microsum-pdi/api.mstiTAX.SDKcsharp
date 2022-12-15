@@ -21,12 +21,13 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task IncluiFormula()
         {
-            FormulaImpostoVM novaFormula = new();
-
-            novaFormula.Nome = "Cálculo Fórmula Teste";
-            novaFormula.Padrao = "Não";
-            novaFormula.Descricao = "Nova fórmula de teste";
-            novaFormula.Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)";
+            FormulaImpostoVM novaFormula = new()
+            {
+                Nome = "Cálculo Fórmula Teste",
+                Padrao = "Não",
+                Descricao = "Nova fórmula de teste",
+                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
+            };
 
             ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Incluir(novaFormula);
             Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
@@ -44,13 +45,14 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task AtualizaFormula()
         {
-            FormulaImpostoVM formulaEditada = new();
-
-            formulaEditada.Id = "639332b74d1e3a1531a74a9d";
-            formulaEditada.Nome = "Cálculo Fórmula Teste Atualizado";
-            formulaEditada.Padrao = "Não";
-            formulaEditada.Descricao = "Nova fórmula de teste";
-            formulaEditada.Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario + Item.Desconto) , 2)";
+            FormulaImpostoVM formulaEditada = new()
+            {
+                Id = "639332b74d1e3a1531a74a9d",
+                Nome = "Cálculo Fórmula Teste Atualizado",
+                Padrao = "Não",
+                Descricao = "Nova fórmula de teste",
+                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario + Item.Desconto) , 2)"
+            };
 
             ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Atualizar(formulaEditada);
             Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
