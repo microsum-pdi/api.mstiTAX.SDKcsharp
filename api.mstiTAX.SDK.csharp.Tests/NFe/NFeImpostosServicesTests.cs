@@ -8,14 +8,13 @@ using api.mstiTAX.SDK.csharp.ViewModels.Config;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFe
 {
-    public class NFeImpostosServicesTests
+    public class NFeImpostosServicesTests: SharedTests
     {
         private NFeImpostosServices nFeImpostosServices;
 
         public NFeImpostosServicesTests()
         {
-            _ = ConfigAmbienteSDKServices.ConfiguraAmbiente(
-               new ConfigAmbienteSDK("E4696408AE3810EE66C261AAD9C47B4EC27037186A693665B724518908986853", "https://localhost:5001"));
+            ConfiguraAmbienteSDK();
             nFeImpostosServices = new();
         }
 

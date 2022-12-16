@@ -8,14 +8,13 @@ using Newtonsoft.Json;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFCe
 {
-    public class NFCeImpostosServicesTests
+    public class NFCeImpostosServicesTests: SharedTests
     {
         private NFCeImpostosServices nFCeImpostosServices;
 
         public NFCeImpostosServicesTests()
         {
-            _ = ConfigAmbienteSDKServices.ConfiguraAmbiente(
-               new ConfigAmbienteSDK("E4696408AE3810EE66C261AAD9C47B4EC27037186A693665B724518908986853", "https://localhost:5001"));
+            ConfiguraAmbienteSDK();
             nFCeImpostosServices = new();
         }
 

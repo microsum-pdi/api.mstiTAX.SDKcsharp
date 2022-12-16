@@ -7,14 +7,13 @@ using api.mstiTAX.SDK.csharp.ViewModels.Formulas;
 
 namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
 {
-    public class FormulasImpostosServicesTests
+    public class FormulasImpostosServicesTests: SharedTests
     {
         private FormulasImpostosServices formulasServices;
 
         public  FormulasImpostosServicesTests()
         {
-            _ =  ConfigAmbienteSDKServices.ConfiguraAmbiente(
-                new ConfigAmbienteSDK("E4696408AE3810EE66C261AAD9C47B4EC27037186A693665B724518908986853", "https://localhost:5001"));
+            ConfiguraAmbienteSDK();
             formulasServices = new();
         }
 
@@ -61,8 +60,24 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task DeletaFormula()
         {
-            //Inserir id de uma formula para exclusão
-            string idFormula = "6393786fc0790bfe34431ca2";
+            //Id da formula a ser excluida
+            string idFormula = "";
+
+            //Inserção de uma nova Fórmula
+            FormulaImpostoVM novaFormula = new()
+            {
+                Nome = "Cálculo Fórmula Teste",
+                Padrao = "Não",
+                Descricao = "Nova fórmula de teste",
+                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
+            };
+
+            ResultVM<FormulaImpostoVM> formulaInserida = await formulasServices.Incluir(novaFormula);
+
+            if (formulaInserida.HttpStatusCode == EHttpStatusCode.OK)
+            {
+                idFormula = formulaInserida.Data[0].Id;
+            }
 
             ResultVM<string> formulaPack = await formulasServices.Delete(idFormula);
             Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);

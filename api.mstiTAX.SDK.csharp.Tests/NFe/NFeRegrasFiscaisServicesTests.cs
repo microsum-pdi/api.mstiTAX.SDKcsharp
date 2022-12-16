@@ -8,14 +8,13 @@ using api.mstiTAX.SDK.csharp.ViewModels.Config;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFe
 {
-    public class NFeRegrasFiscaisServicesTests
+    public class NFeRegrasFiscaisServicesTests: SharedTests
     {
         private NFeRegrasFiscaisServices nFeRegrasFiscaisServices;
 
         public NFeRegrasFiscaisServicesTests()
         {
-            _ = ConfigAmbienteSDKServices.ConfiguraAmbiente(
-              new ConfigAmbienteSDK("E4696408AE3810EE66C261AAD9C47B4EC27037186A693665B724518908986853", "https://localhost:5001"));
+            ConfiguraAmbienteSDK();
             nFeRegrasFiscaisServices = new();
         }
 
@@ -130,8 +129,20 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         [Fact]
         public async Task DeletaRegra()
         {
+            string idRegra = "";
 
-            ResultVM<string> regraPack = await nFeRegrasFiscaisServices.Delete("6399c4508259a07b725660cc");
+            //Inserção uma nova Regra
+            RegraFiscalVM data = GetData();
+
+            ResultVM<RegraFiscalVM> regraInserida = await nFeRegrasFiscaisServices.Incluir(data);
+
+            if(regraInserida.HttpStatusCode == EHttpStatusCode.OK)
+            {
+                idRegra = regraInserida.Data[0].Id;
+            }
+
+
+            ResultVM<string> regraPack = await nFeRegrasFiscaisServices.Delete(idRegra);
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 

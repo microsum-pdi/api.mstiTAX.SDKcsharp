@@ -5,17 +5,17 @@ using Newtonsoft.Json;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
+using api.mstiTAX.SDK.csharp.Services.NFe;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFCe
 {
-    public class NFCeRegrasFiscaisServicesTests
+    public class NFCeRegrasFiscaisServicesTests: SharedTests
     {
         private NFCeRegrasFiscaisServices nFCeRegrasFiscaisServices;
 
         public NFCeRegrasFiscaisServicesTests()
         {
-            _ = ConfigAmbienteSDKServices.ConfiguraAmbiente(
-              new ConfigAmbienteSDK("E4696408AE3810EE66C261AAD9C47B4EC27037186A693665B724518908986853", "https://localhost:5001"));
+            ConfiguraAmbienteSDK();
             nFCeRegrasFiscaisServices = new();
         }
 
@@ -118,8 +118,19 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
         [Fact]
         public async Task DeletaRegra()
         {
+            string idRegra = "";
 
-            ResultVM<string> regraPack = await nFCeRegrasFiscaisServices.Delete("6399c2748259a07b72565dc7");
+            //Inserção uma nova Regra
+            RegraFiscalVM data = GetData();
+
+            ResultVM<RegraFiscalVM> regraInserida = await nFCeRegrasFiscaisServices.Incluir(data);
+
+            if (regraInserida.HttpStatusCode == EHttpStatusCode.OK)
+            {
+                idRegra = regraInserida.Data[0].Id;
+            }
+
+            ResultVM<string> regraPack = await nFCeRegrasFiscaisServices.Delete(idRegra);
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 

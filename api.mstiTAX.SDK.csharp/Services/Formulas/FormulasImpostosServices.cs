@@ -243,7 +243,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
                 {
                     result
                         .WithStatusCode(EHttpStatusCode.BadRequest)
-                        .WithMessage("Erro ao incluir regras padrões");
+                        .WithMessage("Erro ao incluir fórmulas padrões");
                 }
                 else
                 {
@@ -255,7 +255,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao incluir regras padrões." + " - " + ex.GetAllInnerExceptionMessage() + "\n";
+                DetalheErro += "Erro ao incluir fórmulas padrões." + " - " + ex.GetAllInnerExceptionMessage() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -277,7 +277,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
                 {
                     result
                         .WithStatusCode(EHttpStatusCode.BadRequest)
-                        .WithMessage("Erro ao excluir regras padrões");
+                        .WithMessage("Erro ao excluir fórmulas padrões");
                 }
                 else
                 {
@@ -289,7 +289,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao excluir regras padrões." + " - " + ex.GetAllInnerExceptionMessage() + "\n";
+                DetalheErro += "Erro ao excluir fórmulas padrões." + " - " + ex.GetAllInnerExceptionMessage() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
