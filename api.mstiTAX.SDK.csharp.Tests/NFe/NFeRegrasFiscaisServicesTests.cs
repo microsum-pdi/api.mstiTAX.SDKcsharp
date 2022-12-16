@@ -112,8 +112,19 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         [Fact]
         public async Task DuplicarRegra()
         {
+            string idRegra = "";
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Duplicar("6399c4578259a07b725660cd");
+            //Inserção uma nova Regra
+            RegraFiscalVM data = GetData();
+
+            ResultVM<RegraFiscalVM> regraInserida = await nFeRegrasFiscaisServices.Incluir(data);
+
+            if (regraInserida.HttpStatusCode == EHttpStatusCode.OK)
+            {
+                idRegra = regraInserida.Data[0].Id;
+            }
+
+            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Duplicar(idRegra);
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
@@ -141,7 +152,6 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
                 idRegra = regraInserida.Data[0].Id;
             }
 
-
             ResultVM<string> regraPack = await nFeRegrasFiscaisServices.Delete(idRegra);
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
@@ -149,8 +159,19 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         [Fact]
         public async Task RetornaRegraPorId()
         {
+            string idRegra = "";
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetById("6399c4438259a07b725660cb");
+            //Inserção uma nova Regra
+            RegraFiscalVM data = GetData();
+
+            ResultVM<RegraFiscalVM> regraInserida = await nFeRegrasFiscaisServices.Incluir(data);
+
+            if (regraInserida.HttpStatusCode == EHttpStatusCode.OK)
+            {
+                idRegra = regraInserida.Data[0].Id;
+            }
+
+            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetById(idRegra);
             Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 

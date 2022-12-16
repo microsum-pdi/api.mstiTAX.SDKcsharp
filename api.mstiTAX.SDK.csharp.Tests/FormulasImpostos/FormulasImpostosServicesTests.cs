@@ -35,8 +35,25 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task DuplicaFormula()
         {
-            string idFormula = "639332b74d1e3a1531a74a9d";
-            
+            //Id da formula a ser duplicada
+            string idFormula = "";
+
+            //Inserção de uma nova Fórmula
+            FormulaImpostoVM novaFormula = new()
+            {
+                Nome = "Cálculo Fórmula Teste",
+                Padrao = "Não",
+                Descricao = "Nova fórmula de teste",
+                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
+            };
+
+            ResultVM<FormulaImpostoVM> formulaInserida = await formulasServices.Incluir(novaFormula);
+
+            if (formulaInserida.HttpStatusCode == EHttpStatusCode.OK)
+            {
+                idFormula = formulaInserida.Data[0].Id;
+            }
+
             ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Duplicar(idFormula);
             Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
@@ -44,14 +61,24 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task AtualizaFormula()
         {
-            FormulaImpostoVM formulaEditada = new()
+            //Inserção de uma nova Fórmula
+            FormulaImpostoVM novaFormula = new()
             {
-                Id = "639332b74d1e3a1531a74a9d",
-                Nome = "Cálculo Fórmula Teste Atualizado",
+                Nome = "Cálculo Fórmula Teste",
                 Padrao = "Não",
                 Descricao = "Nova fórmula de teste",
-                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario + Item.Desconto) , 2)"
+                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
             };
+
+            ResultVM<FormulaImpostoVM> formulaInserida = await formulasServices.Incluir(novaFormula);
+
+            FormulaImpostoVM formulaEditada = new();
+
+            if (formulaInserida.HttpStatusCode == EHttpStatusCode.OK)
+            {
+                formulaEditada = formulaInserida.Data[0];
+                formulaEditada.Nome = "Cálculo Fórmula Atualizado";
+            }
 
             ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Atualizar(formulaEditada);
             Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
@@ -86,7 +113,26 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task RetornaFormulaPorId()
         {
-            ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.GetById("639720a7bc46190219bd76eb");
+            //Id da formula a ser consultada
+            string idFormula = "";
+
+            //Inserção de uma nova Fórmula
+            FormulaImpostoVM novaFormula = new()
+            {
+                Nome = "Cálculo Fórmula Teste",
+                Padrao = "Não",
+                Descricao = "Nova fórmula de teste",
+                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
+            };
+
+            ResultVM<FormulaImpostoVM> formulaInserida = await formulasServices.Incluir(novaFormula);
+
+            if (formulaInserida.HttpStatusCode == EHttpStatusCode.OK)
+            {
+                idFormula = formulaInserida.Data[0].Id;
+            }
+
+            ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.GetById(idFormula);
             Assert.Equal("Cálculo Fórmula Teste", formulaPack.Data[0].Nome);
         }
 
