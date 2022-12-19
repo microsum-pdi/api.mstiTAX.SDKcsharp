@@ -1,8 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
-using api.mstiTAX.SDK.csharp.Services.Config;
 using api.mstiTAX.SDK.csharp.Services.Formulas;
 using api.mstiTAX.SDK.csharp.ViewModels;
-using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Formulas;
 
 namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
@@ -11,37 +9,40 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
     {
         private FormulasImpostosServices formulasServices;
 
-        public  FormulasImpostosServicesTests()
+        private ResultVM<FormulaImpostoVM> formula;
+
+        public FormulasImpostosServicesTests()
         {
+            formula = new();
+
             ConfiguraAmbienteSDK();
             formulasServices = new();
         }
 
-        public async Task<FormulaImpostoVM> GetData()
+        public async Task GetData()
         {
-            FormulaImpostoVM novaFormula = new()
+            if(formula?.GetFirstData()?.Id != null)
+            {
+                return;
+            }
+
+            formula.Data.Add(new()
             {
                 Nome = "Cálculo Fórmula Teste",
                 Padrao = "Não",
                 Descricao = "Nova fórmula de teste",
                 Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
-            };
+            });
 
-            ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Incluir(novaFormula);
-
-            return formulaPack.GetFirstData();
+            formula = await formulasServices.Incluir(formula.GetFirstData());
         }
 
         [Fact]
         public async Task IncluiFormula()
         {
-            FormulaImpostoVM novaFormula = new()
-            {
-                Nome = "Cálculo Fórmula Teste",
-                Padrao = "Não",
-                Descricao = "Nova fórmula de teste",
-                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
-            };
+            GetData();
+            
+            FormulaImpostoVM novaFormula = formula.GetFirstData();
 
             ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Incluir(novaFormula);
             Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
@@ -50,12 +51,9 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task DuplicaFormula()
         {
-            //Id da formula a ser duplicada
-            string idFormula = "";
+            await GetData();
 
-            var data = await GetData();
-
-            idFormula = data.Id;
+            string idFormula = formula.GetFirstData().Id;
 
             ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Duplicar(idFormula);
             Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
@@ -64,11 +62,10 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task AtualizaFormula()
         {
-            var data = await GetData();
-            
-            FormulaImpostoVM formulaEditada = new();
+            await GetData();
 
-            formulaEditada = data;
+            FormulaImpostoVM formulaEditada = formula.GetFirstData();
+            
             formulaEditada.Nome = "Cálculo Fórmula Atualizado";
             
             ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Atualizar(formulaEditada);
@@ -78,29 +75,35 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task DeletaFormula()
         {
+            
             //Id da formula a ser excluida
             string idFormula = "";
 
-            var data = await GetData();
-            
-            idFormula = data.Id;
+            FormulaImpostoVM novaFormula = new()
+            {
+                Nome = "Cálculo Fórmula Teste",
+                Padrao = "Não",
+                Descricao = "Nova fórmula de teste",
+                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
+            };
 
-            ResultVM<string> formulaPack = await formulasServices.Delete(idFormula);
-            Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
+            ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Incluir(novaFormula);
+
+            idFormula = formulaPack.GetFirstData().Id;
+
+            ResultVM<string> formulaDeletada = await formulasServices.Delete(idFormula);
+            Assert.Equal(EHttpStatusCode.OK, formulaDeletada.HttpStatusCode);
         }
 
         [Fact]
         public async Task RetornaFormulaPorId()
         {
-            //Id da formula a ser consultada
-            string idFormula = "";
+            await GetData();
 
-            var data = await GetData();
-
-            idFormula = data.Id;
+            string idFormula = formula.GetFirstData().Id;
 
             ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.GetById(idFormula);
-            Assert.Equal("Cálculo Fórmula Teste", formulaPack.Data[0].Nome);
+            Assert.Equal("Cálculo Fórmula Teste", formulaPack.GetFirstData().Nome);
         }
 
         [Fact]
