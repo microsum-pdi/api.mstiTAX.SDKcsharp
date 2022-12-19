@@ -103,7 +103,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
             string idFormula = formula.GetFirstData().Id;
 
             ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.GetById(idFormula);
-            Assert.Equal("Cálculo Fórmula Teste", formulaPack.GetFirstData().Nome);
+            Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
 
         [Fact]
