@@ -1,18 +1,28 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using api.mstiTAX.SDK.csharp.Extensions;
-using api.mstiTAX.SDK.csharp.Services.Config;
+using api.mstiTAX.SDK.csharp.Interfaces.Formulas;
 using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Formulas;
-using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 
 namespace api.mstiTAX.SDK.csharp.Services.Formulas
 {
-    public class FormulasImpostosServices : GenericServices
+    public class FormulasImpostosServices : GenericServices, IFormulasImpostosServices
     {
-        public async Task<ResultVM<FormulaImpostoVM>> Incluir([FromBody] FormulaImpostoVM formula)
+
+        private ConfigAmbienteSDK configAmbienteSDK;
+
+        public FormulasImpostosServices(ConfigAmbienteSDK configAmbienteSDK) : base(configAmbienteSDK)
         {
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/formulas";
+            this.configAmbienteSDK = configAmbienteSDK;
+        }
+
+
+
+        public async Task<ResultVM<FormulaImpostoVM>> Incluir(FormulaImpostoVM formula)
+        {
+            string url = configAmbienteSDK.URL + "/api/formulas";
 
             ResultVM<FormulaImpostoVM> result = new();
 
@@ -47,7 +57,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
 
         public async Task<ResultVM<FormulaImpostoVM>> Duplicar(string id)
         {
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/formulas/" + id + "/duplicar";
+            string url = configAmbienteSDK.URL + "/api/formulas/" + id + "/duplicar";
 
             ResultVM<FormulaImpostoVM> result = new();
 
@@ -80,9 +90,9 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             }
         }
 
-        public async Task<ResultVM<FormulaImpostoVM>> Atualizar([FromBody] FormulaImpostoVM formula)
+        public async Task<ResultVM<FormulaImpostoVM>> Atualizar(FormulaImpostoVM formula)
         {
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/formulas";
+            string url = configAmbienteSDK.URL + "/api/formulas";
 
             ResultVM<FormulaImpostoVM> result = new();
 
@@ -118,7 +128,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
 
         public async Task<ResultVM<string>> Delete(string id)
         {
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/formulas/" + id;
+            string url = configAmbienteSDK.URL + "/api/formulas/" + id;
 
             ResultVM<string> result = new();
 
@@ -153,7 +163,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
 
         public async Task<ResultVM<FormulaImpostoVM>> GetById(string id)
         {
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/formulas/" + id;
+            string url = configAmbienteSDK.URL + "/api/formulas/" + id;
 
             ResultVM<FormulaImpostoVM> result = new();
 
@@ -188,7 +198,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
 
         public async Task<ResultVM<FormulaImpostoVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
         {
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/formulas?$limit=" + limit + "&$skip=" + skip;
+            string url = configAmbienteSDK.URL + "/api/formulas?$limit=" + limit + "&$skip=" + skip;
 
             if (filter != null)
             {
@@ -229,7 +239,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
 
         public async Task<ResultVM<string>> IncluirFormulasPadroes()
         {
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/formulas/padroes/cargainicial";
+            string url = configAmbienteSDK.URL + "/api/formulas/padroes/cargainicial";
 
             ResultVM<string> result = new();
 
@@ -264,7 +274,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
 
         public async Task<ResultVM<string>> ExcluirFormulasPadroes()
         {
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/formulas/padroes/excluirtodas";
+            string url = configAmbienteSDK.URL + "/api/formulas/padroes/excluirtodas";
             ResultVM<string> result = new();
 
             try

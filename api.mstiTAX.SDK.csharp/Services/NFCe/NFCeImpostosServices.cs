@@ -1,18 +1,29 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using api.mstiTAX.SDK.csharp.Extensions;
+using api.mstiTAX.SDK.csharp.Interfaces;
 using api.mstiTAX.SDK.csharp.Services.Config;
 using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Newtonsoft.Json;
 
 namespace api.mstiTAX.SDK.csharp.Services.NFCe
 {
-    public class NFCeImpostosServices: GenericServices
+    public class NFCeImpostosServices: GenericServices, INFCeImpostosServices
     {
+
+        private ConfigAmbienteSDK configAmbienteSDK;
+
+        public NFCeImpostosServices(ConfigAmbienteSDK configAmbienteSDK) : base(configAmbienteSDK)
+        {
+            this.configAmbienteSDK = configAmbienteSDK;
+        }
+
+
 
         public async Task<ResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial)
         {
-            string url = ConfigAmbienteSDKServices.configAmbienteSDK.URL + "/api/nfce/impostos";
+            string url = configAmbienteSDK.URL + "/api/nfce/impostos";
 
             ResultVM<AplicarRegrasFiscaisRespostaVM> result = new();
 

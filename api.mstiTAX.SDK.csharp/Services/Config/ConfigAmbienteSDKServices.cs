@@ -8,7 +8,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
 {
     public static class ConfigAmbienteSDKServices
     {
-        public static ConfigAmbienteSDK configAmbienteSDK {get;private set;}
+        public static ConfigAmbienteSDK configAmbienteSDK { get; private set; }
 
         public static async Task<ResultVM<string>> ConfiguraAmbiente(ConfigAmbienteSDK config)
         {
@@ -29,7 +29,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
 
                 var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
 
-                if(resposta == null)
+                if (resposta == null)
                 {
                     result
                         .WithStatusCode(Enums.EHttpStatusCode.BadRequest)
@@ -42,7 +42,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
 
                 return result;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 string DetalheErro = "";
                 DetalheErro += "Erro ao configurar o ambiente para uma conexão com a API.TAX." + " - " + ex.GetAllInnerExceptionMessage() + "\n";

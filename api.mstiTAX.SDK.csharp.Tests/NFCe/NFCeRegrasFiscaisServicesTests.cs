@@ -3,10 +3,11 @@ using api.mstiTAX.SDK.csharp.Enums;
 using Newtonsoft.Json;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
 
 namespace api.mstiTAX.SDK.csharp.Tests.NFCe
 {
-    public class NFCeRegrasFiscaisServicesTests: SharedTests
+    public class NFCeRegrasFiscaisServicesTests
     {
         private NFCeRegrasFiscaisServices nFCeRegrasFiscaisServices;
 
@@ -16,9 +17,13 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
         {
             regra = new();
 
-            ConfiguraAmbienteSDK();
-            nFCeRegrasFiscaisServices = new();
+            ConfigAmbienteSDK config = new("2ad82c82c282e816cac0a978dac9fdc534b46bf7",
+                                   "http://192.168.1.250:9204/api.mstiTAX");
+
+
+            nFCeRegrasFiscaisServices = new(config);
         }
+
 
         public async Task GetData()
         {

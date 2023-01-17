@@ -1,11 +1,12 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using api.mstiTAX.SDK.csharp.Services.Formulas;
 using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Formulas;
 
 namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
 {
-    public class FormulasImpostosServicesTests: SharedTests
+    public class FormulasImpostosServicesTests
     {
         private FormulasImpostosServices formulasServices;
 
@@ -15,8 +16,10 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         {
             formula = new();
 
-            ConfiguraAmbienteSDK();
-            formulasServices = new();
+            ConfigAmbienteSDK config = new("2ad82c82c282e816cac0a978dac9fdc534b46bf7",
+                                       "http://192.168.1.250:9204/api.mstiTAX");
+
+            formulasServices = new(config);
         }
 
         public async Task GetData()
