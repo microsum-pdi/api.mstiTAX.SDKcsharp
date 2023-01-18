@@ -52,10 +52,10 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary>
         /// Indica se é uma importação ou uma devolução de importação
         /// 
-        /// <para>Ativa as regras de cálculo do Imposto de Importação</para> 
+        /// <para>Sim/Não</para> 
         /// </summary>
         [JsonProperty(Order = 7)]
-        public string? OperacaoInternacional { get; set; }
+        public string OperacaoInternacional { get; set; }
 
         /// <summary>
         /// Campos adicionais do cabeçalho da operação comercial, para os quais, poderão ser criadas regras 

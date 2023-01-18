@@ -690,6 +690,14 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         [JsonProperty(PropertyName = "@II_vBC")]
         public decimal @II_vBC { get; set; }
 
+
+        /// <summary> 
+        /// Valor Imposto sobre Operações Financeiras
+        /// </summary>
+        [JsonProperty(PropertyName = "@II_vIOF")]
+        public decimal @II_vIOF { get; set; }
+
+
         /// <summary> 
         /// Aliquota do Imposto de Importação
         /// </summary>
