@@ -31,7 +31,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Lucro Real ou Presumido Cumulativo
         /// 
         /// <para>Indica que a empresa é optante do "Lucro Real ou Presumido Cumulativo"</para> 
-        /// <para>Informação opcional. Utilizada no cálculo do PIS e da COFINS</para> 
+        /// <para>Utilizada no cálculo do PIS e da COFINS. Informação opcional somente quando o destinatário for pessoa física.</para> 
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 4)]
@@ -41,7 +41,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Lucro Real Não Cumulativo
         /// 
         /// <para>Indica que a empresa é optante do "Lucro Real Não Cumulativo"</para> 
-        /// <para>Informação opcional. Utilizada no cálculo do PIS e da COFINS</para> 
+        /// <para>Utilizada no cálculo do PIS e da COFINS. Informação opcional somente quando o destinatário for pessoa física.</para> 
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 5)]
@@ -50,7 +50,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary> 
         /// Contribuinte industrial ou equiparado
         /// 
-        /// <para>Informação opcional utilizada para o cálculo do IPI</para> 
+        /// <para>utilizada para o cálculo do IPI. Informação opcional somente quando o destinatário for pessoa física.</para> 
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 6)]
