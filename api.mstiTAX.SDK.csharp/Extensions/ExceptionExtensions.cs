@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace api.mstiTAX.SDK.csharp.Extensions
+﻿namespace api.mstiTAX.SDK.csharp.Extensions
 {
     public static class ExceptionExtensions
     {
@@ -13,7 +7,7 @@ namespace api.mstiTAX.SDK.csharp.Extensions
         /// </summary>
         /// <param name="ex"></param>
         /// <returns></returns>
-        public static string GetAllInnerExceptionMessage(this Exception ex)
+        public static string GetAllInnerExceptionsMessage(this Exception ex)
         {
             if(ex?.InnerException != null)
             {
@@ -21,7 +15,7 @@ namespace api.mstiTAX.SDK.csharp.Extensions
             }
             else
             {
-                return ex?.Message + "\n" + GetAllInnerExceptionMessage(ex?.InnerException);
+                return ex?.Message + "\n" + GetAllInnerExceptionsMessage(ex?.InnerException);
             }
         }
     }

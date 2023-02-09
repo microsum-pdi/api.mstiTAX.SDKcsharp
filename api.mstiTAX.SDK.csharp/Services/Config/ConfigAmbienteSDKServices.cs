@@ -45,7 +45,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao configurar o ambiente para uma conexão com a API.TAX." + " - " + ex.GetAllInnerExceptionMessage() + "\n";
+                DetalheErro += "Erro ao configurar o ambiente para uma conexão com a API.TAX." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
