@@ -13,8 +13,11 @@ namespace api.mstiTAX.SDK.csharp.Tests.Config
         [Fact]
         public async void TesteConfiguracaoDoAmbienteComSucesso()
         {
-            ResultVM<string> resultConfig = await ConfigAmbienteSDKServices.ConfiguraAmbiente(
-                new ConfigAmbienteSDK("2ad82c82c282e816cac0a978dac9fdc534b46bf7", "http://192.168.1.250:9204/api.mstiTAX"));
+            var ambiente = new ConfigAmbienteSDK("2ad82c82c282e816cac0a978dac9fdc534b46bf7", "http://192.168.1.250:9204/api.mstiTAX");
+
+            var configSDK = new ConfigAmbienteSDKServices(ambiente);
+
+            ResultVM<string> resultConfig = await configSDK.HealthCheck();
 
             Assert.Equal(EHttpStatusCode.OK, resultConfig.HttpStatusCode);
         }
@@ -22,8 +25,11 @@ namespace api.mstiTAX.SDK.csharp.Tests.Config
         [Fact]
         public async void TesteConfiguracaoDoAmbienteComFalha()
         {
-            ResultVM<string> resultConfig = await ConfigAmbienteSDKServices.ConfiguraAmbiente(
-                new ConfigAmbienteSDK("2ad82c82c282e816cac0a978dac9fdc534b46bf9", "http://192.168.1.250:9204/api.mstiTAX"));
+            var ambiente = new ConfigAmbienteSDK("2ad82c82c282e816cac0a978dac9fdc534b46bf9", "http://192.168.1.250:9204/api.mstiTAX");
+
+            var configSDK = new ConfigAmbienteSDKServices(ambiente);
+
+            ResultVM<string> resultConfig = await configSDK.HealthCheck();
 
             Assert.NotEqual(EHttpStatusCode.OK, resultConfig.HttpStatusCode);
         }

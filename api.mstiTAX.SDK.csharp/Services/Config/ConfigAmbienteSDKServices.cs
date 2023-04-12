@@ -6,20 +6,20 @@ using System.Net.Http.Headers;
 
 namespace api.mstiTAX.SDK.csharp.Services.Config
 {
-    public static class ConfigAmbienteSDKServices
+    public class ConfigAmbienteSDKServices
     {
-        public static ConfigAmbienteSDK configAmbienteSDK { get; private set; }
+        public ConfigAmbienteSDK _configAmbienteSDK { get; private set; }
 
-        public static async Task<ResultVM<string>> ConfiguraAmbiente(ConfigAmbienteSDK config)
+
+        public ConfigAmbienteSDKServices(ConfigAmbienteSDK configAmbienteSDK)
         {
-            configAmbienteSDK = config;
-
-            return await TestaConfiguracao();
+            _configAmbienteSDK = configAmbienteSDK;
         }
 
-        private static async Task<ResultVM<string>> TestaConfiguracao()
+
+        public async Task<ResultVM<string>> HealthCheck()
         {
-            string url = configAmbienteSDK.URL + "/api/health";
+            string url = _configAmbienteSDK.URL + "/api/health";
 
             ResultVM<string> result = new();
 
@@ -52,12 +52,12 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
             }
         }
 
-        private static async Task<HttpResponseMessage> ExecutaGet(string url)
+        private  async Task<HttpResponseMessage> ExecutaGet(string url)
         {
             HttpClient httpClient = new();
             httpClient.DefaultRequestHeaders.Accept.Clear();
             httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            httpClient.AddXApiKey(ConfigAmbienteSDKServices.configAmbienteSDK.Token);
+            httpClient.AddXApiKey(_configAmbienteSDK.Token);
 
             HttpResponseMessage response = await httpClient.GetAsync(url);
             return response;
