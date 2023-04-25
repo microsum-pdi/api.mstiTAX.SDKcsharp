@@ -2,6 +2,12 @@
 {
     public class ConfigAmbienteSDK
     {
+        public ConfigAmbienteSDK()
+        {
+            
+        }
+
+
         public ConfigAmbienteSDK(string token, string url)
         {
             Token = token;
