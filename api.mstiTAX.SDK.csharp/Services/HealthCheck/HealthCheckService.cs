@@ -1,0 +1,53 @@
+using System.Net.Http.Headers;
+using api.mstiTAX.SDK.csharp.Extensions;
+using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
+using Newtonsoft.Json;
+
+namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
+{
+    public class TAXHealthCheckServices : GenericServices
+    {
+        public ConfigAmbienteSDK _configAmbienteSDK { get; private set; }
+
+        public TAXHealthCheckServices(ConfigAmbienteSDK configAmbienteSDK):base(configAmbienteSDK)
+        {
+            _configAmbienteSDK = configAmbienteSDK;
+        }
+
+        public async Task<ResultVM<string>> HealthCheck()
+        {
+            string url = _configAmbienteSDK.URL + "/api/health";
+
+            ResultVM<string> result = new();
+
+            try
+            {
+                HttpResponseMessage response = await ExecutaGet(url);
+
+                var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
+
+                if (resposta == null)
+                {
+                    result
+                        .WithStatusCode(Enums.EHttpStatusCode.BadRequest)
+                        .WithMessage("Não foi possível estabelecer uma conexão com a API com os dados fornecidos.");
+                }
+                else
+                {
+                    result = resposta;
+                }
+
+                return result;
+            }
+            catch (Exception ex)
+            {
+                string DetalheErro = "";
+                DetalheErro += "Erro ao configurar o ambiente para uma conexão com a API.TAX." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Url: " + url + "\n";
+
+                throw new Exception(DetalheErro);
+            }
+        }
+    }
+}
