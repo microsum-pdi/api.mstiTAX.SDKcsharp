@@ -1,5 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using api.mstiTAX.SDK.csharp.Services.Config;
+using api.mstiTAX.SDK.csharp.Services.HealthCheck;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 
@@ -14,10 +15,9 @@ namespace api.mstiTAX.SDK.csharp.Tests.Config
         public async void TesteConfiguracaoDoAmbienteComSucesso()
         {
             var ambiente = new ConfigAmbienteSDK("2ad82c82c282e816cac0a978dac9fdc534b46bf7", "http://192.168.1.250:9204/api.mstiTAX");
+            TAXHealthCheckServices _healthCheckService = new(ambiente);
 
-            var configSDK = new ConfigAmbienteSDKServices(ambiente);
-
-            ResultVM<string> resultConfig = await configSDK.HealthCheck();
+            ResultVM<string> resultConfig = await _healthCheckService.HealthCheck();
 
             Assert.Equal(EHttpStatusCode.OK, resultConfig.HttpStatusCode);
         }
@@ -26,10 +26,9 @@ namespace api.mstiTAX.SDK.csharp.Tests.Config
         public async void TesteConfiguracaoDoAmbienteComFalha()
         {
             var ambiente = new ConfigAmbienteSDK("2ad82c82c282e816cac0a978dac9fdc534b46bf9", "http://192.168.1.250:9204/api.mstiTAX");
+            TAXHealthCheckServices _healthCheckService = new(ambiente);
 
-            var configSDK = new ConfigAmbienteSDKServices(ambiente);
-
-            ResultVM<string> resultConfig = await configSDK.HealthCheck();
+            ResultVM<string> resultConfig = await _healthCheckService.HealthCheck();
 
             Assert.NotEqual(EHttpStatusCode.OK, resultConfig.HttpStatusCode);
         }
