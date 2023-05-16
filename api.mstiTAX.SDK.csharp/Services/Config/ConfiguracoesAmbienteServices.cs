@@ -1,21 +1,17 @@
 ﻿using api.mstiTAX.SDK.csharp.Extensions;
+using api.mstiTAX.SDK.csharp.Interfaces;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.Config
 {
-    public class ConfigAmbienteAPITAXServices : GenericServices
+    public class ConfiguracoesAmbienteServices : GenericServices, IConfiguracoesAmbienteServices
     {
         private ConfigAmbienteSDK configAmbienteSDK;
 
-        public ConfigAmbienteAPITAXServices(ConfigAmbienteSDK configAmbienteSDK) : base(configAmbienteSDK)
+        public ConfiguracoesAmbienteServices(ConfigAmbienteSDK configAmbienteSDK) : base(configAmbienteSDK)
         {
             this.configAmbienteSDK = configAmbienteSDK;
         }
@@ -27,7 +23,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         /// <exception cref="Exception"></exception>
         public async Task<ResultVM<ConfiguracoesTAXVM>> ObtemConfiguracoes()
         {
-            string url = configAmbienteSDK.URL + "/api/config";
+            string url = $"{configAmbienteSDK.URL}/api/config";
             ResultVM<ConfiguracoesTAXVM> retorno = new();
 
             try
@@ -68,7 +64,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         /// <exception cref="Exception"></exception>
         public async Task<ResultVM<ConfiguracoesTAXVM>> AtualizaConfiguracoes(ConfiguracoesTAXVM configuracoes)
         {
-            string url = configAmbienteSDK.URL + "/api/config";
+            string url = $"{configAmbienteSDK.URL}/api/config";
             ResultVM<ConfiguracoesTAXVM> retorno = new();
 
             try

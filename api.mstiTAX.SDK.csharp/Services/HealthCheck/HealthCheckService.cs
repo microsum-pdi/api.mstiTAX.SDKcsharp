@@ -1,23 +1,23 @@
-using System.Net.Http.Headers;
 using api.mstiTAX.SDK.csharp.Extensions;
+using api.mstiTAX.SDK.csharp.Interfaces;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using Newtonsoft.Json;
 
 namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
 {
-    public class TAXHealthCheckServices : GenericServices
+    public class HealthCheckServices : GenericServices, IHealthCheckService
     {
         public ConfigAmbienteSDK _configAmbienteSDK { get; private set; }
 
-        public TAXHealthCheckServices(ConfigAmbienteSDK configAmbienteSDK):base(configAmbienteSDK)
+        public HealthCheckServices(ConfigAmbienteSDK configAmbienteSDK):base(configAmbienteSDK)
         {
             _configAmbienteSDK = configAmbienteSDK;
         }
 
         public async Task<ResultVM<string>> HealthCheck()
         {
-            string url = _configAmbienteSDK.URL + "/api/health";
+            string url = $"{_configAmbienteSDK.URL}/api/health";
 
             ResultVM<string> result = new();
 
