@@ -38,6 +38,11 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
         /// <summary>
         /// Serviço de teste de funcionamento da API
         /// </summary>
-        IHealthCheckService ServicoHealthCheck();
+        IHealthCheckServices ServicoHealthCheck();
+
+        /// <summary>
+        /// Variáveis fiscais que podem ser utilizadas nas fórmulas ou expressões das regras tributárias
+        /// </summary>
+        IVariaveisFiscaisServices ServicoVariaveisFiscais();
     }
 }

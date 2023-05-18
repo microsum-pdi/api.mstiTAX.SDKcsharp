@@ -1,5 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using api.mstiTAX.SDK.csharp.Services.Formulas;
+using api.mstiTAX.SDK.csharp.Services.SDKService;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Formulas;
@@ -9,6 +10,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
     public class FormulasImpostosServicesTests
     {
         private FormulasImpostosServices formulasServices;
+        private TaxSDKServices _taxSDKServices;
 
         private ResultVM<FormulaImpostoVM> formula;
 
@@ -20,6 +22,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
                                        "http://192.168.1.250:9204/api.mstiTAX");
 
             formulasServices = new(config);
+            _taxSDKServices = new(config);
         }
 
         public async Task GetData()
@@ -31,13 +34,15 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
 
             formula.Data.Add(new()
             {
-                Nome = "Cálculo Fórmula Teste",
+                Nome = "Cálculo Fórmula Teste 2",
                 Padrao = "Não",
                 Descricao = "Nova fórmula de teste",
                 Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
             });
 
-            formula = await formulasServices.Incluir(formula.GetFirstData());
+            formula = await _taxSDKServices.ServicoFormulasImpostos()
+                                           .Incluir(formula.GetFirstData());
+
         }
 
         [Fact]
@@ -58,7 +63,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
 
             string idFormula = formula.GetFirstData().Id;
 
-            ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Duplicar(idFormula);
+            ResultVM<FormulaImpostoVM> formulaPack = await _taxSDKServices.ServicoFormulasImpostos()
+                                                                          .Duplicar(idFormula);
             Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
 
@@ -84,17 +90,20 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
 
             FormulaImpostoVM novaFormula = new()
             {
-                Nome = "Cálculo Fórmula Teste",
+                Nome = "Cálculo Fórmula Teste 2",
                 Padrao = "Não",
                 Descricao = "Nova fórmula de teste",
                 Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
             };
 
-            ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Incluir(novaFormula);
+            ResultVM<FormulaImpostoVM> formulaPack = await _taxSDKServices.ServicoFormulasImpostos()
+                                                                          .Incluir(novaFormula);
 
             idFormula = formulaPack.GetFirstData().Id;
 
-            ResultVM<string> formulaDeletada = await formulasServices.Delete(idFormula);
+            ResultVM<string> formulaDeletada = await _taxSDKServices.ServicoFormulasImpostos()
+                                                                    .Delete(idFormula);
+
             Assert.Equal(EHttpStatusCode.OK, formulaDeletada.HttpStatusCode);
         }
 

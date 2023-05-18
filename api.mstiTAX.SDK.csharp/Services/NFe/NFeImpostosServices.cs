@@ -10,7 +10,6 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
 {
     public class NFeImpostosServices : GenericServices, INFeImpostosServices
     {
-
         private ConfigAmbienteSDK configAmbienteSDK;
 
         public NFeImpostosServices(ConfigAmbienteSDK configAmbienteSDK) : base(configAmbienteSDK)
@@ -18,17 +17,14 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             this.configAmbienteSDK = configAmbienteSDK;
         }
 
-
         public async Task<ResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial)
         {
-            string url = configAmbienteSDK.URL + "/api/nfe/impostos";
-
+            string url = $"{configAmbienteSDK.URL}/api/nfe/impostos";
             ResultVM<AplicarRegrasFiscaisRespostaVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPost(operacaoComercial, url);
-
                 var resposta = JsonConvert.DeserializeObject<ResultVM<AplicarRegrasFiscaisRespostaVM>>(await response.Content.ReadAsStringAsync());
 
                 if(resposta == null)

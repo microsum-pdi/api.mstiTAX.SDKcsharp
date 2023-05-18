@@ -6,6 +6,7 @@ using api.mstiTAX.SDK.csharp.Services.Formulas;
 using api.mstiTAX.SDK.csharp.Services.HealthCheck;
 using api.mstiTAX.SDK.csharp.Services.NFCe;
 using api.mstiTAX.SDK.csharp.Services.NFe;
+using api.mstiTAX.SDK.csharp.Services.VariaveisFiscais;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 
 namespace api.mstiTAX.SDK.csharp.Services.SDKService
@@ -19,7 +20,8 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         private readonly INFeRegrasFiscaisServices _nfeRegrasFiscaisServices;
         private readonly INFCeImpostosServices _nfceImpostosServices;
         private readonly INFCeRegrasFiscaisServices _nfceRegrasFiscaisServices;
-        private readonly IHealthCheckService _healthCheckService;
+        private readonly IHealthCheckServices _healthCheckServices;
+        private readonly IVariaveisFiscaisServices _variaveisFiscaisServices;
 
         public TaxSDKServices(ConfigAmbienteSDK configAmbienteSDK)
         {
@@ -30,7 +32,8 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
             _nfeRegrasFiscaisServices      = new NFeRegrasFiscaisServices(_configAmbienteSDK);
             _nfceImpostosServices          = new NFCeImpostosServices(_configAmbienteSDK); 
             _nfceRegrasFiscaisServices     = new NFCeRegrasFiscaisServices(_configAmbienteSDK);
-            _healthCheckService            = new HealthCheckServices(_configAmbienteSDK);
+            _healthCheckServices           = new HealthCheckServices(_configAmbienteSDK);
+            _variaveisFiscaisServices      = new VariaveisFiscaisServices(_configAmbienteSDK); 
         }
 
         /// <sumary>
@@ -52,9 +55,9 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// <summary>
         /// Serviço de teste de funcionamento da API
         /// </summary>
-        public IHealthCheckService ServicoHealthCheck()
+        public IHealthCheckServices ServicoHealthCheck()
         {
-            return _healthCheckService;
+            return _healthCheckServices;
         }
 
         /// <summary>
@@ -87,6 +90,14 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         public INFeRegrasFiscaisServices ServicoNotaFiscalRegra()
         {
             return _nfeRegrasFiscaisServices;
+        }
+
+        /// <summary>
+        /// Variáveis fiscais que podem ser utilizadas nas fórmulas ou expressões das regras tributárias
+        /// </summary>
+        public IVariaveisFiscaisServices ServicoVariaveisFiscais()
+        {
+            return _variaveisFiscaisServices;
         }
     }
 }

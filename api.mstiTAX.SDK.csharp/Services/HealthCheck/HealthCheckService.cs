@@ -6,7 +6,7 @@ using Newtonsoft.Json;
 
 namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
 {
-    public class HealthCheckServices : GenericServices, IHealthCheckService
+    public class HealthCheckServices : GenericServices, IHealthCheckServices
     {
         public ConfigAmbienteSDK _configAmbienteSDK { get; private set; }
 
@@ -18,13 +18,11 @@ namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
         public async Task<ResultVM<string>> HealthCheck()
         {
             string url = $"{_configAmbienteSDK.URL}/api/health";
-
             ResultVM<string> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
-
                 var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
