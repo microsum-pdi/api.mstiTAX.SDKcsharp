@@ -4,6 +4,9 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
 {
     public interface IHealthCheckServices
     {
+        /// <summary>
+        /// Teste de funcionamento da API.
+        /// </summary>
         Task<ResultVM<string>> HealthCheck();
     }
 }

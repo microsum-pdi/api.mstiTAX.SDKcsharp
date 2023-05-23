@@ -19,8 +19,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             this.configAmbienteSDK = configAmbienteSDK;
         }
 
-
-
+        /// <summary>
+        /// Efetua os cálculos dos impostos da NFC-e.
+        /// </summary>
+        /// <param name="operacaoComercial"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/impostos";

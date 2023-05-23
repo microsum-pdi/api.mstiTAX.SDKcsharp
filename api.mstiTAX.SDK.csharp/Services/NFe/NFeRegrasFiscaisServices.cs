@@ -17,7 +17,10 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             this.configAmbienteSDK = configAmbienteSDK;
         }
 
-
+        /// <summary>
+        /// Cadastra uma nova fórmula de cálculo de imposto.
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<RegraFiscalVM>> Incluir(RegraFiscalVM regra)
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais";
@@ -53,6 +56,10 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             }
         }
 
+        /// <summary>
+        /// Duplica uma fórmula de cálculo de imposto.
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<RegraFiscalVM>> Duplicar(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/" + id + "/duplicar";
@@ -88,6 +95,10 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             }
         }
 
+        /// <summary>
+        /// Atualiza uma fórmula de cálculo de imposto.
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<RegraFiscalVM>> Atualizar(RegraFiscalVM regra)
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais";
@@ -123,7 +134,10 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             }
         }
 
-
+        /// <summary>
+        /// Apaga uma fórmula específica.
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<string>> Delete(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/" + id;
@@ -158,7 +172,10 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             }
         }
 
-
+        /// <summary>
+        /// Obtem uma regra fiscal da NF-e, através do id do documento
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<RegraFiscalVM>> GetById(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/" + id;
@@ -194,7 +211,10 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             }
         }
 
-
+        /// <summary>
+        /// Obtem todas as fórmulas de impostos cadastradas.
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<RegraFiscalVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais?$limit=" + limit + "&$skip=" + skip;
@@ -235,6 +255,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             }
         }
 
+        /// <summary>
+        /// Executa a carga inicial de regras, com todas as regras padrões.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<string>> IncluirRegrasPadroes() 
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/padroes/cargainicial";
@@ -271,6 +297,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
 
         }
 
+        /// <summary>
+        /// Exclui todas as regras padrões da NF-e.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<string>> ExcluirRegrasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/padroes/excluirtodas";

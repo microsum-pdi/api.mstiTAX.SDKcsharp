@@ -15,6 +15,9 @@ namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
             _configAmbienteSDK = configAmbienteSDK;
         }
 
+        /// <summary>
+        /// Teste de funcionamento da API
+        /// </summary>
         public async Task<ResultVM<string>> HealthCheck()
         {
             string url = $"{_configAmbienteSDK.URL}/api/health";

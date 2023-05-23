@@ -5,6 +5,12 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
 {
     public interface INFCeImpostosServices
     {
+        /// <summary>
+        /// Efetua os cálculos dos impostos da NFC-e.
+        /// </summary>
+        /// <param name="operacaoComercial"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public Task<ResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial);
     }
 }

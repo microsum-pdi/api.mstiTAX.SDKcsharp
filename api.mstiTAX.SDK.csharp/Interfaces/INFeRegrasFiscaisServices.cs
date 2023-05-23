@@ -6,9 +6,20 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.NFe
 {
     public interface INFeRegrasFiscaisServices : IImposto<RegraFiscalVM>
     {
+        /// <summary>
+        /// Executa a carga inicial de regras, com todas as regras padrões.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public Task<ResultVM<string>> IncluirRegrasPadroes();
 
-
+        /// <summary>
+        /// Exclui todas as regras padrões da NF-e.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public Task<ResultVM<string>> ExcluirRegrasPadroes();
     }
 }

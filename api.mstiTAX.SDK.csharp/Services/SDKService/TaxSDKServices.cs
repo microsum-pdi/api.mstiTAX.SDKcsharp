@@ -41,6 +41,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// </sumary>
         public IConfiguracoesAmbienteServices ServicoConfiguracoesAmbiente()
         {
+            this.VerificaConfiguracaoSDK();
             return _configuracoesAmbienteServices;
         }
 
@@ -49,6 +50,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// </sumary>
         public IFormulasImpostosServices ServicoFormulasImpostos()
         {
+            this.VerificaConfiguracaoSDK();
             return _formulasImpostosServices;
         }
 
@@ -57,6 +59,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// </summary>
         public IHealthCheckServices ServicoHealthCheck()
         {
+            this.VerificaConfiguracaoSDK();
             return _healthCheckServices;
         }
 
@@ -65,6 +68,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// </summary>
         public INFCeImpostosServices ServicoNotaFiscaConsumidorlImposto()
         {
+            this.VerificaConfiguracaoSDK();
             return _nfceImpostosServices;
         }
 
@@ -73,6 +77,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// </summary>
         public INFCeRegrasFiscaisServices ServicoNotaFiscalConsumidorRegra()
         {
+            this.VerificaConfiguracaoSDK();
             return _nfceRegrasFiscaisServices;
         }
 
@@ -81,6 +86,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// </summary>
         public INFeImpostosServices ServicoNotaFiscalImposto()
         {
+            this.VerificaConfiguracaoSDK();
             return _nfeImpostosServices;
         }
 
@@ -89,6 +95,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// </summary>
         public INFeRegrasFiscaisServices ServicoNotaFiscalRegra()
         {
+            this.VerificaConfiguracaoSDK();
             return _nfeRegrasFiscaisServices;
         }
 
@@ -97,7 +104,20 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// </summary>
         public IVariaveisFiscaisServices ServicoVariaveisFiscais()
         {
+            this.VerificaConfiguracaoSDK();
             return _variaveisFiscaisServices;
+        }
+        
+        private void VerificaConfiguracaoSDK()
+        {
+            if (this._configAmbienteSDK == null)
+                throw new Exception("Nenhuma configuração de ambiente fornecida ao amiTAX - SDK.");
+
+            if (string.IsNullOrEmpty(this._configAmbienteSDK.Token))
+                throw new Exception("Nenhum 'token' de integração fornecido ao amiTAX - SDK.");
+
+            if (string.IsNullOrEmpty(this._configAmbienteSDK.URL))
+                throw new Exception("Nenhuma 'URL' de conexão fornecido ao amiTAX - SDK.");
         }
     }
 }

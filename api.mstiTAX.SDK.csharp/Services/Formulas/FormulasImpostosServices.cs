@@ -18,8 +18,10 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             this.configAmbienteSDK = configAmbienteSDK;
         }
 
-
-
+        /// <summary>
+        /// Cadastra uma nova fórmula de cálculo de imposto
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<FormulaImpostoVM>> Incluir(FormulaImpostoVM formula)
         {
             string url = configAmbienteSDK.URL + "/api/formulas";
@@ -55,6 +57,10 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             }
         }
 
+        /// <summary>
+        /// Duplica uma fórmula de cálculo de imposto
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<FormulaImpostoVM>> Duplicar(string id)
         {
             string url = configAmbienteSDK.URL + "/api/formulas/" + id + "/duplicar";
@@ -90,6 +96,10 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             }
         }
 
+        /// <summary>
+        /// Atualiza uma fórmula de cálculo de imposto
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<FormulaImpostoVM>> Atualizar(FormulaImpostoVM formula)
         {
             string url = configAmbienteSDK.URL + "/api/formulas";
@@ -126,6 +136,10 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
 
         }
 
+        /// <summary>
+        /// Apaga uma fórmula específica
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<string>> Delete(string id)
         {
             string url = configAmbienteSDK.URL + "/api/formulas/" + id;
@@ -161,6 +175,10 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             }
         }
 
+        /// <summary>
+        /// Obtem todas as fórmulas de impostos cadastradas
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<FormulaImpostoVM>> GetById(string id)
         {
             string url = configAmbienteSDK.URL + "/api/formulas/" + id;
@@ -196,6 +214,10 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             }
         }
 
+        /// <summary>
+        /// Obtem todas as fórmulas de impostos cadastradas
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<FormulaImpostoVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
         {
             string url = configAmbienteSDK.URL + "/api/formulas?$limit=" + limit + "&$skip=" + skip;
@@ -237,6 +259,10 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             }
         }
 
+        /// <summary>
+        /// Executa a carga inicial das fórmulas padrões para todos os impostos
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<string>> IncluirFormulasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/formulas/padroes/cargainicial";
@@ -272,6 +298,10 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             }
         }
 
+        /// <summary>
+        /// Exclui todas as fórmulas padrões
+        /// </summary>
+        /// <returns></returns>
         public async Task<ResultVM<string>> ExcluirFormulasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/formulas/padroes/excluirtodas";

@@ -16,6 +16,9 @@ namespace api.mstiTAX.SDK.csharp.Services.VariaveisFiscais
             _configAmbienteSDK = configAmbienteSDK;
         }
 
+        /// <summary>
+        /// Variáveis fiscais que podem ser utilizadas nas fórmulas ou expressões das regras tributárias
+        /// </summary>
         public async Task<ResultVM<VariaveisFiscaisVM>> ObterVariaveisFiscais()
         {
             string url = $"{_configAmbienteSDK.URL}/api/variaveisfiscais";

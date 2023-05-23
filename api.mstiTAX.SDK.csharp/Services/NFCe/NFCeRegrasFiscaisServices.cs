@@ -18,6 +18,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             this.configAmbienteSDK = configAmbienteSDK;
         }
 
+        /// <summary>
+        /// Cadastra uma nova regra fiscal para a NFC-e.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<RegraFiscalVM>> Incluir([FromBody] RegraFiscalVM regra)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais";
@@ -52,6 +58,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             }
         }
 
+        /// <summary>
+        /// Duplica uma regra fiscal para a NFC-e.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<RegraFiscalVM>> Duplicar(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/" + id + "/duplicar";
@@ -87,6 +99,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             }
         }
 
+        /// <summary>
+        /// Atualiza uma regra fiscal da NFC-e.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<RegraFiscalVM>> Atualizar([FromBody] RegraFiscalVM regra)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais";
@@ -122,6 +140,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             }
         }
 
+        /// <summary>
+        /// Apaga uma regra específica.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<string>> Delete(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/" + id;
@@ -157,6 +181,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             }
         }
 
+        /// <summary>
+        /// Obtem uma regra fiscal da NFC-e, através do id do documento.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<RegraFiscalVM>> GetById(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/" + id;
@@ -192,6 +222,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             }
         }
 
+        /// <summary>
+        /// Obtem todas as regras fiscais para o tipo de documento NFC-e.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<RegraFiscalVM>> GetAll([FromQuery] int limit = 100, int skip = 0, string filter = "")
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais?$limit=" + limit + "&$skip=" + skip;
@@ -233,6 +269,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             }
         }
 
+        /// <summary>
+        /// Executa a carga inicial de regras, com todas as regras padrões.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<string>> IncluirRegrasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/padroes/cargainicial";
@@ -268,6 +310,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
 
         }
 
+        /// <summary>
+        /// Exclui todas as regras padrões da NFC-e.
+        /// </summary>
+        /// <param name="regra"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<string>> ExcluirRegrasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/padroes/excluirtodas";

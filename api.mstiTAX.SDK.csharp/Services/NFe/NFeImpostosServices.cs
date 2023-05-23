@@ -17,6 +17,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             this.configAmbienteSDK = configAmbienteSDK;
         }
 
+        /// <summary>
+        /// Efetua cálculo de impostos da NF-e.
+        /// </summary>
+        /// <param name="operacaoComercial"></param>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public async Task<ResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial)
         {
             string url = $"{configAmbienteSDK.URL}/api/nfe/impostos";
