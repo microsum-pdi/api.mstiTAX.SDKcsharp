@@ -248,6 +248,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         [JsonProperty(Order = 3)]
         public ImpostoVM Imposto { get; set; }
 
+        [JsonProperty(Order = 4)]
+        public ImpostoDevolVM impostoDevol { get; set; }
+
         public struct ImpostoVM
         {
             /// <summary> 
@@ -307,5 +310,29 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 
             public VariaveisFiscaisVM VariaveisFiscais { get; set; }
         }
-    }    
+
+        public struct ImpostoDevolVM
+        {
+            /// <summary>
+            /// Percentual de mercadoria devolvida
+            /// </summary>
+            public string pDevol { get; set; }
+
+            /// <summary>
+            /// Informação de IPI devolvido
+            /// </summary>
+            public IPIDevolVM IPI { get; set; }
+
+            /// <summary>
+            /// Informação de IPI devolvido
+            /// </summary>
+            public struct IPIDevolVM
+            {
+                /// <summary>
+                /// Valor do IPI devolvido
+                /// </summary>
+                public string vIPIDevol { get; set; }
+            }
+        }
+    }
 }
