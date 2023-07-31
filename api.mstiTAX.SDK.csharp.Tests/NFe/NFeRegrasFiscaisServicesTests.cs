@@ -11,7 +11,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
     {
         private NFeRegrasFiscaisServices nFeRegrasFiscaisServices;
 
-        private ResultVM<RegraFiscalVM> regra;
+        private TaxResultVM<RegraFiscalVM> regra;
 
         public NFeRegrasFiscaisServicesTests()
         {
@@ -116,8 +116,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         {
             await GetData();
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Incluir(regra.GetFirstData());
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Incluir(regra.GetFirstData());
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
@@ -127,8 +127,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
 
             string idRegra = regra.GetFirstData().Id;
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Duplicar(idRegra);
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Duplicar(idRegra);
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
@@ -138,8 +138,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
 
             regra.GetFirstData().Descricao = "Nova Regra Atualizada";
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Atualizar(regra.GetFirstData());
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.Atualizar(regra.GetFirstData());
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
@@ -223,12 +223,12 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
 
             var data =  JsonConvert.DeserializeObject<RegraFiscalVM>(jsonData);
 
-            ResultVM<RegraFiscalVM> novaRegraCadastrada = await nFeRegrasFiscaisServices.Incluir(data);
+            TaxResultVM<RegraFiscalVM> novaRegraCadastrada = await nFeRegrasFiscaisServices.Incluir(data);
 
             string idRegra = novaRegraCadastrada.GetFirstData().Id;
 
-            ResultVM<string> regraPack = await nFeRegrasFiscaisServices.Delete(idRegra);
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<string> regraPack = await nFeRegrasFiscaisServices.Delete(idRegra);
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
@@ -238,32 +238,32 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
 
             string idRegra = regra.GetFirstData().Id;
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetById(idRegra);
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetById(idRegra);
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task RetornaTodasRegras()
         {
 
-            ResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetAll();
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFeRegrasFiscaisServices.GetAll();
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task IncluirTodasRegrasPadroes()
         {
 
-            ResultVM<string> regraPack = await nFeRegrasFiscaisServices.IncluirRegrasPadroes();
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<string> regraPack = await nFeRegrasFiscaisServices.IncluirRegrasPadroes();
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task ExcluirTodasFormulasPadroes()
         {
 
-            ResultVM<string> regraPack = await nFeRegrasFiscaisServices.ExcluirRegrasPadroes();
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<string> regraPack = await nFeRegrasFiscaisServices.ExcluirRegrasPadroes();
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
     }
 }

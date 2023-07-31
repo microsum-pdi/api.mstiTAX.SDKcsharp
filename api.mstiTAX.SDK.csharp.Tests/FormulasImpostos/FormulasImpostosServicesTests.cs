@@ -12,7 +12,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         private FormulasImpostosServices formulasServices;
         private TaxSDKServices _taxSDKServices;
 
-        private ResultVM<FormulaImpostoVM> formula;
+        private TaxResultVM<FormulaImpostoVM> formula;
 
         public FormulasImpostosServicesTests()
         {
@@ -52,8 +52,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
             
             FormulaImpostoVM novaFormula = formula.GetFirstData();
 
-            ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Incluir(novaFormula);
-            Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
+            TaxResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Incluir(novaFormula);
+            Assert.Equal(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
 
         [Fact]
@@ -63,9 +63,9 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
 
             string idFormula = formula.GetFirstData().Id;
 
-            ResultVM<FormulaImpostoVM> formulaPack = await _taxSDKServices.ServicoFormulasImpostos()
+            TaxResultVM<FormulaImpostoVM> formulaPack = await _taxSDKServices.ServicoFormulasImpostos()
                                                                           .Duplicar(idFormula);
-            Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
+            Assert.Equal(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
 
         [Fact]
@@ -77,8 +77,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
             
             formulaEditada.Nome = "Cálculo Fórmula Atualizado";
             
-            ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Atualizar(formulaEditada);
-            Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
+            TaxResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Atualizar(formulaEditada);
+            Assert.Equal(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
 
         [Fact]
@@ -96,15 +96,15 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
                 Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
             };
 
-            ResultVM<FormulaImpostoVM> formulaPack = await _taxSDKServices.ServicoFormulasImpostos()
+            TaxResultVM<FormulaImpostoVM> formulaPack = await _taxSDKServices.ServicoFormulasImpostos()
                                                                           .Incluir(novaFormula);
 
             idFormula = formulaPack.GetFirstData().Id;
 
-            ResultVM<string> formulaDeletada = await _taxSDKServices.ServicoFormulasImpostos()
+            TaxResultVM<string> formulaDeletada = await _taxSDKServices.ServicoFormulasImpostos()
                                                                     .Delete(idFormula);
 
-            Assert.Equal(EHttpStatusCode.OK, formulaDeletada.HttpStatusCode);
+            Assert.Equal(TaxEHttpStatusCode.OK, formulaDeletada.HttpStatusCode);
         }
 
         [Fact]
@@ -114,30 +114,30 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
 
             string idFormula = formula.GetFirstData().Id;
 
-            ResultVM<FormulaImpostoVM> formulaPack = await formulasServices.GetById(idFormula);
-            Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
+            TaxResultVM<FormulaImpostoVM> formulaPack = await formulasServices.GetById(idFormula);
+            Assert.Equal(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task RetornaTodasFormulas()
         {
-            ResultVM<FormulaImpostoVM> formulasPack = await formulasServices.GetAll();
-            Assert.Equal(EHttpStatusCode.OK, formulasPack.HttpStatusCode);
+            TaxResultVM<FormulaImpostoVM> formulasPack = await formulasServices.GetAll();
+            Assert.Equal(TaxEHttpStatusCode.OK, formulasPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task IncluirTodasFormulasPadroes()
         {
-            ResultVM<string> formulaPack = await formulasServices.IncluirFormulasPadroes();
-            Assert.Equal(EHttpStatusCode.OK, formulaPack.HttpStatusCode);
+            TaxResultVM<string> formulaPack = await formulasServices.IncluirFormulasPadroes();
+            Assert.Equal(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task ExcluirTodasFormulasPadroes()
         {
-            ResultVM<string> formulaPack = await formulasServices.ExcluirFormulasPadroes();
+            TaxResultVM<string> formulaPack = await formulasServices.ExcluirFormulasPadroes();
             //Esse método tende a falhar para que a integridade do banco seja mantida
-            Assert.Equal(EHttpStatusCode.BadRequest, formulaPack.HttpStatusCode);
+            Assert.Equal(TaxEHttpStatusCode.BadRequest, formulaPack.HttpStatusCode);
         }
     }
 }
