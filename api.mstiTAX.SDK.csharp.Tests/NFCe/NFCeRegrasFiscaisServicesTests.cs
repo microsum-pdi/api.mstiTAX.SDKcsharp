@@ -11,7 +11,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
     {
         private NFCeRegrasFiscaisServices nFCeRegrasFiscaisServices;
 
-        private ResultVM<RegraFiscalVM> regra;
+        private TaxResultVM<RegraFiscalVM> regra;
 
         public NFCeRegrasFiscaisServicesTests()
         {
@@ -108,8 +108,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
         {
             await GetData();
 
-            ResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.Incluir(regra.GetFirstData());
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.Incluir(regra.GetFirstData());
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
@@ -119,8 +119,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
 
             string idRegra = regra.GetFirstData().Id;
 
-            ResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.Duplicar(idRegra);
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.Duplicar(idRegra);
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
@@ -130,8 +130,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
 
             regra.GetFirstData().Descricao = "Nova Regra Atualizada";
 
-            ResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.Atualizar(regra.GetFirstData());
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.Atualizar(regra.GetFirstData());
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
@@ -208,8 +208,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
 
             string idRegra = regra.GetFirstData().Id;
                         
-            ResultVM<string> regraPack = await nFCeRegrasFiscaisServices.Delete(idRegra);
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<string> regraPack = await nFCeRegrasFiscaisServices.Delete(idRegra);
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
@@ -219,32 +219,32 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
             
             string idRegra = regra.GetFirstData().Id;
 
-            ResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.GetById(idRegra);
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.GetById(idRegra);
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task RetornaTodasRegras()
         {
 
-            ResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.GetAll();
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.GetAll();
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task IncluirTodasRegrasPadroes()
         {
 
-            ResultVM<string> regraPack = await nFCeRegrasFiscaisServices.IncluirRegrasPadroes();
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<string> regraPack = await nFCeRegrasFiscaisServices.IncluirRegrasPadroes();
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task ExcluirTodasFormulasPadroes()
         {
 
-            ResultVM<string> regraPack = await nFCeRegrasFiscaisServices.ExcluirRegrasPadroes();
-            Assert.Equal(EHttpStatusCode.OK, regraPack.HttpStatusCode);
+            TaxResultVM<string> regraPack = await nFCeRegrasFiscaisServices.ExcluirRegrasPadroes();
+            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
     }
 }

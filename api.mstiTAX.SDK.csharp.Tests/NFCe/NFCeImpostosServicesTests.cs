@@ -131,8 +131,8 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
         {
             var operacaoComercial = GetData();
 
-            ResultVM<AplicarRegrasFiscaisRespostaVM> regrasAplicadas = await nFCeImpostosServices.CalcularImpostos(operacaoComercial);
-            Assert.Equal(EHttpStatusCode.OK, regrasAplicadas.HttpStatusCode);
+            TaxResultVM<AplicarRegrasFiscaisRespostaVM> regrasAplicadas = await nFCeImpostosServices.CalcularImpostos(operacaoComercial);
+            Assert.Equal(TaxEHttpStatusCode.OK, regrasAplicadas.HttpStatusCode);
         }
     }
 }
