@@ -10,7 +10,7 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
         /// </summary>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        Task<TaxResultVM<ConfiguracoesTAXVM>> ObtemConfiguracoes();
+        Task<TaxResultVM<ConfiguracoesTaxVM>> ObtemConfiguracoes();
         
         /// <summary>
         /// Configura o ambiente da empresa, na API.TAX.
@@ -18,6 +18,6 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
         /// <param name="configuracoes"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        Task<TaxResultVM<ConfiguracoesTAXVM>> AtualizaConfiguracoes(ConfiguracoesTAXVM configuracoes);
+        Task<TaxResultVM<ConfiguracoesTaxVM>> AtualizaConfiguracoes(ConfiguracoesTaxVM configuracoes);
     }
 }

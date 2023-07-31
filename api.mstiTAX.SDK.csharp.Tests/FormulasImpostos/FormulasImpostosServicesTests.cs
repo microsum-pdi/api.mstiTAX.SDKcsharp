@@ -32,13 +32,12 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
                 return;
             }
 
-            formula.Data.Add(new()
-            {
-                Nome = "Cálculo Fórmula Teste 2",
-                Padrao = "Não",
-                Descricao = "Nova fórmula de teste",
-                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
-            });
+            formula.Data.Add(new(
+                "Cálculo Fórmula Teste 2",
+                "Não",
+                "Nova fórmula de teste",
+                "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
+            ));
 
             formula = await _taxSDKServices.ServicoFormulasImpostos()
                                            .Incluir(formula.GetFirstData());
@@ -88,13 +87,12 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
             //Id da formula a ser excluida
             string idFormula = "";
 
-            FormulaImpostoVM novaFormula = new()
-            {
-                Nome = "Cálculo Fórmula Teste 2",
-                Padrao = "Não",
-                Descricao = "Nova fórmula de teste",
-                Expressao = "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
-            };
+            FormulaImpostoVM novaFormula = new(
+                "Cálculo Fórmula Teste 2",
+                "Não",
+                "Nova fórmula de teste",
+                "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
+            );
 
             TaxResultVM<FormulaImpostoVM> formulaPack = await _taxSDKServices.ServicoFormulasImpostos()
                                                                           .Incluir(novaFormula);
