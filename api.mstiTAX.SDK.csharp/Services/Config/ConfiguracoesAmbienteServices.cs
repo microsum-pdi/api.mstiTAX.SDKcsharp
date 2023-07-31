@@ -21,16 +21,16 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         /// </summary>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<TaxResultVM<ConfiguracoesTaxVM>> ObtemConfiguracoes()
+        public async Task<TaxResultVM<ConfiguracoesTAXVM>> ObtemConfiguracoes()
         {
             string url = $"{configAmbienteSDK.URL}/api/config";
-            TaxResultVM<ConfiguracoesTaxVM> retorno = new();
+            TaxResultVM<ConfiguracoesTAXVM> retorno = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                var resposta = JsonConvert.DeserializeObject<TaxResultVM<ConfiguracoesTaxVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<ConfiguracoesTAXVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
@@ -62,16 +62,16 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         /// <param name="configuracoes"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<TaxResultVM<ConfiguracoesTaxVM>> AtualizaConfiguracoes(ConfiguracoesTaxVM configuracoes)
+        public async Task<TaxResultVM<ConfiguracoesTAXVM>> AtualizaConfiguracoes(ConfiguracoesTAXVM configuracoes)
         {
             string url = $"{configAmbienteSDK.URL}/api/config";
-            TaxResultVM<ConfiguracoesTaxVM> retorno = new();
+            TaxResultVM<ConfiguracoesTAXVM> retorno = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPut(configuracoes, url);
 
-                var resposta = JsonConvert.DeserializeObject<TaxResultVM<ConfiguracoesTaxVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<ConfiguracoesTAXVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
