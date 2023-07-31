@@ -2,7 +2,7 @@
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
-    public enum EUF
+    public enum TaxEUF
     {
         /// Acre
         [EnumMember(Value = "AC")]

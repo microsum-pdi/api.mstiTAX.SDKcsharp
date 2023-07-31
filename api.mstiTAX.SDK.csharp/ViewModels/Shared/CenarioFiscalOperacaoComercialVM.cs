@@ -1,66 +1,157 @@
-﻿using Newtonsoft.Json;
+﻿using api.mstiTAX.SDK.csharp.Extensions;
+using api.mstiTAX.SDK.csharp.Resources;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
-    public class CenarioFiscalOperacaoComercialVM
+    public class CenarioFiscalOperacaoComercialVM : CenarioFiscalBaseVM
     {
-        [JsonProperty(Order = 1)]
-        public EntidadeComercialVM? Emitente { get; set; }
+        public CenarioFiscalOperacaoComercialVM(
+            EntidadeComercialVM Emitente, EntidadeComercialVM Destinatario, int? FinNFe,
+            int? Destinacao, int? LocalDestinacao,
+            int? Operacao, string? OperacaoInternacional, List<CampoAdicionalVM> CamposAdicionais
+            ) : base(Emitente, Destinatario, FinNFe, Destinacao, LocalDestinacao,
+            Operacao, OperacaoInternacional, CamposAdicionais)
+        {
+            this.Emitente = Emitente;
+            this.Destinatario = Destinatario;
+            this.FinNFe = FinNFe;
+            this.Destinacao = Destinacao;
+            this.LocalDestinacao = LocalDestinacao;
+            this.Operacao = Operacao;
+            this.CamposAdicionais = CamposAdicionais;
 
-        [JsonProperty(Order = 2)]
-        public EntidadeComercialVM? Destinatario { get; set; }
+            //Adiciona os campos adicionais da operação comercial na lista de itens validáveis
+            for (int i = 0; i < CamposAdicionais?.Count; i++)
+            {
+                AddNotifications(CamposAdicionais[i]);
+            }
 
-        /// <summary> 
-        /// Finalidade de emissão da NF-e
-        /// 
-        /// <para>1 - NF-e normal</para> 
-        /// <para>2 - NF-e complementar</para> 
-        /// <para>3 - NF-e de ajuste</para> 
-        /// <para>4 - Devolução de mercadoria</para> 
-        /// </summary> 
-        [JsonProperty(Order = 3)]
-        public int? FinNFe { get; set; }
+            ExecutaValidacoes();
+        }
 
-        /// <summary> 
-        /// Tipo de destinação das mercadorias
-        /// 
-        /// <para>1 - Comercio</para> 
-        /// <para>2 - Consumo</para> 
-        /// </summary> 
-        [JsonProperty(Order = 4)]
-        public int? Destinacao { get; set; }
+        private void ExecutaValidacoes()
+        {
+            if (!FinNFe.ToString().ContainedInList(false, "1", "2", "3", "4"))
+            {
+                AddNotification("CenarioFiscal.FinNFe (" + FinNFe + ")", TaxResources.CenarioFiscalFinalidadeIncorreta);
+            }
 
-        /// <summary> 
-        /// Local de destinação das mercadorias (idDest)
-        /// 
-        /// <para>1 - Interna</para> 
-        /// <para>2 - Interestadual</para> 
-        /// <para>3 - Internacional</para> 
-        /// </summary> 
-        [JsonProperty(Order = 5)]
-        public int? LocalDestinacao { get; set; }
+            if (!Destinacao.ToString().ContainedInList(false, "1", "2"))
+            {
+                AddNotification("CenarioFiscal.Destinacao (" + Destinacao + ")", TaxResources.CenarioFiscalDestinacaoIncorreta);
+            }
 
-        /// <summary> 
-        /// Tipo de Operação
-        /// 
-        /// <para>0 - Entrada</para> 
-        /// <para>1 - Saída</para> 
-        /// </summary> 
-        [JsonProperty(Order = 6)]
-        public int? Operacao { get; set; }
+            if (!LocalDestinacao.ToString().ContainedInList(false, "1", "2", "3"))
+            {
+                AddNotification("CenarioFiscal.LocalDestinacao (" + LocalDestinacao + ")", TaxResources.CenarioFiscalLocalDestinacaoIncorreta);
+            }
 
-        /// <summary>
-        /// Indica se é uma importação ou uma devolução de importação
-        /// 
-        /// <para>Sim/Não</para> 
-        /// </summary>
-        [JsonProperty(Order = 7)]
-        public string OperacaoInternacional { get; set; }
+            if (!Operacao.ToString().ContainedInList(false, "0", "1"))
+            {
+                AddNotification("CenarioFiscal.Operacao (" + Operacao + ")", TaxResources.CenarioFiscalOperacaoIncorreta);
+            }
 
-        /// <summary>
-        /// Campos adicionais do cabeçalho da operação comercial, para os quais, poderão ser criadas regras 
-        /// </summary>
-        [JsonProperty(Order = 8)]
-        public List<CampoAdicionalVM>? CamposAdicionais { get; set; }
+            if (string.IsNullOrEmpty(OperacaoInternacional))
+            {
+                AddNotification("CenarioFiscal.OperacaoInternacional (" + OperacaoInternacional + ")", TaxResources.CenarioFiscalOperacaoInternacional);
+            }
+            else if (!OperacaoInternacional.ToString().ContainedInList(false, "Sim", "Não"))
+            {
+                AddNotification("CenarioFiscal.OperacaoInternacional (" + OperacaoInternacional + ")", TaxResources.CenarioFiscalOperacaoInternacional);
+            }
+
+            //Emitente
+            if (Emitente.UF == null)
+            {
+                AddNotification("CenarioFiscal.Emitente.UF (" + Emitente.UF + ")", TaxResources.RemetenteUFPreenchidoIncorretamente);
+            }
+
+            if (Emitente.ContribuinteICMS == null)
+            {
+                AddNotification("CenarioFiscal.Emitente.ContribuinteICMS (" + Emitente.ContribuinteICMS + ")", TaxResources.RemetenteContribuintePreenchidoIncorretamente);
+            }
+
+            if (!Emitente.RegimeTributario.ToString().ContainedInList(false, "1", "2", "3"))
+            {
+                AddNotification("CenarioFiscal.Emitente.RegimeTributario (" + Emitente.RegimeTributario + ")", TaxResources.RemetenteRegimeTributarioPreenchidoIncorretamente);
+            }
+
+            if (!Emitente.IndIEDest.ToString().ContainedInList(false, "1", "2", "9"))
+            {
+                AddNotification("CenarioFiscal.Emitente.IndIEDest (" + Emitente.IndIEDest + ")", TaxResources.RemetenteIndicadorDaIeIncorreto);
+            }
+
+            // Cumulatividade do regime de apuração
+            if (Emitente.LucroRealCumulativo == "Sim" && Emitente.LucroRealNaoCumulativo == "Sim")
+            {
+                AddNotification("CenarioFiscal.Emitente.LucroReal...", TaxResources.RemetenteIndicadorCumulatividade);
+            }
+
+            // LucroRealCumulativo
+            if (string.IsNullOrEmpty(Emitente.LucroRealCumulativo))
+            {
+                AddNotification("CenarioFiscal.Emitente.LucroRealCumulativo (" + Emitente.LucroRealCumulativo + ")", TaxResources.RemetenteLucroRealCumulativoIncorreto);
+            }
+            else if (!Emitente.LucroRealCumulativo.ToString().ContainedInList(false, "Sim", "Não"))
+            {
+                AddNotification("CenarioFiscal.Emitente.LucroRealCumulativo (" + Emitente.LucroRealCumulativo + ")", TaxResources.RemetenteLucroRealCumulativoIncorreto);
+            }
+
+            // LucroRealNaoCumulativo
+            if (string.IsNullOrEmpty(Emitente.LucroRealNaoCumulativo))
+            {
+                AddNotification("CenarioFiscal.Emitente.LucroRealNaoCumulativo (" + Emitente.LucroRealNaoCumulativo + ")", TaxResources.RemetenteLucroRealNaoCumulativoIncorreto);
+            }
+            else if (!Emitente.LucroRealNaoCumulativo.ToString().ContainedInList(false, "Sim", "Não"))
+            {
+                AddNotification("CenarioFiscal.Emitente.LucroRealNaoCumulativo (" + Emitente.LucroRealNaoCumulativo + ")", TaxResources.RemetenteLucroRealNaoCumulativoIncorreto);
+            }
+
+            // IndustrialOuEquiparado
+            if (string.IsNullOrEmpty(Emitente.IndustrialOuEquiparado))
+            {
+                AddNotification("CenarioFiscal.Emitente.IndustrialOuEquiparado (" + Emitente.IndustrialOuEquiparado + ")", TaxResources.RemetenteIndustrialOuEquiparadoIncorreto);
+            }
+            else if (!Emitente.IndustrialOuEquiparado.ToString().ContainedInList(false, "Sim", "Não"))
+            {
+                AddNotification("CenarioFiscal.Emitente.IndustrialOuEquiparado (" + Emitente.IndustrialOuEquiparado + ")", TaxResources.RemetenteIndustrialOuEquiparadoIncorreto);
+            }
+
+            //Adiciona os campos adicionais do emitente na lista de itens validáveis
+            for (int i = 0; i < Emitente.CamposAdicionais?.Count; i++)
+            {
+                AddNotifications(Emitente.CamposAdicionais[i]);
+            }
+
+            //Destinatário
+            if (Destinatario.UF == null)
+            {
+                AddNotification("Destinatário.UF (" + Destinatario.UF + ")", TaxResources.DestinatarioUFPreenchidoIncorretamente);
+            }
+
+            if (Destinatario.ContribuinteICMS == null)
+            {
+                AddNotification("Destinatário.ContribuinteICMS (" + Destinatario.ContribuinteICMS + ")", TaxResources.DestinatarioContribuintePreenchidoIncorretamente);
+            }
+
+            if (Destinatario?.ContribuinteICMS == "Sim")
+            {
+                if (!Destinatario.RegimeTributario.ToString().ContainedInList(false, "1", "2", "3"))
+                {
+                    AddNotification("Destinatário.RegimeTributario (" + Destinatario.RegimeTributario + ")", TaxResources.DestinatarioRegimeTributarioPreenchidoIncorretamente);
+                }
+            }
+
+            if (!Destinatario.IndIEDest.ToString().ContainedInList(false, "1", "2", "9"))
+            {
+                AddNotification("Destinatário.IndIEDest (" + Destinatario.IndIEDest + ")", TaxResources.DestinatarioIndicadorDaIeIncorreto);
+            }
+
+            //Adiciona os campos adicionais do destinatário na lista de itens validáveis
+            for (int i = 0; i < Destinatario.CamposAdicionais?.Count; i++)
+            {
+                AddNotifications(Destinatario.CamposAdicionais[i]);
+            }
+        }
     }
 }

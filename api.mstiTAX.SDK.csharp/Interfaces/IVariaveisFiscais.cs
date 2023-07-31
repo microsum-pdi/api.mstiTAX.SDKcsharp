@@ -8,6 +8,6 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
         /// <summary>
         /// Variáveis fiscais que podem ser utilizadas nas fórmulas ou expressões das regras tributárias
         /// </summary>
-        Task<ResultVM<VariaveisFiscaisVM>> ObterVariaveisFiscais();
+        Task<TaxResultVM<VariaveisFiscaisVM>> ObterVariaveisFiscais();
     }
 }

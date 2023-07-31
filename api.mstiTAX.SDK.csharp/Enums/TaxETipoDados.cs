@@ -2,7 +2,7 @@
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
-    public enum ETipoDados
+    public enum TaxETipoDados
     {
         [EnumMember(Value = "Numerico")]
         Numerico = 0,

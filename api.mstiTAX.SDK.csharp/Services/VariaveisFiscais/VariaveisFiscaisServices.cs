@@ -19,20 +19,20 @@ namespace api.mstiTAX.SDK.csharp.Services.VariaveisFiscais
         /// <summary>
         /// Variáveis fiscais que podem ser utilizadas nas fórmulas ou expressões das regras tributárias
         /// </summary>
-        public async Task<ResultVM<VariaveisFiscaisVM>> ObterVariaveisFiscais()
+        public async Task<TaxResultVM<VariaveisFiscaisVM>> ObterVariaveisFiscais()
         {
             string url = $"{_configAmbienteSDK.URL}/api/variaveisfiscais";
-            ResultVM<VariaveisFiscaisVM> result = new();
+            TaxResultVM<VariaveisFiscaisVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
-                var resposta = JsonConvert.DeserializeObject<ResultVM<VariaveisFiscaisVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<VariaveisFiscaisVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(Enums.EHttpStatusCode.BadRequest)
+                        .WithStatusCode(Enums.TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Não foi possível estabelecer uma conexão com a API com os dados fornecidos.");
                 }
                 else

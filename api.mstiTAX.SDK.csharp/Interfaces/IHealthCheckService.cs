@@ -7,6 +7,6 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
         /// <summary>
         /// Teste de funcionamento da API.
         /// </summary>
-        Task<ResultVM<string>> HealthCheck();
+        Task<TaxResultVM<string>> HealthCheck();
     }
 }

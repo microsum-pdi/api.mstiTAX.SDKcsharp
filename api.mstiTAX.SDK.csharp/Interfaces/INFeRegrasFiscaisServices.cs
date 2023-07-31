@@ -12,7 +12,7 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.NFe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public Task<ResultVM<string>> IncluirRegrasPadroes();
+        public Task<TaxResultVM<string>> IncluirRegrasPadroes();
 
         /// <summary>
         /// Exclui todas as regras padrões da NF-e.
@@ -20,6 +20,6 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.NFe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public Task<ResultVM<string>> ExcluirRegrasPadroes();
+        public Task<TaxResultVM<string>> ExcluirRegrasPadroes();
     }
 }

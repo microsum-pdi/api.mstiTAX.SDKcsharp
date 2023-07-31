@@ -13,7 +13,7 @@ namespace api.mstiTAX.SDK.csharp.Enums
     /// <para>405 - O servidor não entendeu a requisição pois está com uma sintaxe inválida</para> 
     /// <para>500 - Erro interno no servidor</para> 
     /// </summary> 
-    public enum EHttpStatusCode
+    public enum TaxEHttpStatusCode
     {
         /// <summary>
         /// Quando a requisição for processada com sucesso

@@ -22,22 +22,22 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// Cadastra uma nova fórmula de cálculo de imposto
         /// </summary>
         /// <returns></returns>
-        public async Task<ResultVM<FormulaImpostoVM>> Incluir(FormulaImpostoVM formula)
+        public async Task<TaxResultVM<FormulaImpostoVM>> Incluir(FormulaImpostoVM formula)
         {
             string url = configAmbienteSDK.URL + "/api/formulas";
 
-            ResultVM<FormulaImpostoVM> result = new();
+            TaxResultVM<FormulaImpostoVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPost(formula, url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao incluir Fórmula.");
                 }
                 else
@@ -61,22 +61,22 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// Duplica uma fórmula de cálculo de imposto
         /// </summary>
         /// <returns></returns>
-        public async Task<ResultVM<FormulaImpostoVM>> Duplicar(string id)
+        public async Task<TaxResultVM<FormulaImpostoVM>> Duplicar(string id)
         {
             string url = configAmbienteSDK.URL + "/api/formulas/" + id + "/duplicar";
 
-            ResultVM<FormulaImpostoVM> result = new();
+            TaxResultVM<FormulaImpostoVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPost("", url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao duplicar Fórmula.");
                 }
                 else
@@ -100,22 +100,22 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// Atualiza uma fórmula de cálculo de imposto
         /// </summary>
         /// <returns></returns>
-        public async Task<ResultVM<FormulaImpostoVM>> Atualizar(FormulaImpostoVM formula)
+        public async Task<TaxResultVM<FormulaImpostoVM>> Atualizar(FormulaImpostoVM formula)
         {
             string url = configAmbienteSDK.URL + "/api/formulas";
 
-            ResultVM<FormulaImpostoVM> result = new();
+            TaxResultVM<FormulaImpostoVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPut(formula, url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao atualizar Fórmula.");
                 }
                 else
@@ -140,22 +140,22 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// Apaga uma fórmula específica
         /// </summary>
         /// <returns></returns>
-        public async Task<ResultVM<string>> Delete(string id)
+        public async Task<TaxResultVM<string>> Delete(string id)
         {
             string url = configAmbienteSDK.URL + "/api/formulas/" + id;
 
-            ResultVM<string> result = new();
+            TaxResultVM<string> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaDelete(url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao excluir Fórmula.");
                 }
                 else
@@ -179,22 +179,22 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// Obtem todas as fórmulas de impostos cadastradas
         /// </summary>
         /// <returns></returns>
-        public async Task<ResultVM<FormulaImpostoVM>> GetById(string id)
+        public async Task<TaxResultVM<FormulaImpostoVM>> GetById(string id)
         {
             string url = configAmbienteSDK.URL + "/api/formulas/" + id;
 
-            ResultVM<FormulaImpostoVM> result = new();
+            TaxResultVM<FormulaImpostoVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Não foi possível obter a Fórmula pelo id.");
                 }
                 else
@@ -218,7 +218,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// Obtem todas as fórmulas de impostos cadastradas
         /// </summary>
         /// <returns></returns>
-        public async Task<ResultVM<FormulaImpostoVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
+        public async Task<TaxResultVM<FormulaImpostoVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
         {
             string url = configAmbienteSDK.URL + "/api/formulas?$limit=" + limit + "&$skip=" + skip;
 
@@ -227,18 +227,18 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
                 url += "$filter=" + filter;
             }
 
-            ResultVM<FormulaImpostoVM> result = new();
+            TaxResultVM<FormulaImpostoVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao buscar as fórmulas.");
                 }
                 else
@@ -263,22 +263,22 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// Executa a carga inicial das fórmulas padrões para todos os impostos
         /// </summary>
         /// <returns></returns>
-        public async Task<ResultVM<string>> IncluirFormulasPadroes()
+        public async Task<TaxResultVM<string>> IncluirFormulasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/formulas/padroes/cargainicial";
 
-            ResultVM<string> result = new();
+            TaxResultVM<string> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPut("", url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao incluir fórmulas padrões");
                 }
                 else
@@ -302,21 +302,21 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// Exclui todas as fórmulas padrões
         /// </summary>
         /// <returns></returns>
-        public async Task<ResultVM<string>> ExcluirFormulasPadroes()
+        public async Task<TaxResultVM<string>> ExcluirFormulasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/formulas/padroes/excluirtodas";
-            ResultVM<string> result = new();
+            TaxResultVM<string> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaDelete(url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao excluir fórmulas padrões");
                 }
                 else

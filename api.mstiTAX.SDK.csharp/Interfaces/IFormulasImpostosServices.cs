@@ -9,12 +9,12 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.Formulas
         /// Realiza a carga inicial das fórmulas de imposto.
         /// </summary>
         /// <returns></returns>
-        public Task<ResultVM<string>> IncluirFormulasPadroes();
+        public Task<TaxResultVM<string>> IncluirFormulasPadroes();
 
         /// <summary>
         /// Remove todas as fórmulas registradas previamente.
         /// </summary>
         /// <returns></returns>
-        public Task<ResultVM<string>> ExcluirFormulasPadroes();
+        public Task<TaxResultVM<string>> ExcluirFormulasPadroes();
     }
 }

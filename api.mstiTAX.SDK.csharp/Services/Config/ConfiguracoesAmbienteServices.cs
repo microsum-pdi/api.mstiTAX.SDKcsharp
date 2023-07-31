@@ -21,21 +21,21 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         /// </summary>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<ConfiguracoesTAXVM>> ObtemConfiguracoes()
+        public async Task<TaxResultVM<ConfiguracoesTaxVM>> ObtemConfiguracoes()
         {
             string url = $"{configAmbienteSDK.URL}/api/config";
-            ResultVM<ConfiguracoesTAXVM> retorno = new();
+            TaxResultVM<ConfiguracoesTaxVM> retorno = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<ConfiguracoesTAXVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<ConfiguracoesTaxVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     retorno
-                        .WithStatusCode(Enums.EHttpStatusCode.BadRequest)
+                        .WithStatusCode(Enums.TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Não foi possível obter a configuração do ambiente.");
                 }
                 else
@@ -62,21 +62,21 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         /// <param name="configuracoes"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<ConfiguracoesTAXVM>> AtualizaConfiguracoes(ConfiguracoesTAXVM configuracoes)
+        public async Task<TaxResultVM<ConfiguracoesTaxVM>> AtualizaConfiguracoes(ConfiguracoesTaxVM configuracoes)
         {
             string url = $"{configAmbienteSDK.URL}/api/config";
-            ResultVM<ConfiguracoesTAXVM> retorno = new();
+            TaxResultVM<ConfiguracoesTaxVM> retorno = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPut(configuracoes, url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<ConfiguracoesTAXVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<ConfiguracoesTaxVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     retorno
-                        .WithStatusCode(Enums.EHttpStatusCode.BadRequest)
+                        .WithStatusCode(Enums.TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao atualizar a configuração do ambiente da API.TAX.");
                 }
                 else

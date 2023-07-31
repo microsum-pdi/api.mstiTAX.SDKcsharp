@@ -1,10 +1,4 @@
-﻿using Newtonsoft.Json.Linq;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.Serialization;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
@@ -21,7 +15,7 @@ namespace api.mstiTAX.SDK.csharp.Enums
     /// <para>    Ex.: CFOP, bases de cálculo, alíquotas, impostos, etc.</para> 
     /// <para>6 - OperacaoFiscal - Manipulam o cabeçalho ou rodapé da operação fiscal.</para> 
     /// </summary> 
-    public enum ETipoRegra
+    public enum TaxETipoRegra
     {
         /// <summary>
         /// Aliquota - Manipulam as variáveis fiscais que representam as alíquotas dos impostos

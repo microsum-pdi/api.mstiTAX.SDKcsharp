@@ -18,20 +18,20 @@ namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
         /// <summary>
         /// Teste de funcionamento da API
         /// </summary>
-        public async Task<ResultVM<string>> HealthCheck()
+        public async Task<TaxResultVM<string>> HealthCheck()
         {
             string url = $"{_configAmbienteSDK.URL}/api/health";
-            ResultVM<string> result = new();
+            TaxResultVM<string> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
-                var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(Enums.EHttpStatusCode.BadRequest)
+                        .WithStatusCode(Enums.TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Não foi possível estabelecer uma conexão com a API com os dados fornecidos.");
                 }
                 else

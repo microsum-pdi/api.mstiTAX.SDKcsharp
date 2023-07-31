@@ -24,21 +24,21 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<RegraFiscalVM>> Incluir([FromBody] RegraFiscalVM regra)
+        public async Task<TaxResultVM<RegraFiscalVM>> Incluir([FromBody] RegraFiscalVM regra)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais";
-            ResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPost(regra, url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao incluir Regra Fiscal para a NFC-e.");
                 }
                 else
@@ -64,22 +64,22 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<RegraFiscalVM>> Duplicar(string id)
+        public async Task<TaxResultVM<RegraFiscalVM>> Duplicar(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/" + id + "/duplicar";
 
-            ResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPost("", url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao duplicar Regra Fiscal para a NFC-e.");
                 }
                 else
@@ -105,22 +105,22 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<RegraFiscalVM>> Atualizar([FromBody] RegraFiscalVM regra)
+        public async Task<TaxResultVM<RegraFiscalVM>> Atualizar([FromBody] RegraFiscalVM regra)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais";
 
-            ResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPut(regra, url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao atualizar Regra Fiscal para a NFC-e.");
                 }
                 else
@@ -146,22 +146,22 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<string>> Delete(string id)
+        public async Task<TaxResultVM<string>> Delete(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/" + id;
 
-            ResultVM<string> result = new();
+            TaxResultVM<string> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaDelete(url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao deletar Regra Fiscal para a NFC-e.");
                 }
                 else
@@ -187,22 +187,22 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<RegraFiscalVM>> GetById(string id)
+        public async Task<TaxResultVM<RegraFiscalVM>> GetById(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/" + id;
 
-            ResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Não foi possível obter a Regra Fiscal pelo id.");
                 }
                 else
@@ -228,7 +228,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<RegraFiscalVM>> GetAll([FromQuery] int limit = 100, int skip = 0, string filter = "")
+        public async Task<TaxResultVM<RegraFiscalVM>> GetAll([FromQuery] int limit = 100, int skip = 0, string filter = "")
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais?$limit=" + limit + "&$skip=" + skip;
 
@@ -237,18 +237,18 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
                 url += "$filter=" + filter;
             }
 
-            ResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaGet(url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao buscar as Regras Fiscais da NFC-e.");
                 }
                 else
@@ -275,21 +275,21 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<string>> IncluirRegrasPadroes()
+        public async Task<TaxResultVM<string>> IncluirRegrasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/padroes/cargainicial";
-            ResultVM<string> result = new();
+            TaxResultVM<string> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaPut("", url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao incluir regras padrões");
                 }
                 else
@@ -316,22 +316,22 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public async Task<ResultVM<string>> ExcluirRegrasPadroes()
+        public async Task<TaxResultVM<string>> ExcluirRegrasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/padroes/excluirtodas";
 
-            ResultVM<string> result = new();
+            TaxResultVM<string> result = new();
 
             try
             {
                 HttpResponseMessage response = await ExecutaDelete(url);
 
-                var resposta = JsonConvert.DeserializeObject<ResultVM<string>>(await response.Content.ReadAsStringAsync());
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
                 if (resposta == null)
                 {
                     result
-                        .WithStatusCode(EHttpStatusCode.BadRequest)
+                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                         .WithMessage("Erro ao excluir regras padrões");
                 }
                 else

@@ -5,9 +5,31 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
     public class EntidadeComercialVM
     {
+        public EntidadeComercialVM(
+                TaxEUF? UF,
+                string? ContribuinteICMS,
+                int? RegimeTributario,
+                string? LucroRealCumulativo,
+                string? LucroRealNaoCumulativo,
+                string? IndustrialOuEquiparado,
+                int? IndIEDest,
+                decimal? pCredSN,
+                List<CampoAdicionalVM>? CamposAdicionais
+            )
+        {
+            this.UF = UF;
+            this.ContribuinteICMS = ContribuinteICMS;
+            this.RegimeTributario = RegimeTributario;
+            this.LucroRealCumulativo = LucroRealCumulativo;
+            this.LucroRealNaoCumulativo = LucroRealNaoCumulativo;
+            this.IndustrialOuEquiparado = IndustrialOuEquiparado;
+            this.IndIEDest = IndIEDest;
+            this.pCredSN = pCredSN;
+            this.CamposAdicionais = CamposAdicionais;
+        }
 
         [JsonProperty(Order = 1)]
-        public EUF? UF { get; set; }
+        public TaxEUF? UF { get; set; }
 
         /// <summary> 
         /// Contribuinte do ICMS
@@ -31,7 +53,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Lucro Real ou Presumido Cumulativo
         /// 
         /// <para>Indica que a empresa é optante do "Lucro Real ou Presumido Cumulativo"</para> 
-        /// <para>Utilizada no cálculo do PIS e da COFINS. Informação opcional somente quando o destinatário for pessoa física.</para> 
+        /// <para>Utilizado no cálculo do PIS e da COFINS</para> 
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 4)]
@@ -41,7 +63,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Lucro Real Não Cumulativo
         /// 
         /// <para>Indica que a empresa é optante do "Lucro Real Não Cumulativo"</para> 
-        /// <para>Utilizada no cálculo do PIS e da COFINS. Informação opcional somente quando o destinatário for pessoa física.</para> 
+        /// <para>Utilizado no cálculo do PIS e da COFINS</para> 
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 5)]
@@ -50,7 +72,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary> 
         /// Contribuinte industrial ou equiparado
         /// 
-        /// <para>utilizada para o cálculo do IPI. Informação opcional somente quando o destinatário for pessoa física.</para> 
+        /// <para>Ativa o cálculo do IPI</para> 
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 6)]
@@ -77,5 +99,23 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         [JsonProperty(Order = 9)]
         public List<CampoAdicionalVM>? CamposAdicionais { get; set; }
+
+        /// <summary>
+        /// Verifica se pelo menos um campo do objeto (this) está preenchido
+        /// </summary>
+        /// <returns></returns>
+        public bool AlgumCampoPreenchido()
+        {
+            if (UF != null) return true;
+            if (!string.IsNullOrEmpty(ContribuinteICMS)) return true;
+            if (RegimeTributario != null) return true;
+            if (!string.IsNullOrEmpty(LucroRealCumulativo)) return true;
+            if (!string.IsNullOrEmpty(LucroRealNaoCumulativo)) return true;
+            if (!string.IsNullOrEmpty(IndustrialOuEquiparado)) return true;
+            if (IndIEDest != null) return true;
+            if (pCredSN != null) return true;
+
+            return false;
+        }
     }
 }

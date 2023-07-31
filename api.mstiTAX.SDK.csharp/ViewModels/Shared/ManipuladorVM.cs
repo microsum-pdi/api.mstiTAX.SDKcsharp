@@ -1,9 +1,42 @@
-﻿using Newtonsoft.Json;
+﻿using api.mstiTAX.SDK.csharp.Resources;
+using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
+using Newtonsoft.Json;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
-    public class ManipuladorVM
+    /// <summary>
+    /// Representa uma ação de manipulação que pode ser executada em um DF-e
+    /// </summary>
+    public class ManipuladorVM : TaxNotificavel
     {
+        public ManipuladorVM(string Campo, string Valor)
+        {
+            this.Campo = Campo;
+            this.Valor = Valor;
+
+            ExecutaValidacoes();
+        }
+
+        private void ExecutaValidacoes()
+        {
+            if (string.IsNullOrEmpty(Campo))
+            {
+                AddNotification("Manipulador.Campo ('')", TaxResources.ManipuladorCampoNaoPreenchido);
+            }
+
+            if (string.IsNullOrEmpty(Valor))
+            {
+                AddNotification("Manipulador.Valor ('')", TaxResources.ManipuladorValorNaoPreenchido);
+            }
+            else
+            {
+                if (Valor.Contains('='))
+                {
+                    AddNotification("Manipulador.Valor (" + Valor + ")", TaxResources.ManipuladorValorCaracterInvalido);
+                }
+            }
+        }
+
         /// <summary>
         /// Caminho do nó do JSON a ser modificado
         /// </summary>

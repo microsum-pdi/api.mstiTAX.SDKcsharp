@@ -6,14 +6,14 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
     /// <summary>
     /// Classe base para os retornos 
     /// </summary>
-    public class ResultVM<T>
+    public class TaxResultVM<T>
     {
         #region Propriedades
         /// <summary>
         /// Código HTTP da resposta para a requisição
         /// </summary>
         [JsonProperty(Order = 0)]
-        public EHttpStatusCode HttpStatusCode { get; private set; }
+        public TaxEHttpStatusCode HttpStatusCode { get; private set; }
 
         /// <summary> 
         /// Lista de mensagens de erros, alertas ou informações
@@ -47,9 +47,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
 
         #endregion
 
-        public ResultVM()
+        public TaxResultVM()
         {
-            HttpStatusCode = EHttpStatusCode.OK;
+            HttpStatusCode = TaxEHttpStatusCode.OK;
             Data = new List<T>();
             Messages = new List<string>();
         }
@@ -76,19 +76,19 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
 
 
         #region BUILDERS
-        public ResultVM<T> WithStatusCode(EHttpStatusCode statusCode)
+        public TaxResultVM<T> WithStatusCode(TaxEHttpStatusCode statusCode)
         {
             HttpStatusCode = statusCode;
             return this;
         }
 
-        public ResultVM<T> WithMessage(string message)
+        public TaxResultVM<T> WithMessage(string message)
         {
             Messages.Add(message);
             return this;
         }
 
-        public ResultVM<T> WithMessages(List<string> messages)
+        public TaxResultVM<T> WithMessages(List<string> messages)
         {
             Messages.AddRange(messages);
             return this;
@@ -99,13 +99,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
         /// Pois, por padrão, a propriedade capacity é iniciada com o valor 4
         /// </summary>
         /// <returns></returns>
-        public ResultVM<T> WithTotal(int capacity)
+        public TaxResultVM<T> WithTotal(int capacity)
         {
             Total = capacity;
             return this;
         }
 
-        public ResultVM<T> WithData(T Dado)
+        public TaxResultVM<T> WithData(T Dado)
         {
             Data.Add(Dado);
 
@@ -114,7 +114,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
             return this;
         }
 
-        public ResultVM<T> WithDatas(List<T> Dados)
+        public TaxResultVM<T> WithDatas(List<T> Dados)
         {
             //Armazena os dados de paginação, para re-atribuí-los, logo abaixo
             int Capacidade = Dados.Capacity;
