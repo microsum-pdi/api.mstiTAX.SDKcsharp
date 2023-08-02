@@ -220,11 +220,11 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// <returns></returns>
         public async Task<TaxResultVM<FormulaImpostoVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
         {
-            string url = configAmbienteSDK.URL + "/api/formulas?$limit=" + limit + "&$skip=" + skip;
+            string url = configAmbienteSDK.URL + "/api/formulas?$limit=" + limit + "&skip=" + skip;
 
             if (filter != null)
             {
-                url += "$filter=" + filter;
+                url += "&filter=" + filter;
             }
 
             TaxResultVM<FormulaImpostoVM> result = new();
