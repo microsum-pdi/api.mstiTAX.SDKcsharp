@@ -1,4 +1,5 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
+using api.mstiTAX.SDK.csharp.Models;
 using Newtonsoft.Json;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels
@@ -43,14 +44,14 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
         /// <para>Mesmo quando for solicitado apenas um recurso, será devolvido em uma lista</para> 
         /// </summary> 
         [JsonProperty(Order = 4)]
-        public List<T> Data { get; private set; }
+        public TaxMstiList<T> Data { get; private set; }
 
         #endregion
 
         public TaxResultVM()
         {
             HttpStatusCode = TaxEHttpStatusCode.OK;
-            Data = new List<T>();
+            Data = new TaxMstiList<T>();
             Messages = new List<string>();
         }
 
@@ -114,15 +115,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
             return this;
         }
 
-        public TaxResultVM<T> WithDatas(List<T> Dados)
+        public TaxResultVM<T> WithDatas(TaxMstiList<T> Dados)
         {
-            //Armazena os dados de paginação, para re-atribuí-los, logo abaixo
-            int Capacidade = Dados.Capacity;
-
             Data.AddRange(Dados);
 
             //Ao acionar o método AddRange(), o valor da propriedade "Capacity" é perdido
-            Data.Capacity = Capacidade;
+            Data.Capacidade = Dados.Capacidade;
 
             AtualizaTotais();
 
@@ -132,7 +130,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
         private void AtualizaTotais()
         {
             Count = Data.Count;
-            Total = Data.Capacity;
+            Total = Data.Capacidade;
         }
         #endregion
     }
