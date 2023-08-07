@@ -119,7 +119,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
         {
             Data.AddRange(Dados);
 
-            //Ao acionar o método AddRange(), o valor da propriedade "Capacity" é perdido
+            //Ao acionar o método AddRange(), o valor da propriedade "Capacidade" é perdido
             Data.Capacidade = Dados.Capacidade;
 
             AtualizaTotais();
