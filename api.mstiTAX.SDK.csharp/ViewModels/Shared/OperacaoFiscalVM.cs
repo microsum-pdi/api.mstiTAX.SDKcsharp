@@ -22,7 +22,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Totalizadores da operação fiscal
         /// </summary>
         [JsonProperty(Order = 2)]
-        public Total Total { get; set; }
+        public Total Total { get; set; } = new Total();
 
         /// <summary>
         /// Informações adicionais da NF-e
@@ -44,117 +44,147 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     public class ICMSTot
     {
         /// <summary>
-        /// Base de cálculo do ICMS
+        /// @ICMSTot_vBC - Base de cálculo do ICMS
         /// </summary>
         public decimal vBC { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do ICMS
+        /// @ICMSTot_vICMS - Valor total do ICMS
         /// </summary>
         public decimal vICMS { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do ICMS desonerado
+        /// @ICMSTot_vICMSDeson - Valor total do ICMS desonerado
         /// </summary>
         public decimal vICMSDeson { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do ICMS relativo ao Fundo de Combate à Pobreza (FCP) para a UF de destino
+        /// @ICMSTot_vFCPUFDest - Valor total do ICMS relativo ao Fundo de Combate à Pobreza (FCP) para a UF de destino
         /// </summary>
         public decimal vFCPUFDest { get; set; }
 
         /// <summary>
-        /// Valor total do ICMS de partilha para a UF do destinatário
+        /// @ICMSTot_vICMSUFDest - Valor total do ICMS de partilha para a UF do destinatário
         /// </summary>
         public decimal vICMSUFDest { get; set; }
 
         /// <summary>
-        /// Valor total do ICMS de partilha para a UF do remetente
+        /// @ICMSTot_vICMSUFRemet - Valor total do ICMS de partilha para a UF do remetente
         /// </summary>
         public decimal vICMSUFRemet { get; set; }
 
         /// <summary>
-        /// Valor total do FCP (Fundo de Combate à Pobreza)
+        /// @ICMSTot_vFCP - Valor total do FCP (Fundo de Combate à Pobreza)
         /// </summary>
         public decimal vFCP { get; set; } = 0;
 
         /// <summary>
-        /// Base de cálculo do ICMS de Substituição Tributária
+        /// @ICMSTot_vBCST - Base de cálculo do ICMS de Substituição Tributária
         /// </summary>
         public decimal vBCST { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do ICMS de Substituição Tributária
+        /// @ICMSTot_vST - Valor total do ICMS de Substituição Tributária
         /// </summary>
         public decimal vST { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do FCP (Fundo de Combate à Pobreza) retido por substituição tributária
+        /// @ICMSTot_vFCPST - Valor total do FCP (Fundo de Combate à Pobreza) retido por substituição tributária
         /// </summary>
         public decimal vFCPST { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do FCP (Fundo de Combate à Pobreza) retido anteriormente por substituição tributária
+        /// @ICMSTot_vFCPSTRet - Valor total do FCP (Fundo de Combate à Pobreza) retido anteriormente por substituição tributária
         /// </summary>
         public decimal vFCPSTRet { get; set; } = 0;
 
         /// <summary>
-        /// Valor total dos produtos e serviços
+        /// @ICMSTot_qBCMono - Valor total da quantidade tributada do ICMS monofásico próprio
+        /// </summary>
+        public decimal qBCMono { get; set; } = 0;
+
+        /// <summary>
+        /// @ICMSTot_vICMSMono - Valor total do ICMS monofásico próprio
+        /// </summary>
+        public decimal vICMSMono { get; set; } = 0;
+
+        /// <summary>
+        /// @ICMSTot_qBCMonoReten - Valor total da quantidade tributada do ICMS monofásico sujeito a retenção
+        /// </summary>
+        public decimal qBCMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// @ICMSTot_vICMSMonoReten - Valor total do ICMS monofásico sujeito a retenção
+        /// </summary>
+        public decimal vICMSMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// @ICMSTot_qBCMonoRet - Valor total da quantidade tributada do ICMS monofásico retido anteriormente
+        /// </summary>
+        public decimal qBCMonoRet { get; set; } = 0;
+
+        /// <summary>
+        /// @ICMSTot_vICMSMonoRet - Valor do ICMS monofásico retido anteriormente
+        /// </summary>
+        public decimal vICMSMonoRet { get; set; } = 0;
+
+        /// <summary>
+        /// @ICMSTot_vProd - Valor total dos produtos e serviços
         /// </summary>
         public decimal vProd { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do frete
+        /// @ICMSTot_vFrete - Valor total do frete
         /// </summary>
         public decimal vFrete { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do seguro
+        /// @ICMSTot_vSeg - Valor total do seguro
         /// </summary>
         public decimal vSeg { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do desconto
+        /// @ICMSTot_vDesc - Valor total do desconto
         /// </summary>
         public decimal vDesc { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do II (Imposto de Importação)
+        /// @ICMSTot_vII - Valor total do II (Imposto de Importação)
         /// </summary>
         public decimal vII { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do IPI
+        /// @ICMSTot_vIPI - Valor total do IPI
         /// </summary>
         public decimal vIPI { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do IPI devolvido. Deve ser informado quando preenchido o Grupo Tributos Devolvidos na emissão de nota finNFe=4 (devolução) nas operações com não contribuintes do IPI. Corresponde ao total da soma dos campos id: UA04.
+        /// @ICMSTot_vIPIDevol - Valor total do IPI devolvido. Deve ser informado quando preenchido o Grupo Tributos Devolvidos na emissão de nota finNFe=4 (devolução) nas operações com não contribuintes do IPI. Corresponde ao total da soma dos campos id: UA04.
         /// </summary>
         public decimal vIPIDevol { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do PIS
+        /// @ICMSTot_vPIS - Valor total do PIS
         /// </summary>
         public decimal vPIS { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do COFINS
+        /// @ICMSTot_vCOFINS - Valor total do COFINS
         /// </summary>
         public decimal vCOFINS { get; set; } = 0;
 
         /// <summary>
-        /// Outras Despesas acessórias
+        /// @ICMSTot_vOutro - Outras Despesas acessórias
         /// </summary>
         public decimal vOutro { get; set; } = 0;
 
         /// <summary>
-        /// Valor total da NF-e
+        /// @ICMSTot_vNF - Valor total da NF-e
         /// </summary>
         public decimal vNF { get; set; } = 0;
 
         /// <summary>
-        /// Valor estimado total de impostos federais, estaduais e municipais
+        /// @ICMSTot_vTotTrib - Valor estimado total de impostos federais, estaduais e municipais
         /// </summary>
         public decimal vTotTrib { get; set; } = 0;
     }
@@ -165,62 +195,62 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     public class ISSQNtot
     {
         /// <summary>
-        /// Valor total dos serviços sob não-incidência ou não tributados pelo ICMS
+        /// @ISSQNtot_vServ - Valor total dos serviços sob não-incidência ou não tributados pelo ICMS
         /// </summary>
         public decimal vServ { get; set; } = 0;
 
         /// <summary>
-        /// Base de cálculo do ISS
+        /// @ISSQNtot_vBC - Base de cálculo do ISS
         /// </summary>
         public decimal vBC { get; set; } = 0;
 
         /// <summary>
-        /// Valor total do ISS
+        /// @ISSQNtot_vISS - Valor total do ISS
         /// </summary>
         public decimal vISS { get; set; } = 0;
 
         /// <summary>
-        /// Valor do PIS sobre serviços
+        /// @ISSQNtot_vPIS - Valor do PIS sobre serviços
         /// </summary>
         public decimal vPIS { get; set; } = 0;
 
         /// <summary>
-        /// Valor do COFINS sobre serviços
+        /// @ISSQNtot_vCOFINS - Valor do COFINS sobre serviços
         /// </summary>
         public decimal vCOFINS { get; set; } = 0;
 
         /// <summary>
-        /// Data da prestação do serviço (AAAA-MM-DD)
+        /// @ISSQNtot_dCompet - Data da prestação do serviço (AAAA-MM-DD)
         /// </summary>
         public string dCompet { get; set; } = "";
 
         /// <summary>
-        /// Valor dedução para redução da base de cálculo
+        /// @ISSQNtot_vDeducao - Valor dedução para redução da base de cálculo
         /// </summary>
         public decimal vDeducao { get; set; } = 0;
 
         /// <summary>
-        /// Valor outras retenções
+        /// @ISSQNtot_vOutro - Valor outras retenções
         /// </summary>
         public decimal vOutro { get; set; } = 0;
 
         /// <summary>
-        /// Valor desconto incondicionado
+        /// @ISSQNtot_vDescIncond - Valor desconto incondicionado
         /// </summary>
         public decimal vDescIncond { get; set; } = 0;
 
         /// <summary>
-        /// Valor desconto condicionado
+        /// @ISSQNtot_vDescCond - Valor desconto condicionado
         /// </summary>
         public decimal vDescCond { get; set; } = 0;
 
         /// <summary>
-        /// Valor total da retenção de ISS
+        /// @ISSQNtot_vISSRet - Valor total da retenção de ISS
         /// </summary>
         public decimal vISSRet { get; set; } = 0;
 
         /// <summary>
-        /// Código do regime especial de tributação
+        /// @ISSQNtot_cRegTrib - Código do regime especial de tributação
         /// </summary>
         public int cRegTrib { get; set; } = 0;
     }

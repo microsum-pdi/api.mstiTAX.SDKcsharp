@@ -12,6 +12,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             string Codigo,
             int Origem,
             string NCM,
+            string ANP,
             string CEST,
             decimal Quantidade,
             decimal ValorUnitario,
@@ -31,6 +32,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             this.Codigo = Codigo;
             this.Origem = Origem;
             this.NCM = NCM;
+            this.ANP = ANP;
             this.CEST = CEST;
             this.Quantidade = Quantidade;
             this.ValorUnitario = ValorUnitario;
@@ -53,7 +55,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 
             ExecutaValidacoes();
         }
-
 
         private void ExecutaValidacoes()
         {
@@ -154,63 +155,69 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public string NCM { get; private set; }
 
         /// <summary>
-        /// CEST - Código Especificador de Substituição Tributária
+        /// ANP - Código do produto na Agência Nacional de Petróleo
         /// </summary>
         [JsonProperty(Order = 5)]
+        public string ANP { get; private set; }
+
+        /// <summary>
+        /// CEST - Código Especificador de Substituição Tributária
+        /// </summary>
+        [JsonProperty(Order = 6)]
         public string CEST { get; private set; }
 
         /// <summary>
         /// Quantidade do item na operação comercial (XML NF-e - qTrib e qCom)
         /// </summary>
-        [JsonProperty(Order = 6)]
+        [JsonProperty(Order = 7)]
         public decimal Quantidade { get; private set; }
 
         /// <summary>
         /// Valor unitário do item (XML NF-e - vUnTrib)
         /// </summary>
-        [JsonProperty(Order = 7)]
+        [JsonProperty(Order = 8)]
         public decimal ValorUnitario { get; private set; }
 
         /// <summary>
         /// Valor do seguro atribuido ao item comercial (XML NF-e - vSeg)
         /// </summary>
-        [JsonProperty(Order = 8)]
+        [JsonProperty(Order = 9)]
         public decimal Seguro { get; private set; }
 
         /// <summary>
         /// Valor do frete atribuido ao item comercial (XML NF-e - vFrete)
         /// </summary>
-        [JsonProperty(Order = 9)]
+        [JsonProperty(Order = 10)]
         public decimal Frete { get; private set; }
 
         /// <summary>
         /// Valor das outras despesas acessórias atribuidas ao item comercial (XML NF-e - vOutro)
         /// </summary>
-        [JsonProperty(Order = 10)]
+        [JsonProperty(Order = 11)]
         public decimal Despesas { get; private set; }
 
         /// <summary>
         /// Valor das despesas aduaneiras (XML NF-e - vDespAdu)
         /// </summary>
-        [JsonProperty(Order = 11)]
+        [JsonProperty(Order = 12)]
         public decimal DespesasAduaneiras { get; private set; }
 
         /// <summary>
         /// CNPJ do produtor da mercadoria, quando diferente do emitente. Somente para os casos de exportação direta ou indireta (XML NF-e - CNPJProd)
         /// </summary>
-        [JsonProperty(Order = 12)]
+        [JsonProperty(Order = 13)]
         public string CNPJProdutor { get; private set; }
 
         /// <summary>
         /// Código do selo de controle do IPI (XML NF-e - cSelo)
         /// </summary>
-        [JsonProperty(Order = 13)]
+        [JsonProperty(Order = 14)]
         public string CodigoSeloIPI { get; private set; }
 
         /// <summary>
         /// Quantidade de selo de controle do IPI (XML NF-e - qSelo)
         /// </summary>
-        [JsonProperty(Order = 14)]
+        [JsonProperty(Order = 15)]
         public string QuantidadeSeloIPI { get; private set; }
 
         /// <summary> 
@@ -218,7 +225,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// 
         /// <para>Atenção: Este é o valor de desconto concedido à cada unidade do item. Não se trata do desconto total do item.</para> 
         /// </summary> 
-        [JsonProperty(Order = 15)]
+        [JsonProperty(Order = 16)]
         public decimal Desconto { get; private set; }
 
         /// <summary> 
@@ -227,19 +234,19 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>As Secretarias de Fazenda podem utilizar a Pauta Fiscal de maneira ampla em relação às obrigações tributárias. </para> 
         /// <para>Como exemplo, podemos citar as seguintes hipóteses: existem os preços pré-fixados para o cálculo do ICMS de produtos agropecuários e o correspondente preenchimento das notas avulsas de produtor rural.</para> 
         /// </summary> 
-        [JsonProperty(Order = 16)]
+        [JsonProperty(Order = 17)]
         public decimal Pauta { get; private set; }
 
         /// <summary> 
         /// Percentual relativo ao fundo de combate à pobreza
         /// </summary> 
-        [JsonProperty(Order = 17)]
+        [JsonProperty(Order = 18)]
         public decimal FCP { get; private set; }
 
         /// <summary>
         /// Campos adicionais do item comercial, para os quais, poderão ser criadas regras 
         /// </summary>
-        [JsonProperty(Order = 18)]
+        [JsonProperty(Order = 9)]
         public List<CampoAdicionalVM> CamposAdicionais { get; private set; }
     }
 }

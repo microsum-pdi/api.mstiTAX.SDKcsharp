@@ -10,9 +10,10 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     /// </summary>
     public class ItemFiscalRegraVM : TaxNotificavel
     {
-        public ItemFiscalRegraVM(string NCM)
+        public ItemFiscalRegraVM(string NCM, List<string> ANP)
         {
             this.NCM = NCM;
+            this.ANP = ANP;
             ExecutaValidacoes();
         }
 
@@ -31,12 +32,19 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public string NCM { get; set; }
 
         /// <summary>
+        /// ANP - Código do produto na Agência Nacional de Petróleo
+        /// </summary>
+        [JsonProperty(Order = 2)]
+        public List<string> ANP { get; set; } = new();
+
+        /// <summary>
         /// Verifica se pelo menos um campo do objeto (this) está preenchido
         /// </summary>
         /// <returns></returns>
         public bool AlgumCampoPreenchido()
         {
             if (!string.IsNullOrEmpty(NCM)) return true;
+            if (ANP.Any()) return true;
             return false;
         }
     }

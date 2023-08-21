@@ -62,7 +62,8 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     ]
   },
 ""ItemFiscal"":{
-        ""NCM"": """"
+        ""NCM"": """",
+        ""ANP"": [""123"", ""456""]
   },
 ""Manipuladores"": [
         {

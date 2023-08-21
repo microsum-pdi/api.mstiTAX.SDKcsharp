@@ -250,11 +250,110 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vICMSUFRemet")]
         public decimal @ICMS_Inter_vICMSUFRemet { get; set; } = 0;
+        #endregion
 
+        #region IMCS com Tributação Monofásica
+        /// <summary>
+        /// Quantidade tributada
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_qBCMono")]
+        public decimal @ICMS_Mono_qBCMono { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem do imposto
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMS")]
+        public decimal @ICMS_Mono_adRemICMS { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do ICMS próprio/devido
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMono")]
+        public decimal @ICMS_Mono_vICMSMono { get; set; } = 0;
+
+        /// <summary>
+        /// Quantidade tributada sujeita a retenção
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_qBCMonoReten")]
+        public decimal @ICMS_Mono_qBCMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem do imposto com retenção
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMSReten")]
+        public decimal @ICMS_Mono_adRemICMSReten { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do ICMS com retenção
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoReten")]
+        public decimal @ICMS_Mono_vICMSMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual de redução do valor da alíquota ad rem do ICMS
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_pRedAdRem")]
+        public decimal @ICMS_Mono_pRedAdRem { get; set; } = 0;
+
+        /// <summary> 
+        /// Motivo da redução do adrem
+        /// 
+        /// <para>1 - Transporte coletivo de passageiros;</para> 
+        /// <para>9 - Outros;</para> 
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_motRedAdRem")]
+        public string @ICMS_Mono_motRedAdRem { get; set; }
+
+        /// <summary>
+        /// Valor do ICMS da operação
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoOp")]
+        public decimal @ICMS_Mono_vICMSMonoOp { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual do diferimento
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_pDif")]
+        public decimal @ICMS_Mono_pDif { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do ICMS diferido
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoDif")]
+        public decimal @ICMS_Mono_vICMSMonoDif { get; set; } = 0;
+
+        /// <summary>
+        /// Quantidade tributada diferida
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_qBCMonoDif")]
+        public decimal @ICMS_Mono_qBCMonoDif { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem do imposto diferido
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMSDif")]
+        public decimal @ICMS_Mono_adRemICMSDif { get; set; } = 0;
+
+        /// <summary>
+        /// Quantidade tributada retida anteriormente
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_qBCMonoRet")]
+        public decimal @ICMS_Mono_qBCMonoRet { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem do imposto retido anteriormente
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMSRet")]
+        public decimal @ICMS_Mono_adRemICMSRet { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do ICMS retido anteriormente
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoRet")]
+        public decimal @ICMS_Mono_vICMSMonoRet { get; set; } = 0;
         #endregion
 
         #region Variáveis do Simples Nacional
-
         /// <summary> 
         /// Código de Situação da Operação – Simples Nacional
         /// 
@@ -286,7 +385,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         #endregion
 
         #region Variáveis do IPI
-
         /// <summary> 
         /// Código de Enquadramento Legal do IPI (tabela a ser criada pela RFB)
         /// 
@@ -414,7 +512,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         #endregion
 
         #region Variáveis do PIS
-
         /// <summary> 
         /// Código de Situação Tributária do PIS
         /// 
@@ -482,7 +579,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         #endregion
 
         #region Variáveis da COFINS
-
         /// <summary> 
         /// Código de Situação Tributária da COFINS
         /// 
@@ -550,7 +646,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         #endregion
 
         #region Variáveis do ISSQN
-
         /// <summary> 
         /// Valor da Base de Cálculo do ISSQN
         /// </summary>
@@ -648,7 +743,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_indIncentivo")]
         public int @ISSQN_indIncentivo { get; set; }
-
         #endregion
 
         /// <summary> 
