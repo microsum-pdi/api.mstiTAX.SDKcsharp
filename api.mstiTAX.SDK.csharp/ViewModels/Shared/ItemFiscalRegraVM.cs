@@ -44,7 +44,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public bool AlgumCampoPreenchido()
         {
             if (!string.IsNullOrEmpty(NCM)) return true;
-            if (ANP.Any()) return true;
+            if (ANP?.Any() ?? false) return true;
             return false;
         }
     }
