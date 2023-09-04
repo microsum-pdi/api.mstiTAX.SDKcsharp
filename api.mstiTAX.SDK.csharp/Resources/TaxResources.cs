@@ -33,6 +33,7 @@
         public const string FormulaPadraoEditarFalha = "Não é possível editar uma fórmula padrão. Em vez disso, duplique-a e depois a exclua";
 
         //Mensagens do cadastro de regras
+        public const string NCMPreenchidoIncorretamente = "NCM do item deve possuir até 8 caracteres numéricos";
         public const string ViolacaoRegraPadrao = "Não é possível cadastrar ou editar regras padrões";
         public const string RegraMuitoGenerica = "Para melhorar o desempenho, pelo menos um item do cenário fiscal, ou do item fiscal, deve ser preenchido";
         public const string AmbienteDoClienteNaoConfigurado = "Necessário configurar dados de acesso ao banco de dados do cliente";
@@ -108,7 +109,7 @@
         public const string ItemComercialNumeroItemPreenchidoIncorretamente = "Número do item comercial preenchido incorretamente";
         public const string ItemComercialCodigoPreenchidoIncorretamente = "Código do item comercial preenchido incorretamente";
         public const string ItemComercialOrigemPreenchidoIncorretamente = "Origem do item comercial preenchido incorretamente";
-        public const string ItemComercialNCMPreenchidoIncorretamente = "NCM do item comercial deve possuir até 8 caracteres numéricos";
+        public const string ItemComercialNCMPreenchidoIncorretamente = "NCM do item comercial deve possuir 8 caracteres numéricos";
         public const string ItemComercialQuantidadePreenchidaIncorretamente = "Quantidade do item comercial preenchida incorretamente";
         public const string ItemComercialValorUnitarioPreenchidoIncorretamente = "Valor unitário do item comercial preenchido incorretamente";
         public const string ItemComercialSeguroPreenchidoIncorretamente = "Seguro do item comercial preenchido incorretamente";

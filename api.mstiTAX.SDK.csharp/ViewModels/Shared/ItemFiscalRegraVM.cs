@@ -19,9 +19,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 
         private void ExecutaValidacoes()
         {
-            if (!string.IsNullOrEmpty(NCM) && (NCM.Length != 8 || !NCM.IsNumeric()))
+            if (!string.IsNullOrEmpty(NCM) && (NCM.Length > 8 || !NCM.IsNumeric()))
             {
-                AddNotification("NCM ('" + NCM + "')", TaxResources.ItemComercialNCMPreenchidoIncorretamente);
+                AddNotification("NCM ('" + NCM + "')", TaxResources.NCMPreenchidoIncorretamente);
             }
         }
 
