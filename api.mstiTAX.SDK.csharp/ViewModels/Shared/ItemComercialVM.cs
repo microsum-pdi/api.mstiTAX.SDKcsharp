@@ -73,7 +73,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
                 AddNotification("ItemComercial[" + Item + "].Origem (" + Origem + ")", TaxResources.ItemComercialOrigemPreenchidoIncorretamente);
             }
 
-            if (string.IsNullOrEmpty(NCM) || NCM.Length != 8)
+            if (string.IsNullOrEmpty(NCM) || NCM.Length > 8)
             {
                 AddNotification("ItemComercial[" + Item + "].NCM (" + NCM + ")", TaxResources.ItemComercialNCMPreenchidoIncorretamente);
             }

@@ -108,7 +108,7 @@
         public const string ItemComercialNumeroItemPreenchidoIncorretamente = "Número do item comercial preenchido incorretamente";
         public const string ItemComercialCodigoPreenchidoIncorretamente = "Código do item comercial preenchido incorretamente";
         public const string ItemComercialOrigemPreenchidoIncorretamente = "Origem do item comercial preenchido incorretamente";
-        public const string ItemComercialNCMPreenchidoIncorretamente = "NCM do item comercial deve possuir 8 caracteres numéricos";
+        public const string ItemComercialNCMPreenchidoIncorretamente = "NCM do item comercial deve possuir até 8 caracteres numéricos";
         public const string ItemComercialQuantidadePreenchidaIncorretamente = "Quantidade do item comercial preenchida incorretamente";
         public const string ItemComercialValorUnitarioPreenchidoIncorretamente = "Valor unitário do item comercial preenchido incorretamente";
         public const string ItemComercialSeguroPreenchidoIncorretamente = "Seguro do item comercial preenchido incorretamente";
