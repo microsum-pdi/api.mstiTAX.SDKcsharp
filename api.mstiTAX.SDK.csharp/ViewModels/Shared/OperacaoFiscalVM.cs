@@ -289,12 +289,16 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             /// Tipos de retornos possíveis para emitente do Regime Normal: 
             /// 
             /// <para>ICMS00 - Tributada integralmente</para> 
+            /// <para>ICMS02 - Tributação monofásica própria sobre combustíveis</para> 
             /// <para>ICMS10 - Tributada e com cobrança do ICMS por substituição tributária</para> 
+            /// <para>ICMS15 - Tributação monofásica própria e com responsabilidade pela retenção sobre combustíveis</para> 
             /// <para>ICMS20 - Tributação com redução de base de cálculo</para> 
             /// <para>ICMS30 - Tributação Isenta ou não tributada e com cobrança do ICMS por substituição tributária</para> 
             /// <para>ICMS40 - Tributação Isenta, Não tributada ou Suspensão</para> 
             /// <para>ICMS51 - Tributação com Diferimento (a exigência do preenchimento das informações do ICMS diferido fica a critério de cada UF)</para> 
+            /// <para>ICMS53 - Tributação monofásica própria sobre combustíveis com recolhimento diferido</para> 
             /// <para>ICMS60 - Tributação ICMS cobrado anteriormente por substituição tributária</para> 
+            /// <para>ICMS61 - Tributação monofásica própria sobre combustíveis cobrada anteriormente</para> 
             /// <para>ICMS70 - Tributação ICMS com redução de base de cálculo e cobrança do ICMS por substituição tributária</para> 
             /// <para>ICMS90 - Tributação ICMS: Outros</para> 
             /// 
