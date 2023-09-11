@@ -281,6 +281,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         [JsonProperty(Order = 4)]
         public ImpostoDevolVM impostoDevol { get; set; }
 
+        /// <summary>
+        /// Informações adicionais do produto (norma referenciada, informações complementares, etc)
+        /// </summary>
+        [JsonProperty(Order = 5)]        
+        public string infAdProd { get; set; }
+
         public struct ImpostoVM
         {
             /// <summary> 
