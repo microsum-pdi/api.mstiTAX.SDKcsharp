@@ -7,7 +7,7 @@ using System.Runtime.Serialization;
 namespace api.mstiTAX.SDK.csharp.ViewModels.Notifications
 {
     [ApiExplorerSettings(IgnoreApi = true)]
-    [JsonObject(MemberSerialization = MemberSerialization.OptIn)]
+    [JsonObject(MemberSerialization = MemberSerialization.OptOut)]
     public class TaxNotificavel : Notifiable<Notification>
     {
         [IgnoreDataMember]
