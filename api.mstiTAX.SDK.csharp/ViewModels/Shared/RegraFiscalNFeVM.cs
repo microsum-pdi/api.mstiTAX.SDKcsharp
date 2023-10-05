@@ -53,6 +53,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         ""localDestinacao"": 1,
         ""operacao"": 1,
         ""operacaoInternacional"": ""Não"",
+        ""naturezaDaOperacao"": ""Venda de produtos"",
         ""camposAdicionais"": [
         {
             ""campo"": ""CampoAdicionalTexto"",

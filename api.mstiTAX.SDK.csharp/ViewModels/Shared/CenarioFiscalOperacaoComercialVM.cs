@@ -8,9 +8,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public CenarioFiscalOperacaoComercialVM(
             EntidadeComercialVM Emitente, EntidadeComercialVM Destinatario, int? FinNFe,
             int? Destinacao, int? LocalDestinacao,
-            int? Operacao, string? OperacaoInternacional, List<CampoAdicionalVM> CamposAdicionais
+            int? Operacao, string? OperacaoInternacional, string? NaturezaDaOperacao, List<CampoAdicionalVM> CamposAdicionais
             ) : base(Emitente, Destinatario, FinNFe, Destinacao, LocalDestinacao,
-            Operacao, OperacaoInternacional, CamposAdicionais)
+            Operacao, OperacaoInternacional, NaturezaDaOperacao, CamposAdicionais)
         {
             this.Emitente = Emitente;
             this.Destinatario = Destinatario;

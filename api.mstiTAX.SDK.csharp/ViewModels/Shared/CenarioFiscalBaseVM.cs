@@ -8,7 +8,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public CenarioFiscalBaseVM(
             EntidadeComercialVM Emitente, EntidadeComercialVM Destinatario, int? FinNFe,
             int? Destinacao, int? LocalDestinacao,
-            int? Operacao, string? OperacaoInternacional, List<CampoAdicionalVM>? CamposAdicionais
+            int? Operacao, string? OperacaoInternacional, string? NaturezaDaOperacao, List<CampoAdicionalVM>? CamposAdicionais
             )
         {
             this.Emitente = Emitente;
@@ -18,6 +18,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             this.LocalDestinacao = LocalDestinacao;
             this.Operacao = Operacao;
             this.OperacaoInternacional = OperacaoInternacional;
+            this.NaturezaDaOperacao = NaturezaDaOperacao;
             this.CamposAdicionais = CamposAdicionais;
         }
 
@@ -75,10 +76,16 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         [JsonProperty(Order = 7)]
         public string? OperacaoInternacional { get; set; }
 
+        /// <summary> 
+        /// Natureza da operação
+        /// </summary> 
+        [JsonProperty(Order = 8)]
+        public string? NaturezaDaOperacao { get; set; }
+
         /// <summary>
         /// Campos adicionais do cabeçalho da operação comercial, para os quais, poderão ser criadas regras 
         /// </summary>
-        [JsonProperty(Order = 8)]
+        [JsonProperty(Order = 9)]
         public List<CampoAdicionalVM>? CamposAdicionais { get; set; }
     }
 }

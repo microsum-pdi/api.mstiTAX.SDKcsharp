@@ -13,10 +13,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public CenarioFiscalRegraVM(
             EntidadeComercialVM Emitente, EntidadeComercialVM Destinatario, int? FinNFe,
             int? Destinacao, int? LocalDestinacao,
-            int? Operacao, string? OperacaoInternacional, List<CampoAdicionalVM>? CamposAdicionais
-            ) : base(Emitente, Destinatario, FinNFe,
-            Destinacao, LocalDestinacao,
-            Operacao, OperacaoInternacional, CamposAdicionais)
+            int? Operacao, string? OperacaoInternacional, string? NaturezaDaOperacao, List<CampoAdicionalVM>? CamposAdicionais
+            ) : base(Emitente, Destinatario, FinNFe,Destinacao, LocalDestinacao,
+            Operacao, OperacaoInternacional, NaturezaDaOperacao, CamposAdicionais)
         {
             this.Emitente = Emitente;
             this.Destinatario = Destinatario;
@@ -129,6 +128,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             if (LocalDestinacao != null) return true;
             if (Operacao != null) return true;
             if (!string.IsNullOrEmpty(OperacaoInternacional)) return true;
+            if (!string.IsNullOrEmpty(NaturezaDaOperacao)) return true;
             if (Emitente != null && Emitente.AlgumCampoPreenchido()) return true;
             if (Destinatario != null && Destinatario.AlgumCampoPreenchido()) return true;
 
