@@ -10,8 +10,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     /// </summary> 
     public partial class RegraFiscalVM : TaxNotificavel
     {
-        public RegraFiscalVM(string Padrao, TaxETipoRegra Tipo, string Ativa, string Descricao, string? EmbasamentoLegal, DateTime? VigenciaInicio,
-            DateTime? VigenciaFim, string? Condicao, CenarioFiscalRegraVM? cenarioFiscal, ItemFiscalRegraVM? itemFiscal, ICollection<ManipuladorVM> Manipuladores)
+        public RegraFiscalVM(string Padrao, TaxETipoRegra Tipo, string Ativa, string Descricao, string? EmbasamentoLegal, 
+            DateTime? VigenciaInicio, DateTime? VigenciaFim, string? Condicao, CenarioFiscalRegraVM? cenarioFiscal, 
+            ItemFiscalRegraVM? itemFiscal, ICollection<ManipuladorVM> Manipuladores, ICollection<string> EvitarRegras)
         {
             this.Padrao = Padrao;
             this.Tipo = Tipo;
@@ -24,6 +25,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             this.CenarioFiscal = cenarioFiscal;
             this.ItemFiscal = itemFiscal;
             this.Manipuladores = Manipuladores;
+            this.EvitarRegras = EvitarRegras;
 
             //Adiciona o CenarioFiscal na lista de itens validaveis
             if (CenarioFiscal != null)
@@ -181,5 +183,11 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         [JsonProperty(Order = 12)]
         public ICollection<ManipuladorVM> Manipuladores { get; set; }
+
+        /// <summary>
+        /// Conjunto de regras à serem evitadas, durante o processamento da regra atual
+        /// </summary>
+        [JsonProperty(Order = 13)]
+        public ICollection<string> EvitarRegras { get; set; }
     }
 }

@@ -83,10 +83,11 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 }")]
     public class RegraFiscalNFeVM : RegraFiscalVM
     {
-        public RegraFiscalNFeVM(string Padrao, TaxETipoRegra Tipo, string Ativa, string Descricao, string? EmbasamentoLegal, DateTime? VigenciaInicio,
-            DateTime? VigenciaFim, string? Condicao, CenarioFiscalRegraVM? cenarioFiscal, ItemFiscalRegraVM? ItemFiscal, ICollection<ManipuladorVM> Manipuladores)
+        public RegraFiscalNFeVM(string Padrao, TaxETipoRegra Tipo, string Ativa, string Descricao, string? EmbasamentoLegal, 
+            DateTime? VigenciaInicio,DateTime? VigenciaFim, string? Condicao, CenarioFiscalRegraVM? cenarioFiscal, 
+            ItemFiscalRegraVM? ItemFiscal, ICollection<ManipuladorVM> Manipuladores, ICollection<string> EvitarRegras)
             : base(Padrao, Tipo, Ativa, Descricao, EmbasamentoLegal, VigenciaInicio, VigenciaFim,
-             Condicao, cenarioFiscal, ItemFiscal, Manipuladores)
+             Condicao, cenarioFiscal, ItemFiscal, Manipuladores, EvitarRegras)
         { }
     }
 }
