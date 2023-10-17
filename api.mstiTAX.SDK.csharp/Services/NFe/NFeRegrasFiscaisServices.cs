@@ -211,18 +211,12 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             }
         }
 
-        /// <summary>
-        /// Obtem todas as fórmulas de impostos cadastradas.
-        /// </summary>
-        /// <returns></returns>
-        public async Task<TaxResultVM<RegraFiscalVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
+        public async Task<TaxResultVM<RegraFiscalVM>> GetAll(RegraFiscalFiltroVM filtro)
         {
-            string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais?$limit=" + limit + "&skip=" + skip;
-
-            if (filter != null)
-            {
-                url += "&filter=" + filter;
-            }
+            string queryString = filtro.ToQueryString();
+            //string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais?$limit=" + limit + "&skip=" + skip;
+            string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais?"+ queryString;
+            
             TaxResultVM<RegraFiscalVM> result = new();
 
             try
@@ -254,6 +248,50 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
                 throw new Exception(DetalheErro);
             }
         }
+
+        ///// <summary>
+        ///// Obtem todas as fórmulas de impostos cadastradas.
+        ///// </summary>
+        ///// <returns></returns>
+        //public async Task<TaxResultVM<RegraFiscalVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
+        //{
+        //    string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais?$limit=" + limit + "&skip=" + skip;
+
+        //    if (filter != null)
+        //    {
+        //        url += "&filter=" + filter;
+        //    }
+        //    TaxResultVM<RegraFiscalVM> result = new();
+
+        //    try
+        //    {
+        //        HttpResponseMessage response = await ExecutaGet(url);
+
+        //        var resposta = JsonConvert.DeserializeObject<TaxResultVM<RegraFiscalVM>>(await response.Content.ReadAsStringAsync());
+
+        //        if (resposta == null)
+        //        {
+        //            result
+        //                .WithStatusCode(TaxEHttpStatusCode.BadRequest)
+        //                .WithMessage("Erro ao buscar as Regras Fiscais da NF-e.");
+        //        }
+        //        else
+        //        {
+        //            result = resposta;
+        //        }
+
+        //        return result;
+
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        string DetalheErro = "";
+        //        DetalheErro += "Erro ao buscar as Regras Fiscais da NF-e." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+        //        DetalheErro += "Url: " + url + "\n";
+
+        //        throw new Exception(DetalheErro);
+        //    }
+        //}
 
         /// <summary>
         /// Executa a carga inicial de regras, com todas as regras padrões.
@@ -336,6 +374,11 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
 
                 throw new Exception(DetalheErro);
             }
+        }
+
+        public Task<TaxResultVM<RegraFiscalVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
+        {
+            throw new NotImplementedException();
         }
     }
 }
