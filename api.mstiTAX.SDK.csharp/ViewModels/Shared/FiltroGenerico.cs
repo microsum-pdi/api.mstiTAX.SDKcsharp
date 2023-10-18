@@ -1,5 +1,4 @@
 ﻿using api.mstiTAX.SDK.csharp.Extensions;
-using Newtonsoft.Json;
 using System.Web;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
@@ -9,21 +8,26 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary>
         /// Quantidade de registros a serem recuperados
         /// </summary>
-        [JsonProperty(Order = 1)]
         public int? Limit { get; set; }
 
         /// <summary>
         /// Número da página de dados
         /// </summary>
-        [JsonProperty(Order = 2)]
         public int? Skip { get; set; }
 
         /// <summary>
         /// Termo de pesquisa genérico
         /// </summary>
-        [JsonProperty(Order = 3)]
         public string Filter { get; set; } = "";
 
+        /// <summary>
+        /// Serializa apenas as propriedades preenchidas, em formato de QueryString
+        /// <para></para>
+        /// 
+        /// Ex.: 
+        /// </summary>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
         public string ToQueryString()
         {
             try
@@ -43,7 +47,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         }
 
         private bool IsObjectEmpty(object obj)
-        {            
+        {
             return obj.GetType().GetProperties().All(p => !p.GetIndexParameters().Any() && (p.GetValue(obj) == null
                     || (p.PropertyType == typeof(string) && string.IsNullOrEmpty(p.GetValue(obj).ToString()))
                     || (p.PropertyType.IsClass && IsObjectEmpty(p.GetValue(obj)))));
