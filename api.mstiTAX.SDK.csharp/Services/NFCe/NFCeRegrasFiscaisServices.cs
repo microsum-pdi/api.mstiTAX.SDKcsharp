@@ -143,7 +143,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <summary>
         /// Apaga uma regra específica.
         /// </summary>
-        /// <param name="regra"></param>
+        /// <param name="id"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<string>> Delete(string id)
@@ -184,7 +184,6 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <summary>
         /// Obtem uma regra fiscal da NFC-e, através do id do documento.
         /// </summary>
-        /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<RegraFiscalVM>> GetById(string id)
@@ -222,20 +221,11 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             }
         }
 
-        /// <summary>
-        /// Obtem todas as regras fiscais para o tipo de documento NFC-e.
-        /// </summary>
-        /// <param name="regra"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public async Task<TaxResultVM<RegraFiscalVM>> GetAll([FromQuery] int limit = 100, int skip = 0, string filter = "")
+        public async Task<TaxResultVM<RegraFiscalVM>> GetAll(RegraFiscalFiltroVM filtro)
         {
-            string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais?$limit=" + limit + "&skip=" + skip;
-
-            if (filter != null)
-            {
-                url += "&filter=" + filter;
-            }
+            string queryString = filtro.ToQueryString();
+            
+            string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais?" + queryString;
 
             TaxResultVM<RegraFiscalVM> result = new();
 
@@ -349,6 +339,11 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
 
                 throw new Exception(DetalheErro);
             }
+        }
+
+        public Task<TaxResultVM<RegraFiscalVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
+        {
+            throw new NotImplementedException();
         }
     }
 }

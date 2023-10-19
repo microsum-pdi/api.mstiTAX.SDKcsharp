@@ -6,6 +6,8 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
 {
     public interface INFCeRegrasFiscaisServices : IImposto<RegraFiscalVM>
     {
+        public Task<TaxResultVM<RegraFiscalVM>> GetAll(RegraFiscalFiltroVM filtro);
+
         /// <summary>
         /// Executa a carga inicial de regras, com todas as regras padrões.
         /// </summary>
