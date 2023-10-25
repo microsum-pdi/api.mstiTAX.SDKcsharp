@@ -25,6 +25,15 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         [JsonProperty(PropertyName = "@CEST")]
         public string @CEST { get; set; } = "";
+
+        /// <summary>
+        /// Código de Benefício Fiscal utilizado pela UF, aplicado ao item
+        /// <para></para>
+        /// 
+        /// Obs.: Deve ser utilizado o mesmo código adotado na EFD e outras declarações, nas UF que o exigem. (Incluído na NT 2016/002)
+        /// </summary>
+        [JsonProperty(PropertyName = "@cBenef")]
+        public string @cBenef { get; set; } = "";
         #endregion
 
         #region Variáveis do ICMS
