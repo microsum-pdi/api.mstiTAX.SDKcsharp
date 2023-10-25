@@ -27,13 +27,13 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         {
             this._configAmbienteSDK = configAmbienteSDK;
             _configuracoesAmbienteServices = new ConfiguracoesAmbienteServices(_configAmbienteSDK);
-            _formulasImpostosServices      = new FormulasImpostosServices(_configAmbienteSDK);
-            _nfeImpostosServices           = new NFeImpostosServices(_configAmbienteSDK);
-            _nfeRegrasFiscaisServices      = new NFeRegrasFiscaisServices(_configAmbienteSDK);
-            _nfceImpostosServices          = new NFCeImpostosServices(_configAmbienteSDK); 
-            _nfceRegrasFiscaisServices     = new NFCeRegrasFiscaisServices(_configAmbienteSDK);
-            _healthCheckServices           = new HealthCheckServices(_configAmbienteSDK);
-            _variaveisFiscaisServices      = new VariaveisFiscaisServices(_configAmbienteSDK); 
+            _formulasImpostosServices = new FormulasImpostosServices(_configAmbienteSDK);
+            _nfeImpostosServices = new NFeImpostosServices(_configAmbienteSDK);
+            _nfeRegrasFiscaisServices = new NFeRegrasFiscaisServices(_configAmbienteSDK);
+            _nfceImpostosServices = new NFCeImpostosServices(_configAmbienteSDK);
+            _nfceRegrasFiscaisServices = new NFCeRegrasFiscaisServices(_configAmbienteSDK);
+            _healthCheckServices = new HealthCheckServices(_configAmbienteSDK);
+            _variaveisFiscaisServices = new VariaveisFiscaisServices(_configAmbienteSDK);
         }
 
         /// <sumary>
@@ -107,7 +107,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
             this.VerificaConfiguracaoSDK();
             return _variaveisFiscaisServices;
         }
-        
+
         private void VerificaConfiguracaoSDK()
         {
             if (this._configAmbienteSDK == null)
