@@ -52,7 +52,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>3 - Valor da operação.</para> 
         /// </summary> 
         [JsonProperty(PropertyName = "@ICMS_modBC")]
-        public int @ICMS_modBC { get; set; }
+        public int? @ICMS_modBC { get; set; }
 
         /// <summary>
         /// Percentual da Redução de base de cálculo do ICMS
@@ -82,7 +82,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>12 - Órgão de fomento e desenvolvimento agropecuário.</para> 
         /// </summary> 
         [JsonProperty(PropertyName = "@ICMS_motDesICMS")]
-        public int @ICMS_motDesICMS { get; set; }
+        public int? @ICMS_motDesICMS { get; set; }
 
         /// <summary>
         /// Valor da base de cálculo do ICMS
@@ -131,7 +131,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>5 - Pauta (valor);</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_modBCST")]
-        public int @ICMS_modBCST { get; set; }
+        public int? @ICMS_modBCST { get; set; }
 
         /// <summary> 
         /// Margem de Valor Agregado - Percentual da margem de valor Adicionado do ICMS Substituição Tributária
@@ -721,7 +721,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>7 - Exigibilidade Suspensa por Processo Administrativo.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_indISS")]
-        public int @ISSQN_indISS { get; set; }
+        public int? @ISSQN_indISS { get; set; }
 
         /// <summary> 
         /// Código do serviço prestado dentro do município
@@ -751,7 +751,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Indicador de incentivo Fiscal (1=Sim; 2=Não;)
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_indIncentivo")]
-        public int @ISSQN_indIncentivo { get; set; }
+        public int? @ISSQN_indIncentivo { get; set; }
         #endregion
 
         /// <summary> 
@@ -759,6 +759,5 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         [JsonProperty(PropertyName = "@vTotTrib")]
         public decimal @vTotTrib { get; set; }
-
     }
 }
