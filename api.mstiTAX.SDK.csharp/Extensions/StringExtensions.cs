@@ -156,7 +156,8 @@ namespace api.mstiTAX.SDK.csharp.Extensions
             {
                 return null;
             }
-            return string.Join("", Regex.Split(valor, @"[^\d]"));
+            return new String(valor.Where(Char.IsDigit).ToArray());
+           // return string.Join("", Regex.Split(valor, @"[^\d]"));
         }
 
         /// <summary>
