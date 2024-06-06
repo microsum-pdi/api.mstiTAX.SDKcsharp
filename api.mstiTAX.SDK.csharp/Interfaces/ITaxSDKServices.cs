@@ -7,12 +7,12 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
     {
         /// <sumary>
         /// Serviço de configuração do ambiente
-        /// </sumary>
+        /// </summary>
         IConfiguracoesAmbienteServices ServicoConfiguracoesAmbiente();
         
         /// <sumary>
         /// Serviço de fórmulas de impostos
-        /// </sumary>
+        /// </summary>
         IFormulasImpostosServices ServicoFormulasImpostos();
        
         /// <summary>

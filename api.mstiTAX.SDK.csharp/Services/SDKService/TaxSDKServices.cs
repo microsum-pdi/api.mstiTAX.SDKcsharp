@@ -38,7 +38,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
 
         /// <sumary>
         /// Serviço de configuração do ambiente
-        /// </sumary>
+        /// </summary>
         public IConfiguracoesAmbienteServices ServicoConfiguracoesAmbiente()
         {
             this.VerificaConfiguracaoSDK();
@@ -47,7 +47,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
 
         /// <sumary>
         /// Serviço de fórmulas de impostos
-        /// </sumary>
+        /// </summary>
         public IFormulasImpostosServices ServicoFormulasImpostos()
         {
             this.VerificaConfiguracaoSDK();
