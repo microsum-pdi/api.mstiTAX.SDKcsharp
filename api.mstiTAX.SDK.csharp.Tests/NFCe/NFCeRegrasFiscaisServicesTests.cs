@@ -16,12 +16,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
         public NFCeRegrasFiscaisServicesTests()
         {
             regra = new();
-
-            ConfigAmbienteSDK config = new("2ad82c82c282e816cac0a978dac9fdc534b46bf7",
-                                   "http://192.168.1.250:9204/api.mstiTAX");
-
-
-            nFCeRegrasFiscaisServices = new(config);
+            nFCeRegrasFiscaisServices = new(new ConfigAmbienteSDK(Token, URL));
         }
 
 
@@ -226,7 +221,6 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
         [Fact]
         public async Task RetornaTodasRegras()
         {
-
             TaxResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.GetAll();
             Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }

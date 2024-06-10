@@ -117,5 +117,11 @@
         public const string ItemComercialDespesasPreenchidoIncorretamente = "Despesas do item comercial preenchido incorretamente";
         public const string ItemComercialDespesasAduaneirasPreenchidoIncorretamente = "Despesas aduaneiras do item comercial preenchido incorretamente";
         public const string ItemComercialDescontoPreenchidoIncorretamente = "Desconto do item comercial preenchido incorretamente";
+
+        //IBPT
+        public const string IBPTAtualizarItensSucesso = "Registros IBPT atualizados com sucesso";
+        public const string IBPTAtualizarItensCSVInvalido = "Arquivo CSV inválido: Cabeçalho incorreto";
+        public const string IBPTAtualizarItensCSVNull = "Arquivo CSV inválido: Arquivo nulo";
+        public const string IBPTAtualizarItensCSVErro = "Erro ao atualizar registros IBPT";
     }
 }

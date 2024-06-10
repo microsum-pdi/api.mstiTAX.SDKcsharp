@@ -13,10 +13,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
 
         public NFCeImpostosServicesTests()
         {
-            ConfigAmbienteSDK config = new("2ad82c82c282e816cac0a978dac9fdc534b46bf7",
-                                   "http://192.168.1.250:9204/api.mstiTAX");
-
-            nFCeImpostosServices = new(config);
+            nFCeImpostosServices = new(new ConfigAmbienteSDK(Token, URL));
         }
 
         public static OperacaoComercialVM GetData()

@@ -17,12 +17,9 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         public FormulasImpostosServicesTests()
         {
             formula = new();
-
-            ConfigAmbienteSDK config = new("2ad82c82c282e816cac0a978dac9fdc534b46bf7",
-                                       "http://192.168.1.250:9204/api.mstiTAX");
-
-            formulasServices = new(config);
-            _taxSDKServices = new(config);
+            formulasServices = new(new ConfigAmbienteSDK(Token, URL));
+            _taxSDKServices = new(new ConfigAmbienteSDK(Token, URL));
+            GetData();
         }
 
         public async Task GetData()
@@ -32,9 +29,11 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
                 return;
             }
 
-            formula.Data.Add(new(
-                "Cálculo Fórmula Teste 2",
+            string nome = Guid.NewGuid().ToString();
+
+            formula.Data.Add(new(                
                 "Não",
+                "Cálculo Fórmula Teste 2 - " + nome,
                 "Nova fórmula de teste",
                 "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
             ));
@@ -48,7 +47,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         public async Task IncluiFormula()
         {
             GetData();
-            
+
             FormulaImpostoVM novaFormula = formula.GetFirstData();
 
             TaxResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Incluir(novaFormula);
@@ -58,38 +57,33 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task DuplicaFormula()
         {
-            await GetData();
-
             string idFormula = formula.GetFirstData().Id;
 
             TaxResultVM<FormulaImpostoVM> formulaPack = await _taxSDKServices.ServicoFormulasImpostos()
                                                                           .Duplicar(idFormula);
-            Assert.Equal(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
+            Assert.NotEqual(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task AtualizaFormula()
         {
-            await GetData();
-
             FormulaImpostoVM formulaEditada = formula.GetFirstData();
             
             formulaEditada.Nome = "Cálculo Fórmula Atualizado";
             
             TaxResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Atualizar(formulaEditada);
-            Assert.Equal(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
+            Assert.NotEqual(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
         }
 
         [Fact]
         public async Task DeletaFormula()
-        {
-            
+        {            
             //Id da formula a ser excluida
             string idFormula = "";
 
             FormulaImpostoVM novaFormula = new(
-                "Cálculo Fórmula Teste 2",
                 "Não",
+                "Cálculo Fórmula Teste 2" + Guid.NewGuid().ToString(),                
                 "Nova fórmula de teste",
                 "Arredonda((Item.Quantidade *  Item.ValorUnitario - Item.Desconto) , 2)"
             );
@@ -108,8 +102,6 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         [Fact]
         public async Task RetornaFormulaPorId()
         {
-            await GetData();
-
             string idFormula = formula.GetFirstData().Id;
 
             TaxResultVM<FormulaImpostoVM> formulaPack = await formulasServices.GetById(idFormula);

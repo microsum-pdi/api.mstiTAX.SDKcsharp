@@ -4,6 +4,7 @@ using api.mstiTAX.SDK.csharp.Interfaces.NFe;
 using api.mstiTAX.SDK.csharp.Services.Config;
 using api.mstiTAX.SDK.csharp.Services.Formulas;
 using api.mstiTAX.SDK.csharp.Services.HealthCheck;
+using api.mstiTAX.SDK.csharp.Services.IBPT;
 using api.mstiTAX.SDK.csharp.Services.NFCe;
 using api.mstiTAX.SDK.csharp.Services.NFe;
 using api.mstiTAX.SDK.csharp.Services.VariaveisFiscais;
@@ -22,6 +23,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         private readonly INFCeRegrasFiscaisServices _nfceRegrasFiscaisServices;
         private readonly IHealthCheckServices _healthCheckServices;
         private readonly IVariaveisFiscaisServices _variaveisFiscaisServices;
+        private readonly IIBPTServices _iIBPTServices;
 
         public TaxSDKServices(ConfigAmbienteSDK configAmbienteSDK)
         {
@@ -34,9 +36,19 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
             _nfceRegrasFiscaisServices = new NFCeRegrasFiscaisServices(_configAmbienteSDK);
             _healthCheckServices = new HealthCheckServices(_configAmbienteSDK);
             _variaveisFiscaisServices = new VariaveisFiscaisServices(_configAmbienteSDK);
+            _iIBPTServices = new IBPTServices(_configAmbienteSDK);
         }
 
-        /// <sumary>
+        /// <summary>
+        /// Serviço de gerenciamento da tabela IBPT
+        /// </summary>
+        public IIBPTServices ServicoTabelaIBPT()
+        {
+            this.VerificaConfiguracaoSDK();
+            return _iIBPTServices;
+        }
+
+        /// <summary>
         /// Serviço de configuração do ambiente
         /// </summary>
         public IConfiguracoesAmbienteServices ServicoConfiguracoesAmbiente()
@@ -45,7 +57,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
             return _configuracoesAmbienteServices;
         }
 
-        /// <sumary>
+        /// <summary>
         /// Serviço de fórmulas de impostos
         /// </summary>
         public IFormulasImpostosServices ServicoFormulasImpostos()
