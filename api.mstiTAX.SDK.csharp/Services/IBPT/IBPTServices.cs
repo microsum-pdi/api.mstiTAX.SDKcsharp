@@ -1,5 +1,4 @@
-﻿using api.mstiTAX.SDK.csharp.Enums;
-using api.mstiTAX.SDK.csharp.Extensions;
+﻿using api.mstiTAX.SDK.csharp.Extensions;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using Newtonsoft.Json;
@@ -30,8 +29,6 @@ namespace api.mstiTAX.SDK.csharp.Services.IBPT
         {
             string url = configAmbienteSDK.URL + "/api/acessorios/ibpt/atualizartabela";
 
-            TaxResultVM<string> result = new();
-
             try
             {
                 using MultipartFormDataContent form = new();
@@ -40,24 +37,13 @@ namespace api.mstiTAX.SDK.csharp.Services.IBPT
                 {
                     Headers = { ContentLength = ArquivoCSV.Length, ContentType = new MediaTypeHeaderValue(ArquivoCSV.ContentType) }
 
-                }, "CertificadoDigital", "CertificadoDigital");
+                }, "ArquivoCSV", "ArquivoCSV");
 
-                HttpResponseMessage response = await ExecutaPostMultiPartFormAsyncPostMultiPartFormAsync(url, form);
+                HttpResponseMessage response = await ExecutaPostMultiPartFormAsync(url, form);
 
-                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
+                TaxResultVM<string> resultado = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
-                if (resposta == null)
-                {
-                    result
-                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
-                        .WithMessage("Erro ao atualizar tabela IBPT.");
-                }
-                else
-                {
-                    result = resposta;
-                }
-
-                return result;
+                return resultado;
             }
             catch (Exception ex)
             {

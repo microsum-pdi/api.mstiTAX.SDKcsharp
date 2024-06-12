@@ -42,7 +42,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         /// <summary>
         /// Serviço de gerenciamento da tabela IBPT
         /// </summary>
-        public IIBPTServices ServicoTabelaIBPT()
+        public IIBPTServices ServicoIBPT()
         {
             this.VerificaConfiguracaoSDK();
             return _iIBPTServices;

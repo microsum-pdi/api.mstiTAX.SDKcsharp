@@ -43,12 +43,18 @@ namespace api.mstiTAX.SDK.csharp.Services
         /// Realiza um Post de um MultipartFormDataContent
         /// </summary>
         /// <param name="url">url onde se encontra o endpoint</param>
-        /// <param name="MultipartFormContent">dados a serem enviados</param>
+        /// <param name="form">dados a serem enviados</param>
         /// <returns></returns>
-        public async Task<HttpResponseMessage> ExecutaPostMultiPartFormAsyncPostMultiPartFormAsync(string url, MultipartFormDataContent MultipartFormContent)
+        public async Task<HttpResponseMessage> ExecutaPostMultiPartFormAsync(string url, MultipartFormDataContent form)
         {
-            HttpResponseMessage Resposta = await httpClient.PostAsync(url, MultipartFormContent);
-            return Resposta;
+            VerificaConfiguracaoAmbiente();
+            httpClient.DefaultRequestHeaders.Accept.Clear();
+            httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+            httpClient.AddXApiKey(configAmbienteSDK.Token);
+
+            HttpResponseMessage response = await httpClient.PostAsync(url, form);
+
+            return response;
         }
 
         protected async Task<HttpResponseMessage> ExecutaPost<T>(T dados, string url)

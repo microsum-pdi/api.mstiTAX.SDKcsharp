@@ -44,5 +44,10 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
         /// Variáveis fiscais que podem ser utilizadas nas fórmulas ou expressões das regras tributárias
         /// </summary>
         IVariaveisFiscaisServices ServicoVariaveisFiscais();
+
+        /// <summary>
+        /// Servico relacionado ao gerenciamento dos registros do IBPT
+        /// </summary>
+        IIBPTServices ServicoIBPT();
     }
 }
