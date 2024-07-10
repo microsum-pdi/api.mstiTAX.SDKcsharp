@@ -66,10 +66,6 @@
 		{
 			"Campo": "Imposto.ICMS.ICMSSN102.CSOSN",
 			"Valor": "Valor(102)"
-		},
-		{
-			"Campo": "Imposto.ICMS.ICMSSN102.ValorBaseICMS",
-			"Valor": "Funcao(Item.Quantidade * Item.ValorUnitario - Item.Desconto + (Item.Seguro + Item.Frete + Item.Despesas))"
 		}
 	]
 }

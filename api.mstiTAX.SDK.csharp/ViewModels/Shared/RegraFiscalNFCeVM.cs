@@ -55,16 +55,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
   },
 ""Manipuladores"": [
         {
-            ""Campo"": ""Prod.CFOP"",
+            ""Campo"": ""Imposto.VariaveisFiscais.@CFOP"",
             ""Valor"": ""Valor(5101)""
         },
         {
-            ""Campo"": ""Imposto.ICMS.ICMSSN102.CSOSN"",
+            ""Campo"": ""Imposto.VariaveisFiscais.@SN_CSOSN"",
             ""Valor"": ""Valor(102)""
-        },
-        {
-            ""Campo"": ""Imposto.ICMS.ICMSSN102.ValorBaseICMS"",
-            ""Valor"": ""Funcao(Item.Quantidade * Item.ValorUnitario - Item.Desconto + (Item.Seguro + Item.Frete + Item.Despesas))""
         }
     ]
 }")]
