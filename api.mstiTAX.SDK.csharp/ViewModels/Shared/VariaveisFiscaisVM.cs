@@ -34,6 +34,36 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         [JsonProperty(PropertyName = "@cBenef")]
         public string @cBenef { get; set; } = "";
+
+        /// <summary>
+        /// Valor Total Bruto do Produto
+        /// </summary>
+        [JsonProperty(PropertyName = "@vProd")]
+        public decimal @vProd { get; set; }
+
+        /// <summary>
+        /// Valor Total do Frete
+        /// </summary>
+        [JsonProperty(PropertyName = "vFrete")]
+        public decimal vFrete { get; set; }
+
+        /// <summary>
+        /// Valor Total do Seguro
+        /// </summary>
+        [JsonProperty(PropertyName = "@vSeg")]
+        public decimal @vSeg { get; set; }
+
+        /// <summary>
+        /// Valor do Desconto
+        /// </summary>
+        [JsonProperty(PropertyName = "@vDesc")]
+        public decimal @vDesc { get; set; }
+
+        /// <summary>
+        /// Outras despesas acessórias
+        /// </summary>
+        [JsonProperty(PropertyName = "@vOutro")]
+        public decimal @vOutro { get; set; }
         #endregion
 
         #region Variáveis do ICMS
