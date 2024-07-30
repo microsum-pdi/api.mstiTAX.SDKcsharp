@@ -44,8 +44,8 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary>
         /// Valor Total do Frete
         /// </summary>
-        [JsonProperty(PropertyName = "vFrete")]
-        public decimal vFrete { get; set; }
+        [JsonProperty(PropertyName = "@vFrete")]
+        public decimal @vFrete { get; set; }
 
         /// <summary>
         /// Valor Total do Seguro
