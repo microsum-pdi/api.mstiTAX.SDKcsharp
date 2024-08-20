@@ -59,7 +59,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Formulas
             }
             else
             {
-                if (Expressao.Contains('='))
+                if (Expressao.Contains("="))
                 {
                     AddNotification("FormulaImposto.Expressao (" + Expressao + ")", TaxResources.FormulaExpressaoCaracterInvalido);
                 }

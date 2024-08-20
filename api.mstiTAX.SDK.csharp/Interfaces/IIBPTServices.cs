@@ -1,5 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.ViewModels;
 using Microsoft.AspNetCore.Http;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Interfaces
 {

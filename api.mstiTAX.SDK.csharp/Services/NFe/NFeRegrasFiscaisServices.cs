@@ -5,6 +5,9 @@ using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.NFe
 {
@@ -25,7 +28,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais";
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -64,7 +67,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/" + id + "/duplicar";
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -103,7 +106,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais";
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -141,7 +144,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         public async Task<TaxResultVM<string>> Delete(string id)
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/" + id;
-            TaxResultVM<string> result = new();
+            TaxResultVM<string> result = new TaxResultVM<string>();
 
             try
             {
@@ -180,7 +183,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/" + id;
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -217,7 +220,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais?"+ queryString;
             
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -258,7 +261,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/padroes/cargainicial";
 
-            TaxResultVM<string> result = new();
+            TaxResultVM<string> result = new TaxResultVM<string>();
 
             try
             {
@@ -299,7 +302,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/padroes/excluirtodas";
 
-            TaxResultVM<string> result = new();
+            TaxResultVM<string> result = new TaxResultVM<string>();
 
             try
             {
@@ -334,7 +337,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais";
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {

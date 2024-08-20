@@ -30,7 +30,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             }
             else
             {
-                if (Valor.Contains('='))
+                if (Valor.Contains("="))
                 {
                     AddNotification("Manipulador.Valor (" + Valor + ")", TaxResources.ManipuladorValorCaracterInvalido);
                 }

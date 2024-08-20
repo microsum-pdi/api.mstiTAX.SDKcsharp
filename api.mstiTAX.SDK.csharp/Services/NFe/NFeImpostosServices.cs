@@ -5,6 +5,9 @@ using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.NFe
 {
@@ -26,7 +29,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         public async Task<TaxResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial)
         {
             string url = $"{configAmbienteSDK.URL}/api/nfe/impostos";
-            TaxResultVM<AplicarRegrasFiscaisRespostaVM> result = new();
+            TaxResultVM<AplicarRegrasFiscaisRespostaVM> result = new TaxResultVM<AplicarRegrasFiscaisRespostaVM>();
 
             try
             {

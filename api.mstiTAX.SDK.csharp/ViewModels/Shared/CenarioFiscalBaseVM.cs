@@ -1,14 +1,18 @@
 ﻿using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using Newtonsoft.Json;
+using System.Collections.Generic;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
     public abstract class CenarioFiscalBaseVM : TaxNotificavel
     {
         public CenarioFiscalBaseVM(
-            EntidadeComercialVM Emitente, EntidadeComercialVM Destinatario, int? FinNFe,
+            EntidadeComercialVM Emitente, EntidadeComercialVM Destinatario, 
+            int? FinNFe,
             int? Destinacao, int? LocalDestinacao,
-            int? Operacao, string? OperacaoInternacional, string? NaturezaDaOperacao, List<CampoAdicionalVM>? CamposAdicionais
+            int? Operacao, string OperacaoInternacional, 
+            string NaturezaDaOperacao, 
+            List<CampoAdicionalVM> CamposAdicionais
             )
         {
             this.Emitente = Emitente;
@@ -23,10 +27,10 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         }
 
         [JsonProperty(Order = 1)]
-        public EntidadeComercialVM? Emitente { get; set; }
+        public EntidadeComercialVM Emitente { get; set; }
 
         [JsonProperty(Order = 2)]
-        public EntidadeComercialVM? Destinatario { get; set; }
+        public EntidadeComercialVM Destinatario { get; set; }
 
         /// <summary> 
         /// Finalidade de emissão da NF-e
@@ -74,18 +78,18 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Sim/Não</para> 
         /// </summary>
         [JsonProperty(Order = 7)]
-        public string? OperacaoInternacional { get; set; }
+        public string OperacaoInternacional { get; set; }
 
         /// <summary> 
         /// Natureza da operação
         /// </summary> 
         [JsonProperty(Order = 8)]
-        public string? NaturezaDaOperacao { get; set; }
+        public string NaturezaDaOperacao { get; set; }
 
         /// <summary>
         /// Campos adicionais do cabeçalho da operação comercial, para os quais, poderão ser criadas regras 
         /// </summary>
         [JsonProperty(Order = 9)]
-        public List<CampoAdicionalVM>? CamposAdicionais { get; set; }
+        public List<CampoAdicionalVM> CamposAdicionais { get; set; }
     }
 }

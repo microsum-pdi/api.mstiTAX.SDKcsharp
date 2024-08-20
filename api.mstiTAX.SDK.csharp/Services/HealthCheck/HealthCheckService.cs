@@ -3,6 +3,9 @@ using api.mstiTAX.SDK.csharp.Interfaces;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
 {
@@ -21,7 +24,7 @@ namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
         public async Task<TaxResultVM<string>> HealthCheck()
         {
             string url = $"{_configAmbienteSDK.URL}/api/health";
-            TaxResultVM<string> result = new();
+            TaxResultVM<string> result = new TaxResultVM<string>();
 
             try
             {

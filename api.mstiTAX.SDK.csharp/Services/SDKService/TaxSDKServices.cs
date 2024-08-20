@@ -9,6 +9,7 @@ using api.mstiTAX.SDK.csharp.Services.NFCe;
 using api.mstiTAX.SDK.csharp.Services.NFe;
 using api.mstiTAX.SDK.csharp.Services.VariaveisFiscais;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
+using System;
 
 namespace api.mstiTAX.SDK.csharp.Services.SDKService
 {

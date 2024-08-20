@@ -1,11 +1,12 @@
 ﻿using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Interfaces.NFe
 {
     public interface INFeRegrasFiscaisServices : IImposto<RegraFiscalVM>
     {
-        public Task<TaxResultVM<RegraFiscalVM>> GetAll(RegraFiscalFiltroVM filtro);
+        Task<TaxResultVM<RegraFiscalVM>> GetAll(RegraFiscalFiltroVM filtro);
 
         /// <summary>
         /// Executa a carga inicial de regras, com todas as regras padrões.
@@ -13,7 +14,7 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.NFe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public Task<TaxResultVM<string>> IncluirRegrasPadroes();
+        Task<TaxResultVM<string>> IncluirRegrasPadroes();
 
         /// <summary>
         /// Exclui todas as regras padrões da NF-e.
@@ -21,6 +22,6 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.NFe
         /// <param name="regra"></param>
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
-        public Task<TaxResultVM<string>> ExcluirRegrasPadroes();
+        Task<TaxResultVM<string>> ExcluirRegrasPadroes();
     }
 }

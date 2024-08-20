@@ -1,11 +1,11 @@
 ﻿using Flunt.Notifications;
-using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Notifications
 {
-    [ApiExplorerSettings(IgnoreApi = true)]
     [JsonObject(MemberSerialization = MemberSerialization.OptOut)]
     public class TaxNotificavel : Notifiable<Notification>
     {
@@ -19,7 +19,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Notifications
         /// <returns></returns>
         public List<string> NotificationsToList()
         {
-            List<string> lista = new();
+            List<string> lista = new List<string>();
 
             lista.Clear();
             foreach (var item in Notifications)

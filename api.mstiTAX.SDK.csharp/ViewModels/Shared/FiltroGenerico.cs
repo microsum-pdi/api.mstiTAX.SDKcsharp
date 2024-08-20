@@ -1,4 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Extensions;
+using System;
+using System.Linq;
 using System.Web;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared

@@ -4,6 +4,9 @@ using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.Config
 {
@@ -24,7 +27,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         public async Task<TaxResultVM<ConfiguracoesTaxVM>> ObtemConfiguracoes()
         {
             string url = $"{configAmbienteSDK.URL}/api/config";
-            TaxResultVM<ConfiguracoesTaxVM> retorno = new();
+            TaxResultVM<ConfiguracoesTaxVM> retorno = new TaxResultVM<ConfiguracoesTaxVM>();
 
             try
             {
@@ -65,7 +68,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         public async Task<TaxResultVM<ConfiguracoesTaxVM>> AtualizaConfiguracoes(ConfiguracoesTaxVM configuracoes)
         {
             string url = $"{configAmbienteSDK.URL}/api/config";
-            TaxResultVM<ConfiguracoesTaxVM> retorno = new();
+            TaxResultVM<ConfiguracoesTaxVM> retorno = new TaxResultVM<ConfiguracoesTaxVM>();
 
             try
             {

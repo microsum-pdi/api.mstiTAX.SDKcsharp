@@ -5,6 +5,9 @@ using Newtonsoft.Json;
 using api.mstiTAX.SDK.csharp.Interfaces;
 using Microsoft.AspNetCore.Http;
 using System.Net.Http.Headers;
+using System.Threading.Tasks;
+using System.Net.Http;
+using System;
 
 namespace api.mstiTAX.SDK.csharp.Services.IBPT
 {
@@ -31,19 +34,20 @@ namespace api.mstiTAX.SDK.csharp.Services.IBPT
 
             try
             {
-                using MultipartFormDataContent form = new();
-
-                form.Add(new StreamContent(ArquivoCSV.OpenReadStream())
+                using (MultipartFormDataContent form = new MultipartFormDataContent())
                 {
-                    Headers = { ContentLength = ArquivoCSV.Length, ContentType = new MediaTypeHeaderValue(ArquivoCSV.ContentType) }
+                    form.Add(new StreamContent(ArquivoCSV.OpenReadStream())
+                    {
+                        Headers = { ContentLength = ArquivoCSV.Length, ContentType = new MediaTypeHeaderValue(ArquivoCSV.ContentType) }
 
-                }, "ArquivoCSV", "ArquivoCSV");
+                    }, "ArquivoCSV", "ArquivoCSV");
 
-                HttpResponseMessage response = await ExecutaPostMultiPartFormAsync(url, form);
+                    HttpResponseMessage response = await ExecutaPostMultiPartFormAsync(url, form);
 
-                TaxResultVM<string> resultado = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
+                    TaxResultVM<string> resultado = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
-                return resultado;
+                    return resultado;
+                }
             }
             catch (Exception ex)
             {
