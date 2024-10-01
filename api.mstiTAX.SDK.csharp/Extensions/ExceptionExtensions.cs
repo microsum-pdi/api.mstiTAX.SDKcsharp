@@ -1,4 +1,6 @@
-﻿namespace api.mstiTAX.SDK.csharp.Extensions
+﻿using System;
+
+namespace api.mstiTAX.SDK.csharp.Extensions
 {
     public static class ExceptionExtensions
     {

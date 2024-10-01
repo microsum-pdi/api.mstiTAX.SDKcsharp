@@ -4,6 +4,9 @@ using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.VariaveisFiscais
 {
@@ -22,7 +25,7 @@ namespace api.mstiTAX.SDK.csharp.Services.VariaveisFiscais
         public async Task<TaxResultVM<VariaveisFiscaisVM>> ObterVariaveisFiscais()
         {
             string url = $"{_configAmbienteSDK.URL}/api/variaveisfiscais";
-            TaxResultVM<VariaveisFiscaisVM> result = new();
+            TaxResultVM<VariaveisFiscaisVM> result = new TaxResultVM<VariaveisFiscaisVM>();
 
             try
             {

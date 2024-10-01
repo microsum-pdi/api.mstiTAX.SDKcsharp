@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using System.Collections.Generic;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {

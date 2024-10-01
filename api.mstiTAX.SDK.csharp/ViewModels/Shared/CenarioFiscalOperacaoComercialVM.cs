@@ -1,5 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Extensions;
 using api.mstiTAX.SDK.csharp.Resources;
+using System.Collections.Generic;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -8,7 +9,8 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public CenarioFiscalOperacaoComercialVM(
             EntidadeComercialVM Emitente, EntidadeComercialVM Destinatario, int? FinNFe,
             int? Destinacao, int? LocalDestinacao,
-            int? Operacao, string? OperacaoInternacional, string? NaturezaDaOperacao, List<CampoAdicionalVM> CamposAdicionais
+            int? Operacao, string OperacaoInternacional, string NaturezaDaOperacao, 
+            List<CampoAdicionalVM> CamposAdicionais
             ) : base(Emitente, Destinatario, FinNFe, Destinacao, LocalDestinacao,
             Operacao, OperacaoInternacional, NaturezaDaOperacao, CamposAdicionais)
         {

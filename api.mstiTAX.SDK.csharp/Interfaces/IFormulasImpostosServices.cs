@@ -1,5 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Formulas;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Interfaces.Formulas
 {
@@ -9,12 +10,12 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.Formulas
         /// Realiza a carga inicial das fórmulas de imposto.
         /// </summary>
         /// <returns></returns>
-        public Task<TaxResultVM<string>> IncluirFormulasPadroes();
+        Task<TaxResultVM<string>> IncluirFormulasPadroes();
 
         /// <summary>
         /// Remove todas as fórmulas registradas previamente.
         /// </summary>
         /// <returns></returns>
-        public Task<TaxResultVM<string>> ExcluirFormulasPadroes();
+        Task<TaxResultVM<string>> ExcluirFormulasPadroes();
     }
 }

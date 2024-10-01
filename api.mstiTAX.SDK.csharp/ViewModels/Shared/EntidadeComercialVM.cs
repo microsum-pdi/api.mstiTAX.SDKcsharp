@@ -1,5 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using Newtonsoft.Json;
+using System.Collections.Generic;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -7,14 +8,14 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     {
         public EntidadeComercialVM(
                 TaxEUF? UF,
-                string? ContribuinteICMS,
+                string ContribuinteICMS,
                 int? RegimeTributario,
-                string? LucroRealCumulativo,
-                string? LucroRealNaoCumulativo,
-                string? IndustrialOuEquiparado,
+                string LucroRealCumulativo,
+                string LucroRealNaoCumulativo,
+                string IndustrialOuEquiparado,
                 int? IndIEDest,
                 decimal? pCredSN,
-                List<CampoAdicionalVM>? CamposAdicionais
+                List<CampoAdicionalVM> CamposAdicionais
             )
         {
             this.UF = UF;
@@ -37,7 +38,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 2)]
-        public string? ContribuinteICMS { get; set; }
+        public string ContribuinteICMS { get; set; }
 
         /// <summary> 
         /// Código de Regime Tributário
@@ -57,7 +58,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 4)]
-        public string? LucroRealCumulativo { get; set; }
+        public string LucroRealCumulativo { get; set; }
 
         /// <summary> 
         /// Lucro Real Não Cumulativo
@@ -67,7 +68,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 5)]
-        public string? LucroRealNaoCumulativo { get; set; }
+        public string LucroRealNaoCumulativo { get; set; }
 
         /// <summary> 
         /// Contribuinte industrial ou equiparado
@@ -76,7 +77,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Sim/Não</para> 
         /// </summary> 
         [JsonProperty(Order = 6)]
-        public string? IndustrialOuEquiparado { get; set; }
+        public string IndustrialOuEquiparado { get; set; }
 
         /// <summary> 
         /// Indicador da IE do Destinatário
@@ -98,7 +99,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Campos adicionais do emitente da operação comercial, para os quais, poderão ser criadas regras 
         /// </summary>
         [JsonProperty(Order = 9)]
-        public List<CampoAdicionalVM>? CamposAdicionais { get; set; }
+        public List<CampoAdicionalVM> CamposAdicionais { get; set; }
 
         /// <summary>
         /// Verifica se pelo menos um campo do objeto (this) está preenchido

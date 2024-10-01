@@ -1,4 +1,6 @@
-﻿namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
+﻿using System.Collections.Generic;
+
+namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
     public class AplicarRegrasFiscaisRespostaVM
     {

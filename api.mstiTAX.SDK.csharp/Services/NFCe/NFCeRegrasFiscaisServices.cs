@@ -6,6 +6,9 @@ using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.NFCe
 {
@@ -27,7 +30,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         public async Task<TaxResultVM<RegraFiscalVM>> Incluir([FromBody] RegraFiscalVM regra)
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais";
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -68,7 +71,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/" + id + "/duplicar";
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -109,7 +112,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais";
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -150,7 +153,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/" + id;
 
-            TaxResultVM<string> result = new();
+            TaxResultVM<string> result = new TaxResultVM<string>();
 
             try
             {
@@ -190,7 +193,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/" + id;
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -227,7 +230,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais?" + queryString;
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -268,7 +271,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         public async Task<TaxResultVM<string>> IncluirRegrasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/padroes/cargainicial";
-            TaxResultVM<string> result = new();
+            TaxResultVM<string> result = new TaxResultVM<string>();
 
             try
             {
@@ -310,7 +313,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais/padroes/excluirtodas";
 
-            TaxResultVM<string> result = new();
+            TaxResultVM<string> result = new TaxResultVM<string>();
 
             try
             {
@@ -345,7 +348,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         {
             string url = configAmbienteSDK.URL + "/api/nfce/regrasfiscais";
 
-            TaxResultVM<RegraFiscalVM> result = new();
+            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {

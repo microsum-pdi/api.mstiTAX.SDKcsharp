@@ -1,4 +1,5 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
+using System;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -6,16 +7,16 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     {
         public RegraFiscalFiltroVM()
         {
-            CenarioFiscal = new();
-            ItemFiscal = new();
-            Manipulador = new();
+            CenarioFiscal = new CenarioFiscalRegraFiltroVM();
+            ItemFiscal = new ItemFiscalRegraFiltroVM();
+            Manipulador = new ManipuladorFiltroVM();
         }
 
         /// <summary>
         /// Indica que esta é uma regra padrão, definida pela Microsum
         /// <para>Sim/Não</para> 
         /// </summary>        
-        public string? Padrao { get; set; } = "";
+        public string Padrao { get; set; } = "";
 
         public TaxETipoRegra? Tipo { get; set; }
 
@@ -24,17 +25,17 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Regras padrões, definidas pela Microsum, poderão ser inativadas pelo usuário comum
         /// <para>Sim/Não</para> 
         /// </summary>
-        public string? Ativa { get; set; } = "";
+        public string Ativa { get; set; } = "";
 
         /// <summary>
         /// Texto que descreve a regra
         /// </summary>
-        public string? Descricao { get; set; } = "";
+        public string Descricao { get; set; } = "";
 
         /// <summary>
         /// Embasamento legal para aplicação da regra
         /// </summary>
-        public string? EmbasamentoLegal { get; set; } = "";
+        public string EmbasamentoLegal { get; set; } = "";
 
         /// <summary>
         /// Data de início de validade da regra. Apartir de qual data ela passará a ser processada
@@ -50,14 +51,14 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary>
         /// Cenário fiscal, para aplicação da regra
         /// </summary>
-        public CenarioFiscalRegraFiltroVM? CenarioFiscal { get; set; }
+        public CenarioFiscalRegraFiltroVM CenarioFiscal { get; set; }
 
         /// <summary>
         /// Item fiscal, para o qual a regra deverá ser aplicada (opcional)
         /// </summary>
-        public ItemFiscalRegraFiltroVM? ItemFiscal { get; set; }
+        public ItemFiscalRegraFiltroVM ItemFiscal { get; set; }
 
-        public ManipuladorFiltroVM? Manipulador { get; set; }
+        public ManipuladorFiltroVM Manipulador { get; set; }
 
         /// <summary>
         /// Regra à ser evitada
@@ -70,19 +71,19 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary>
         /// Caminho do nó do JSON a ser modificado
         /// </summary>
-        public string? Campo { get; set; } = "";
+        public string Campo { get; set; } = "";
 
         /// <summary> 
         /// Valor a ser aplicado
-        public string? Valor { get; set; } = "";
+        public string Valor { get; set; } = "";
     }
 
     public class CenarioFiscalRegraFiltroVM
     {
         public CenarioFiscalRegraFiltroVM()
         {
-            Emitente = new();
-            Destinatario = new();
+            Emitente = new EntidadeComercialFiltroVM();
+            Destinatario = new EntidadeComercialFiltroVM();
         }
 
         /// <summary> 
@@ -133,9 +134,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary> 
         public string NaturezaDaOperacao { get; set; } = "";
 
-        public EntidadeComercialFiltroVM? Emitente { get; set; }
+        public EntidadeComercialFiltroVM Emitente { get; set; }
 
-        public EntidadeComercialFiltroVM? Destinatario { get; set; }
+        public EntidadeComercialFiltroVM Destinatario { get; set; }
     }
 
     public class EntidadeComercialFiltroVM
@@ -147,7 +148,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// 
         /// <para>Sim/Não</para> 
         /// </summary> 
-        public string? ContribuinteICMS { get; set; } = "";
+        public string ContribuinteICMS { get; set; } = "";
 
         /// <summary> 
         /// Código de Regime Tributário
@@ -165,7 +166,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Utilizado no cálculo do PIS e da COFINS</para> 
         /// <para>Sim/Não</para> 
         /// </summary> 
-        public string? LucroRealCumulativo { get; set; } = "";
+        public string LucroRealCumulativo { get; set; } = "";
 
         /// <summary> 
         /// Lucro Real Não Cumulativo
@@ -174,7 +175,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Utilizado no cálculo do PIS e da COFINS</para> 
         /// <para>Sim/Não</para> 
         /// </summary> 
-        public string? LucroRealNaoCumulativo { get; set; } = "";
+        public string LucroRealNaoCumulativo { get; set; } = "";
 
         /// <summary> 
         /// Contribuinte industrial ou equiparado
@@ -182,7 +183,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Ativa o cálculo do IPI</para> 
         /// <para>Sim/Não</para> 
         /// </summary> 
-        public string? IndustrialOuEquiparado { get; set; } = "";
+        public string IndustrialOuEquiparado { get; set; } = "";
 
         /// <summary> 
         /// Indicador da IE do Destinatário
@@ -199,11 +200,11 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary>
         /// NCM - Nomenclatura Comum no Mercosul
         /// </summary>
-        public string? NCM { get; set; } = "";
+        public string NCM { get; set; } = "";
 
         /// <summary>
         /// ANP - Código do produto na Agência Nacional de Petróleo
         /// </summary>
-        public string? ANP { get; set; } = "";
+        public string ANP { get; set; } = "";
     }
 }

@@ -6,6 +6,9 @@ using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Newtonsoft.Json;
+using System;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.NFCe
 {
@@ -29,7 +32,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         {
             string url = configAmbienteSDK.URL + "/api/nfce/impostos";
 
-            TaxResultVM<AplicarRegrasFiscaisRespostaVM> result = new();
+            TaxResultVM<AplicarRegrasFiscaisRespostaVM> result = new TaxResultVM<AplicarRegrasFiscaisRespostaVM>();
 
             try
             {

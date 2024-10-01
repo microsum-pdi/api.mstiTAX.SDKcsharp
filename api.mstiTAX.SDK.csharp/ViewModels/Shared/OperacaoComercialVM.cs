@@ -1,6 +1,8 @@
 ﻿using api.mstiTAX.SDK.csharp.Resources;
 using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using NJsonSchema.Annotations;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {

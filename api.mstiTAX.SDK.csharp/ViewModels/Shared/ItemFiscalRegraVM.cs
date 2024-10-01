@@ -2,6 +2,8 @@
 using api.mstiTAX.SDK.csharp.Resources;
 using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using Newtonsoft.Json;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -35,7 +37,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// ANP - Código do produto na Agência Nacional de Petróleo
         /// </summary>
         [JsonProperty(Order = 2)]
-        public List<string> ANP { get; set; } = new();
+        public List<string> ANP { get; set; } = new List<string>();
 
         /// <summary>
         /// Verifica se pelo menos um campo do objeto (this) está preenchido
