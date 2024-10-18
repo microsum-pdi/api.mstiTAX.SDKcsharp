@@ -11,7 +11,8 @@ namespace api.mstiTAX.SDK.csharp.Extensions
         /// <returns></returns>
         public static string GetAllInnerExceptionsMessage(this Exception ex)
         {
-            if(ex?.InnerException != null)
+            if (ex == null) { return ""; }
+            if (ex?.InnerException != null)
             {
                 return ex?.Message;
             }

@@ -295,6 +295,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             catch (Exception ex)
             {
                 string DetalheErro = "";
+
                 DetalheErro += "Erro ao incluir regras padrões." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
