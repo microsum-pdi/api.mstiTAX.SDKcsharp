@@ -52,7 +52,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao obter as configurações do ambiente na API.TAX." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao obter as configurações do ambiente na API.TAX." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -93,7 +93,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao obter as configurações." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao obter as configurações." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);

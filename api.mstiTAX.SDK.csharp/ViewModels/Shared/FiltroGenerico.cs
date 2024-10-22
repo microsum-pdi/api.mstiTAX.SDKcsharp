@@ -44,7 +44,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro ao montar QueryString." + ex.GetAllInnerExceptionsMessage());
+                throw new Exception("Erro ao montar QueryString." + ex.TaxGetAllInnerExceptionMessages());
             }
         }
 

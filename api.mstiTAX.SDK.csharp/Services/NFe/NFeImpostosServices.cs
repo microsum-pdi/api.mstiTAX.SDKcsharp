@@ -52,7 +52,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             catch(Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao calcular impostos da NF-e." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao calcular impostos da NF-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);

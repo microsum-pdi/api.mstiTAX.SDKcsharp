@@ -9,7 +9,7 @@ namespace api.mstiTAX.SDK.csharp.Extensions
         /// </summary>
         /// <param name="ex"></param>
         /// <returns></returns>
-        public static string GetAllInnerExceptionsMessage(this Exception ex)
+        public static string TaxGetAllInnerExceptionMessages(this Exception ex)
         {
             if (ex == null) { return ""; }
             if (ex?.InnerException != null)
@@ -18,7 +18,7 @@ namespace api.mstiTAX.SDK.csharp.Extensions
             }
             else
             {
-                return ex?.Message + "\n" + GetAllInnerExceptionsMessage(ex?.InnerException);
+                return ex?.Message + "\n" + TaxGetAllInnerExceptionMessages(ex?.InnerException);
             }
         }
     }

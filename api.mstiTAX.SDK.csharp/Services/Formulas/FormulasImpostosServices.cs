@@ -54,7 +54,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao incluir Fórmula." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao incluir Fórmula." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -93,7 +93,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao duplicar Fórmula." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao duplicar Fórmula." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -132,7 +132,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao atualizar Fórmula." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao atualizar Fórmula." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -172,7 +172,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao excluir Fórmula." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao excluir Fórmula." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -211,7 +211,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao obter a Fórmula pelo id." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao obter a Fórmula pelo id." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -256,7 +256,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao buscar as fórmulas." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao buscar as fórmulas." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -295,7 +295,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao incluir fórmulas padrões." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao incluir fórmulas padrões." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -333,7 +333,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao excluir fórmulas padrões." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao excluir fórmulas padrões." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);

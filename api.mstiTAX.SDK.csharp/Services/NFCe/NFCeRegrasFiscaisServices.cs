@@ -54,7 +54,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao cadastrar uma nova Regra Fiscal para a NFC-e." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao cadastrar uma nova Regra Fiscal para a NFC-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -95,7 +95,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao duplicar uma Regra Fiscal para a NFC-e." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao duplicar uma Regra Fiscal para a NFC-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -136,7 +136,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao atualizar uma Regra Fiscal para a NFC-e." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao atualizar uma Regra Fiscal para a NFC-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -177,7 +177,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao deletar uma Regra Fiscal para a NFC-e." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao deletar uma Regra Fiscal para a NFC-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -217,7 +217,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao obter a Regra Fiscal pelo id." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao obter a Regra Fiscal pelo id." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -255,7 +255,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao buscar as Regras Fiscais da NFC-e." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao buscar as Regras Fiscais da NFC-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -296,7 +296,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             {
                 string DetalheErro = "";
 
-                DetalheErro += "Erro ao incluir regras padrões." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao incluir regras padrões." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -338,7 +338,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao excluir regras padrões." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao excluir regras padrões." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
@@ -374,7 +374,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao buscar as Regras Fiscais da NFC-e." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao buscar as Regras Fiscais da NFC-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);

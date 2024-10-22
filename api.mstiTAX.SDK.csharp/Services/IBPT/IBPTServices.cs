@@ -52,7 +52,7 @@ namespace api.mstiTAX.SDK.csharp.Services.IBPT
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao atualizar tabela IBPT." + " - " + ex.GetAllInnerExceptionsMessage() + "\n";
+                DetalheErro += "Erro ao atualizar tabela IBPT." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
