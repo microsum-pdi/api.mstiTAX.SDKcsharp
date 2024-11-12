@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
@@ -15,6 +16,7 @@ namespace api.mstiTAX.SDK.csharp.Enums
     /// <para>    Ex.: CFOP, bases de cálculo, alíquotas, impostos, etc.</para> 
     /// <para>6 - OperacaoFiscal - Manipulam o cabeçalho ou rodapé da operação fiscal.</para> 
     /// </summary> 
+    [ComVisible(true)]
     public enum TaxETipoRegra
     {
         /// <summary>

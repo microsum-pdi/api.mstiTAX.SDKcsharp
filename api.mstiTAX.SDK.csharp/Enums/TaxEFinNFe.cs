@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
@@ -10,6 +11,7 @@ namespace api.mstiTAX.SDK.csharp.Enums
     /// <para>3 - NF-e de ajuste</para> 
     /// <para>4 - Devolução de mercadoria</para> 
     /// </summary> 
+    [ComVisible(true)]
     public enum TaxEFinNFe
     {
         /// <summary>

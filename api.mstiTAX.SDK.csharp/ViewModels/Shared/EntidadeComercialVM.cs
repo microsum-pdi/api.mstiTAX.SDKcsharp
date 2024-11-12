@@ -1,9 +1,12 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using Newtonsoft.Json;
-using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class EntidadeComercialVM
     {
         public EntidadeComercialVM(
@@ -15,7 +18,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
                 string IndustrialOuEquiparado,
                 int? IndIEDest,
                 decimal? pCredSN,
-                List<CampoAdicionalVM> CamposAdicionais
+                CampoAdicionalVM[] CamposAdicionais
             )
         {
             this.UF = UF;
@@ -99,7 +102,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Campos adicionais do emitente da operação comercial, para os quais, poderão ser criadas regras 
         /// </summary>
         [JsonProperty(Order = 9)]
-        public List<CampoAdicionalVM> CamposAdicionais { get; set; }
+        public CampoAdicionalVM[] CamposAdicionais { get; set; }
 
         /// <summary>
         /// Verifica se pelo menos um campo do objeto (this) está preenchido

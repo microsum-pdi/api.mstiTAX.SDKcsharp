@@ -1,6 +1,5 @@
 ﻿using api.mstiTAX.SDK.csharp.Extensions;
 using api.mstiTAX.SDK.csharp.Resources;
-using System.Collections.Generic;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -20,7 +19,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             int? Operacao,
             string OperacaoInternacional,
             string NaturezaDaOperacao, 
-            List<CampoAdicionalVM> CamposAdicionais
+            CampoAdicionalVM[] CamposAdicionais
             ) : base(Emitente, Destinatario, FinNFe,Destinacao, LocalDestinacao,
             Operacao, OperacaoInternacional, NaturezaDaOperacao, CamposAdicionais)
         {
@@ -33,7 +32,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             this.CamposAdicionais = CamposAdicionais;
 
             //Adiciona os campos adicionais da operação comercial na lista de itens validáveis
-            for (int i = 0; i < CamposAdicionais?.Count; i++)
+            for (int i = 0; i < CamposAdicionais?.Length; i++)
             {
                 AddNotifications(CamposAdicionais[i]);
             }
@@ -87,7 +86,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
                 }
 
                 //Adiciona os campos adicionais do emitente na lista de itens validáveis
-                for (int i = 0; i < Emitente.CamposAdicionais?.Count; i++)
+                for (int i = 0; i < Emitente.CamposAdicionais?.Length; i++)
                 {
                     AddNotifications(Emitente.CamposAdicionais[i]);
                 }
@@ -117,7 +116,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
                 }
 
                 //Adiciona os campos adicionais do destinatário na lista de itens validáveis
-                for (int i = 0; i < Destinatario.CamposAdicionais?.Count; i++)
+                for (int i = 0; i < Destinatario.CamposAdicionais?.Length; i++)
                 {
                     AddNotifications(Destinatario.CamposAdicionais[i]);
                 }

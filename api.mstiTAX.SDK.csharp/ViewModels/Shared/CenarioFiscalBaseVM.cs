@@ -1,9 +1,12 @@
 ﻿using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using Newtonsoft.Json;
-using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public abstract class CenarioFiscalBaseVM : TaxNotificavel
     {
         public CenarioFiscalBaseVM(
@@ -12,7 +15,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             int? Destinacao, int? LocalDestinacao,
             int? Operacao, string OperacaoInternacional, 
             string NaturezaDaOperacao, 
-            List<CampoAdicionalVM> CamposAdicionais
+            CampoAdicionalVM[] CamposAdicionais
             )
         {
             this.Emitente = Emitente;
@@ -90,6 +93,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Campos adicionais do cabeçalho da operação comercial, para os quais, poderão ser criadas regras 
         /// </summary>
         [JsonProperty(Order = 9)]
-        public List<CampoAdicionalVM> CamposAdicionais { get; set; }
+        public CampoAdicionalVM[] CamposAdicionais { get; set; }
     }
 }

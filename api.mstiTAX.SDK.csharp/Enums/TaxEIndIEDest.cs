@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
@@ -9,6 +10,7 @@ namespace api.mstiTAX.SDK.csharp.Enums
     /// <para>2 - Contribuinte isento de Inscrição no cadastro de Contribuintes do ICMS</para> 
     /// <para>9 - Não Contribuinte, que pode ou não possuir Inscrição Estadual no Cadastro de Contribuintes do ICMS</para> 
     /// </summary> 
+    [ComVisible(true)]
     public enum TaxEIndIEDest
     {
         /// <summary>

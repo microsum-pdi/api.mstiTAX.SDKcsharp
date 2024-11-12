@@ -1,7 +1,9 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
+    [ComVisible(true)]
     public enum TaxEUF
     {
         /// Acre

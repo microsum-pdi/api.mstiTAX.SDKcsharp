@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
@@ -9,6 +10,7 @@ namespace api.mstiTAX.SDK.csharp.Enums
     /// <para>2 - Simples Nacional, excesso sublimite de receita bruta</para> 
     /// <para>3 - Regime Normal</para> 
     /// </summary> 
+    [ComVisible(true)]
     public enum TaxERegimeTributario
     {
         /// <summary>

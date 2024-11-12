@@ -3,9 +3,13 @@ using api.mstiTAX.SDK.csharp.Extensions;
 using api.mstiTAX.SDK.csharp.Resources;
 using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class CampoAdicionalVM : TaxNotificavel
     {
         public CampoAdicionalVM(string Campo, string Valor, TaxETipoDados Tipo)

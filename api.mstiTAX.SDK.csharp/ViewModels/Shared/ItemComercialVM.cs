@@ -2,10 +2,13 @@
 using api.mstiTAX.SDK.csharp.Resources;
 using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using Newtonsoft.Json;
-using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class ItemComercialVM : TaxNotificavel
     {
         public ItemComercialVM(
@@ -26,7 +29,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             string QuantidadeSeloIPI,
             decimal Desconto,
             decimal Pauta,
-            List<CampoAdicionalVM> CamposAdicionais
+            CampoAdicionalVM[] CamposAdicionais
             )
         {
             this.Item = Item;
@@ -49,7 +52,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             this.CamposAdicionais = CamposAdicionais;
 
             //Adiciona os campos adicionais na lista de itens validáveis
-            for (int i = 0; i < CamposAdicionais?.Count; i++)
+            for (int i = 0; i < CamposAdicionais?.Length; i++)
             {
                 AddNotifications(CamposAdicionais[i]);
             }
@@ -248,6 +251,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Campos adicionais do item comercial, para os quais, poderão ser criadas regras 
         /// </summary>
         [JsonProperty(Order = 9)]
-        public List<CampoAdicionalVM> CamposAdicionais { get; private set; }
+        public CampoAdicionalVM[] CamposAdicionais { get; private set; }
     }
 }

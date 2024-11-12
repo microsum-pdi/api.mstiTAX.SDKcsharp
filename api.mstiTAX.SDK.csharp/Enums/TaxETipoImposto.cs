@@ -1,10 +1,12 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
     /// <summary>
     /// Identificação do tipo de imposto a ser calculado
     /// </summary>
+    [ComVisible(true)]
     public enum TaxETipoImposto
     {
         /// <summary>

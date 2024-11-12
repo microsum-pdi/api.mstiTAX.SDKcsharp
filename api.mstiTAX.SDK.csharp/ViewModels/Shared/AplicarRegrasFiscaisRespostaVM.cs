@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class AplicarRegrasFiscaisRespostaVM
     {
-
         /// <summary> 
         /// Lista de regras fiscais que foram aplicadas aos itens da operação fiscal
         /// <para></para> 
@@ -16,12 +18,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>MSTI-Alíquota padrão do ICMS de: GO para: GO  - Descrição da regra</para> 
         /// <para>(1, 2, 3, 4, 5)                               - Itens nos quais a regra foi aplicada</para> 
         /// </summary> 
-        public List<string> RegrasAplicadasAosItens { get; set; }
+        public string[] RegrasAplicadasAosItens { get; set; }
 
         /// <summary>
         /// Lista de regras fiscais que foram aplicadas a operação fiscal (cabeçalho ou rodapé). Fora da região de detalhes (itens)
         /// </summary>
-        public List<string> RegrasAplicadasGlobalmente { get; set; }
+        public string[] RegrasAplicadasGlobalmente { get; set; }
 
         public OperacaoFiscalVM OperacaoFiscal { get; set; }
     }

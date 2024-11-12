@@ -1,8 +1,8 @@
 ﻿using api.mstiTAX.SDK.csharp.Resources;
 using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using NJsonSchema.Annotations;
-using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -109,11 +109,15 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
  }     
 ]
 }")]
+
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class OperacaoComercialVM : TaxNotificavel
     {
         public OperacaoComercialVM(
             CenarioFiscalOperacaoComercialVM CenarioFiscal,
-            List<ItemComercialVM> Itens
+            ItemComercialVM[] Itens
         )
         {
             this.CenarioFiscal = CenarioFiscal;
@@ -123,7 +127,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             AddNotifications(CenarioFiscal);
 
             //Adiciona os Itens na lista de itens validáveis
-            for (int i = 0; i < Itens?.Count; i++)
+            for (int i = 0; i < Itens?.Length; i++)
             {
                 AddNotifications(Itens[i]);
             }
@@ -134,7 +138,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         private void ExecutaValidacoes()
         {
             //int numeroAnterior = 0;
-            for (int i = 0; i < this.Itens.Count; i++)
+            for (int i = 0; i < this.Itens.Length; i++)
             {
                 // Verificação para evitar itens com id repetidos
                 if (Itens.Where(x => x.Item == Itens[i].Item).Count() > 1)
@@ -146,6 +150,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 
         public CenarioFiscalOperacaoComercialVM CenarioFiscal { get; private set; }
 
-        public List<ItemComercialVM> Itens { get; private set; }
+        public ItemComercialVM[] Itens { get; private set; }
     }
 }

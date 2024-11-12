@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
@@ -8,6 +9,7 @@ namespace api.mstiTAX.SDK.csharp.Enums
     /// <para>0 - Entrada</para> 
     /// <para>1 - Saída</para> 
     /// </summary> 
+    [ComVisible(true)]
     public enum TaxEOperacao
     {
         /// <summary>

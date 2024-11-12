@@ -1,4 +1,5 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
 
 namespace api.mstiTAX.SDK.csharp.Enums
 {
@@ -13,6 +14,7 @@ namespace api.mstiTAX.SDK.csharp.Enums
     /// <para>405 - O servidor não entendeu a requisição pois está com uma sintaxe inválida</para> 
     /// <para>500 - Erro interno no servidor</para> 
     /// </summary> 
+    [ComVisible(true)]
     public enum TaxEHttpStatusCode
     {
         /// <summary>

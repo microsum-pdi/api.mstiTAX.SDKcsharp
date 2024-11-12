@@ -1,23 +1,30 @@
 ﻿using Newtonsoft.Json;
-using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
     /// <summary>
     /// Operação fiscal que originará a nota fiscal
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class OperacaoFiscalVM
     {
         public OperacaoFiscalVM()
         {
-            Itens = new List<ItemFiscalVM>();
+            Itens = new ItemFiscalVM[1];
+            Itens[0] = new ItemFiscalVM
+            {
+                Item = 0
+            };
         }
 
         /// <summary>
         /// Informações fiscais dos produtos e serviços
         /// </summary>
         [JsonProperty(Order = 1)]
-        public List<ItemFiscalVM> Itens { get; set; }
+        public ItemFiscalVM[] Itens { get; set; }
 
         /// <summary>
         /// Totalizadores da operação fiscal
@@ -32,6 +39,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public dynamic infAdic { get; set; }
     }
 
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class Total
     {
         public ICMSTot ICMSTot { get; set; } = new ICMSTot();
@@ -42,6 +52,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     /// <summary>
     /// Totais referentes ao ICMS
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class ICMSTot
     {
         /// <summary>
@@ -193,6 +206,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     /// <summary>
     /// Totais referentes ao ISSQN (Imposto Sobre Serviço de Qualquer Natureza)
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class ISSQNtot
     {
         /// <summary>
@@ -256,7 +272,10 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public int cRegTrib { get; set; } = 0;
     }
 
-    public struct ItemFiscalVM
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
+    public class ItemFiscalVM
     {
         /// <summary>
         /// Número sequencial do item fiscal
@@ -276,12 +295,18 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         [JsonProperty(Order = 5)]        
         public string infAdProd { get; set; }
 
-        public struct ImpostoVM
+        [ComVisible(true)]
+        [ClassInterface(ClassInterfaceType.AutoDual)]
+        [AutoGuid]
+        public class ImpostoVM
         {
             public VariaveisFiscaisVM VariaveisFiscais { get; set; }
         }
 
-        public struct ImpostoDevolVM
+        [ComVisible(true)]
+        [ClassInterface(ClassInterfaceType.AutoDual)]
+        [AutoGuid]
+        public class ImpostoDevolVM
         {
             /// <summary>
             /// Percentual de mercadoria devolvida
@@ -296,7 +321,10 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             /// <summary>
             /// Informação de IPI devolvido
             /// </summary>
-            public struct IPIDevolVM
+            [ComVisible(true)]
+            [ClassInterface(ClassInterfaceType.AutoDual)]
+            [AutoGuid]
+            public class IPIDevolVM
             {
                 /// <summary>
                 /// Valor do IPI devolvido
