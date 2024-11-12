@@ -13,11 +13,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     {
         public OperacaoFiscalVM()
         {
-            Itens = new ItemFiscalVM[1];
-            Itens[0] = new ItemFiscalVM
-            {
-                Item = 0
-            };
+            Itens = new ItemFiscalVM[0];            
         }
 
         /// <summary>
@@ -277,6 +273,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     [AutoGuid]
     public class ItemFiscalVM
     {
+        public ItemFiscalVM()
+        {
+            Imposto = new ImpostoVM();
+            impostoDevol = new ImpostoDevolVM();
+        }
+
         /// <summary>
         /// Número sequencial do item fiscal
         /// </summary>
@@ -300,6 +302,11 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         [AutoGuid]
         public class ImpostoVM
         {
+            public ImpostoVM()
+            {
+                VariaveisFiscais = new VariaveisFiscaisVM();
+            }
+
             public VariaveisFiscaisVM VariaveisFiscais { get; set; }
         }
 

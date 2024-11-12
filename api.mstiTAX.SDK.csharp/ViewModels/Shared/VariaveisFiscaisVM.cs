@@ -1,10 +1,14 @@
 using Newtonsoft.Json;
+using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
     /// <summary>
     /// Variáveis fiscais que podem ser utilizadas para construção de fórmulas ou expressões das regras
     /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class VariaveisFiscaisVM
     {
         #region Atributos do item fiscal
