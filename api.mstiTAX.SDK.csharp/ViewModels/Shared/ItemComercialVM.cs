@@ -1,7 +1,4 @@
-﻿using api.mstiTAX.SDK.csharp.Extensions;
-using api.mstiTAX.SDK.csharp.Resources;
-using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
@@ -9,132 +6,25 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class ItemComercialVM : TaxNotificavel
+    public class ItemComercialVM 
     {
-        public ItemComercialVM(
-            int Item,
-            string Codigo,
-            int Origem,
-            string NCM,
-            string ANP,
-            string CEST,
-            decimal Quantidade,
-            decimal ValorUnitario,
-            decimal Seguro,
-            decimal Frete,
-            decimal Despesas,
-            decimal DespesasAduaneiras,
-            string CNPJProdutor,
-            string CodigoSeloIPI,
-            string QuantidadeSeloIPI,
-            decimal Desconto,
-            decimal Pauta,
-            CampoAdicionalVM[] CamposAdicionais
-            )
-        {
-            this.Item = Item;
-            this.Codigo = Codigo;
-            this.Origem = Origem;
-            this.NCM = NCM;
-            this.ANP = ANP;
-            this.CEST = CEST;
-            this.Quantidade = Quantidade;
-            this.ValorUnitario = ValorUnitario;
-            this.Seguro = Seguro;
-            this.Frete = Frete;
-            this.Despesas = Despesas;
-            this.DespesasAduaneiras = DespesasAduaneiras;
-            this.CNPJProdutor = CNPJProdutor;
-            this.CodigoSeloIPI = CodigoSeloIPI;
-            this.QuantidadeSeloIPI = QuantidadeSeloIPI;
-            this.Desconto = Desconto;
-            this.Pauta = Pauta;
-            this.CamposAdicionais = CamposAdicionais;
-
-            //Adiciona os campos adicionais na lista de itens validáveis
-            for (int i = 0; i < CamposAdicionais?.Length; i++)
-            {
-                AddNotifications(CamposAdicionais[i]);
-            }
-
-            ExecutaValidacoes();
-        }
-
-        private void ExecutaValidacoes()
-        {
-            if (Item < 0)
-            {
-                AddNotification("ItemComercial[" + Item + "].Item (" + Item + ")", TaxResources.ItemComercialNumeroItemPreenchidoIncorretamente);
-            }
-
-            if (string.IsNullOrEmpty(Codigo))
-            {
-                AddNotification("ItemComercial[" + Item + "].Codigo (" + Codigo + ")", TaxResources.ItemComercialCodigoPreenchidoIncorretamente);
-            }
-
-            if (!Origem.ToString().ContainedInList(false, "0", "1", "2", "3", "4", "5", "6", "7", "8"))
-            {
-                AddNotification("ItemComercial[" + Item + "].Origem (" + Origem + ")", TaxResources.ItemComercialOrigemPreenchidoIncorretamente);
-            }
-
-            if (!string.IsNullOrEmpty(NCM) && (NCM.Length != 8 || !NCM.IsNumeric()))
-            {
-                AddNotification("ItemComercial[" + Item + "].NCM (" + NCM + ")", TaxResources.ItemComercialNCMPreenchidoIncorretamente);
-            }
-
-            if (Quantidade < 0)
-            {
-                AddNotification("ItemComercial[" + Item + "].Quantidade (" + Quantidade + ")", TaxResources.ItemComercialQuantidadePreenchidaIncorretamente);
-            }
-
-            if (ValorUnitario < 0)
-            {
-                AddNotification("ItemComercial[" + Item + "].ValorUnitario (" + ValorUnitario + ")", TaxResources.ItemComercialValorUnitarioPreenchidoIncorretamente);
-            }
-
-            if (Seguro < 0)
-            {
-                AddNotification("ItemComercial[" + Item + "].Seguro (" + Seguro + ")", TaxResources.ItemComercialSeguroPreenchidoIncorretamente);
-            }
-
-            if (Frete < 0)
-            {
-                AddNotification("ItemComercial[" + Item + "].Frete (" + Frete + ")", TaxResources.ItemComercialFretePreenchidoIncorretamente);
-            }
-
-            if (Despesas < 0)
-            {
-                AddNotification("ItemComercial[" + Item + "].Despesas (" + Despesas + ")", TaxResources.ItemComercialDespesasPreenchidoIncorretamente);
-            }
-
-            if (DespesasAduaneiras < 0)
-            {
-                AddNotification("ItemComercial[" + Item + "].DespesasAduaneiras (" + DespesasAduaneiras + ")", TaxResources.ItemComercialDespesasAduaneirasPreenchidoIncorretamente);
-            }
-
-            if (Desconto < 0)
-            {
-                AddNotification("ItemComercial[" + Item + "].Desconto (" + Desconto + ")", TaxResources.ItemComercialDescontoPreenchidoIncorretamente);
-            }
-        }
-
-        public void AtualizaValorUnitario(decimal valorUnitario)
+        public void AtualizaValorUnitario(double valorUnitario)
         {
             ValorUnitario = valorUnitario;
-            ExecutaValidacoes();
+           // ExecutaValidacoes();
         }
 
         /// <summary>
         /// Número sequencial do item comercial
         /// </summary>
         [JsonProperty(Order = 1)]
-        public int Item { get; private set; }
+        public int Item { get; set; }
 
         /// <summary>
         /// Código do item comercial
         /// </summary>
         [JsonProperty(Order = 2)]
-        public string Codigo { get; private set; }
+        public string Codigo { get; set; }
 
         /// <summary> 
         /// Origem da mercadoria
@@ -150,79 +40,79 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>8 - Nacional, mercadoria ou bem com Conteúdo de Importação superior a 70%</para> 
         /// </summary> 
         [JsonProperty(Order = 3)]
-        public int Origem { get; private set; }
+        public int Origem { get; set; }
 
         /// <summary>
         /// NCM - Nomenclatura Comum no Mercosul
         /// </summary>
         [JsonProperty(Order = 4)]
-        public string NCM { get; private set; }
+        public string NCM { get; set; }
 
         /// <summary>
         /// ANP - Código do produto na Agência Nacional de Petróleo
         /// </summary>
         [JsonProperty(Order = 5)]
-        public string ANP { get; private set; }
+        public string ANP { get; set; }
 
         /// <summary>
         /// CEST - Código Especificador de Substituição Tributária
         /// </summary>
         [JsonProperty(Order = 6)]
-        public string CEST { get; private set; }
+        public string CEST { get; set; }
 
         /// <summary>
         /// Quantidade do item na operação comercial (XML NF-e - qTrib e qCom)
         /// </summary>
         [JsonProperty(Order = 7)]
-        public decimal Quantidade { get; private set; }
+        public double Quantidade { get; set; }
 
         /// <summary>
         /// Valor unitário do item (XML NF-e - vUnTrib)
         /// </summary>
         [JsonProperty(Order = 8)]
-        public decimal ValorUnitario { get; private set; }
+        public double ValorUnitario { get; set; }
 
         /// <summary>
         /// Valor do seguro atribuido ao item comercial (XML NF-e - vSeg)
         /// </summary>
         [JsonProperty(Order = 9)]
-        public decimal Seguro { get; private set; }
+        public double Seguro { get; set; }
 
         /// <summary>
         /// Valor do frete atribuido ao item comercial (XML NF-e - vFrete)
         /// </summary>
         [JsonProperty(Order = 10)]
-        public decimal Frete { get; private set; }
+        public double Frete { get; set; }
 
         /// <summary>
         /// Valor das outras despesas acessórias atribuidas ao item comercial (XML NF-e - vOutro)
         /// </summary>
         [JsonProperty(Order = 11)]
-        public decimal Despesas { get; private set; }
+        public double Despesas { get; set; }
 
         /// <summary>
         /// Valor das despesas aduaneiras (XML NF-e - vDespAdu)
         /// </summary>
         [JsonProperty(Order = 12)]
-        public decimal DespesasAduaneiras { get; private set; }
+        public double DespesasAduaneiras { get; set; }
 
         /// <summary>
         /// CNPJ do produtor da mercadoria, quando diferente do emitente. Somente para os casos de exportação direta ou indireta (XML NF-e - CNPJProd)
         /// </summary>
         [JsonProperty(Order = 13)]
-        public string CNPJProdutor { get; private set; }
+        public string CNPJProdutor { get; set; }
 
         /// <summary>
         /// Código do selo de controle do IPI (XML NF-e - cSelo)
         /// </summary>
         [JsonProperty(Order = 14)]
-        public string CodigoSeloIPI { get; private set; }
+        public string CodigoSeloIPI { get; set; }
 
         /// <summary>
         /// Quantidade de selo de controle do IPI (XML NF-e - qSelo)
         /// </summary>
         [JsonProperty(Order = 15)]
-        public string QuantidadeSeloIPI { get; private set; }
+        public string QuantidadeSeloIPI { get; set; }
 
         /// <summary> 
         /// Valor do desconto, concedido ao item (XML NF-e - vDesc)
@@ -230,7 +120,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Atenção: Este é o valor de desconto concedido à cada unidade do item. Não se trata do desconto total do item.</para> 
         /// </summary> 
         [JsonProperty(Order = 16)]
-        public decimal Desconto { get; private set; }
+        public double Desconto { get; set; }
 
         /// <summary> 
         /// Pauta Fiscal
@@ -239,18 +129,18 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Como exemplo, podemos citar as seguintes hipóteses: existem os preços pré-fixados para o cálculo do ICMS de produtos agropecuários e o correspondente preenchimento das notas avulsas de produtor rural.</para> 
         /// </summary> 
         [JsonProperty(Order = 17)]
-        public decimal Pauta { get; private set; }
+        public double Pauta { get; set; }
 
         /// <summary> 
         /// Percentual relativo ao fundo de combate à pobreza
         /// </summary> 
         [JsonProperty(Order = 18)]
-        public decimal FCP { get; private set; }
+        public double FCP { get; set; }
 
         /// <summary>
         /// Campos adicionais do item comercial, para os quais, poderão ser criadas regras 
         /// </summary>
-        [JsonProperty(Order = 9)]
-        public CampoAdicionalVM[] CamposAdicionais { get; private set; }
+        [JsonProperty(Order = 19)]
+        public CampoAdicionalVM[] CamposAdicionais { get; set; }
     }
 }

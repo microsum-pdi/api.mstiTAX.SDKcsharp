@@ -1,7 +1,4 @@
-﻿using api.mstiTAX.SDK.csharp.Resources;
-using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
-using NJsonSchema.Annotations;
-using System.Linq;
+﻿using NJsonSchema.Annotations;
 using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
@@ -109,47 +106,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
  }     
 ]
 }")]
-
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class OperacaoComercialVM : TaxNotificavel
+    public class OperacaoComercialVM
     {
-        public OperacaoComercialVM(
-            CenarioFiscalOperacaoComercialVM CenarioFiscal,
-            ItemComercialVM[] Itens
-        )
-        {
-            this.CenarioFiscal = CenarioFiscal;
-            this.Itens = Itens;
+        public CenarioFiscalOperacaoComercialVM CenarioFiscal { get; set; }
 
-            //Adiciona o CenarioFiscal na lista de itens validaveis
-            AddNotifications(CenarioFiscal);
-
-            //Adiciona os Itens na lista de itens validáveis
-            for (int i = 0; i < Itens?.Length; i++)
-            {
-                AddNotifications(Itens[i]);
-            }
-
-            ExecutaValidacoes();
-        }
-
-        private void ExecutaValidacoes()
-        {
-            //int numeroAnterior = 0;
-            for (int i = 0; i < this.Itens.Length; i++)
-            {
-                // Verificação para evitar itens com id repetidos
-                if (Itens.Where(x => x.Item == Itens[i].Item).Count() > 1)
-                {
-                    AddNotification("OperacaoComercial.Itens (" + Itens[i].Item + ")", TaxResources.OperacaoComercialIdentificadaDuplicacaoDeItem);
-                }
-            }
-        }
-
-        public CenarioFiscalOperacaoComercialVM CenarioFiscal { get; private set; }
-
-        public ItemComercialVM[] Itens { get; private set; }
+        public ItemComercialVM[] Itens { get; set; }
     }
 }

@@ -792,6 +792,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Valor estimado total de impostos federais, estaduais e municipais
         /// </summary>
         [JsonProperty(PropertyName = "@vTotTrib")]
-        public decimal @vTotTrib { get; set; }
+        public double @vTotTrib { get; set; }
     }
 }

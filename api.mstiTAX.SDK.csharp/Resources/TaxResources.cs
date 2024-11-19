@@ -92,8 +92,8 @@
         //Validações do emitente da operação comercial
         public const string RemetenteUFPreenchidoIncorretamente = "UF do emitente preenchida incorretamente";
         public const string RemetenteContribuintePreenchidoIncorretamente = "Deve ser informado se o emitente é contribuinte do ICMS ou não";
-        public const string RemetenteRegimeTributarioPreenchidoIncorretamente = "Regime tributário do emitente preenchido incorretamente";
-        public const string RemetenteIndicadorDaIeIncorreto = "Indicador da ID do emitente preenchido incorretamente";
+        public const string RemetenteRegimeTributarioPreenchidoIncorretamente = "Regime tributário do emitente preenchido incorretamente. Valores possíveis: 1, 2 ou 3";
+        public const string RemetenteIndicadorDaIeIncorreto = "Indicador da ID do emitente preenchido incorretamente. Valores possíveis: 1, 2 ou 9";
         public const string RemetenteIndicadorCumulatividade = "O emitente não pode ser optante pelos dois regimes de apuração ao mesmo tempo ('Lucro Real ou Presumido Cumulativo' e 'Lucro Real Não Cumulativo').";
         public const string RemetenteLucroRealCumulativoIncorreto = "Deve ser informado se o emitente é do lucro real cumulativo: 'Sim' ou 'Não'";
         public const string RemetenteLucroRealNaoCumulativoIncorreto = "Deve ser informado se o emitente é do lucro real não cumulativo: 'Sim' ou 'Não'";
@@ -102,8 +102,8 @@
         //Validações do destinatário da operação comercial
         public const string DestinatarioUFPreenchidoIncorretamente = "UF do destinatário preenchida incorretamente";
         public const string DestinatarioContribuintePreenchidoIncorretamente = "Deve ser informado se o destinatário é contribuinte do ICMS ou não";
-        public const string DestinatarioRegimeTributarioPreenchidoIncorretamente = "Regime tributário do destinatário preenchido incorretamente";
-        public const string DestinatarioIndicadorDaIeIncorreto = "Indicador da ID do destinatário preenchido incorretamente";
+        public const string DestinatarioRegimeTributarioPreenchidoIncorretamente = "Regime tributário do destinatário preenchido incorretamente. Valores possíveis: 1, 2 ou 3";
+        public const string DestinatarioIndicadorDaIeIncorreto = "Indicador da ID do destinatário preenchido incorretamente. Valores possíveis: 1, 2 ou 9";
 
         //Validações do item comercial da operação comercial
         public const string ItemComercialNumeroItemPreenchidoIncorretamente = "Número do item comercial preenchido incorretamente";

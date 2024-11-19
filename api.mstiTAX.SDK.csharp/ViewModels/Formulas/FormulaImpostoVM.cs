@@ -1,5 +1,5 @@
 ﻿using api.mstiTAX.SDK.csharp.Resources;
-using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
+//using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using Newtonsoft.Json;
 using NJsonSchema.Annotations;
 
@@ -12,7 +12,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Formulas
     ""descricao"": ""Valor do crédito do ICMS que pode ser aproveitado nos termos do art. 23 da LC 123 (Simples Nacional)"",
     ""expressao"": ""Arredonda((Emitente.pCredSN / 100 * (Item.Quantidade * Item.ValorUnitario - Item.Desconto + (Item.Seguro + Item.Frete + Item.Despesas))), 2)""
 }")]
-    public class FormulaImpostoVM : TaxNotificavel
+    public class FormulaImpostoVM //: TaxNotificavel
     {
         public FormulaImpostoVM(
             string Padrao,
@@ -26,45 +26,45 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Formulas
             this.Descricao = Descricao;
             this.Expressao = Expressao;
 
-            ExecutaValidacoes();
+            //ExecutaValidacoes();
         }
 
-        private void ExecutaValidacoes()
-        {
-            if (Padrao == "Sim")
-            {
-                AddNotification("FormulaImposto.Padrao (" + Padrao + ")", TaxResources.ViolacaoFormulaPadrao);
-            }
+        //private void ExecutaValidacoes()
+        //{
+        //    if (Padrao == "Sim")
+        //    {
+        //        AddNotification("FormulaImposto.Padrao (" + Padrao + ")", TaxResources.ViolacaoFormulaPadrao);
+        //    }
 
-            if (string.IsNullOrEmpty(Nome))
-            {
-                AddNotification("FormulaImposto.Nome ('')", TaxResources.FormulaNomeInvalido);
-            }
-            else
-            {
-                if (Nome.StartsWith("MSTI-"))
-                {
-                    AddNotification("FormulaImposto.Nome (" + Nome + ")", TaxResources.FormulaViolacaoDeNomeReservado);
-                }
-            }
+        //    if (string.IsNullOrEmpty(Nome))
+        //    {
+        //        AddNotification("FormulaImposto.Nome ('')", TaxResources.FormulaNomeInvalido);
+        //    }
+        //    else
+        //    {
+        //        if (Nome.StartsWith("MSTI-"))
+        //        {
+        //            AddNotification("FormulaImposto.Nome (" + Nome + ")", TaxResources.FormulaViolacaoDeNomeReservado);
+        //        }
+        //    }
 
-            if (string.IsNullOrEmpty(Descricao))
-            {
-                AddNotification("FormulaImposto.Descrição ('')", TaxResources.FormulaDescricaoInvalida);
-            }
+        //    if (string.IsNullOrEmpty(Descricao))
+        //    {
+        //        AddNotification("FormulaImposto.Descrição ('')", TaxResources.FormulaDescricaoInvalida);
+        //    }
 
-            if (string.IsNullOrEmpty(Expressao))
-            {
-                AddNotification("FormulaImposto.Expressao ('')", TaxResources.FormulaExpressaoInvalida);
-            }
-            else
-            {
-                if (Expressao.Contains("="))
-                {
-                    AddNotification("FormulaImposto.Expressao (" + Expressao + ")", TaxResources.FormulaExpressaoCaracterInvalido);
-                }
-            }
-        }
+        //    if (string.IsNullOrEmpty(Expressao))
+        //    {
+        //        AddNotification("FormulaImposto.Expressao ('')", TaxResources.FormulaExpressaoInvalida);
+        //    }
+        //    else
+        //    {
+        //        if (Expressao.Contains("="))
+        //        {
+        //            AddNotification("FormulaImposto.Expressao (" + Expressao + ")", TaxResources.FormulaExpressaoCaracterInvalido);
+        //        }
+        //    }
+        //}
 
         /// <summary>
         /// Identificador único da fórmula no banco de dados

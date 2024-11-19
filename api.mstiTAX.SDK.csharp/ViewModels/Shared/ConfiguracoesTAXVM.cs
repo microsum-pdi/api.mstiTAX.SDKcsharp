@@ -1,5 +1,4 @@
-﻿using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
-using NJsonSchema.Annotations;
+﻿using NJsonSchema.Annotations;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -7,7 +6,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 @"{
     ""TokenIBPT"": ""SDimwr16_FfxuWCrwaceaAHAxBxhYWjH-0svqXGYWN3sXxNq6qUlX0c1vEjG35Mx""
 }")]
-    public class ConfiguracoesTaxVM : TaxNotificavel
+    public class ConfiguracoesTaxVM
     {
         /// <summary>
         /// Token usado para conexão à API IBPT (De Olho no Imposto)

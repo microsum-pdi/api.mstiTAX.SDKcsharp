@@ -1,7 +1,4 @@
-﻿using api.mstiTAX.SDK.csharp.Enums;
-using NJsonSchema.Annotations;
-using System;
-using System.Collections.Generic;
+﻿using NJsonSchema.Annotations;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -68,11 +65,5 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 }")]
     public class RegraFiscalNFCeVM : RegraFiscalVM
     {
-        public RegraFiscalNFCeVM(string Padrao, TaxETipoRegra Tipo, string Ativa, string Descricao, string EmbasamentoLegal, 
-            DateTime? VigenciaInicio,DateTime? VigenciaFim, string Condicao, ItemFiscalRegraVM ItemFiscal, 
-            CenarioFiscalRegraVM cenarioFiscal, ICollection<ManipuladorVM> Manipuladores, ICollection<string>EvitarRegras )
-            : base(Padrao, Tipo, Ativa, Descricao, EmbasamentoLegal, VigenciaInicio, VigenciaFim,
-             Condicao, cenarioFiscal, ItemFiscal, Manipuladores, EvitarRegras)
-        { }
     }
 }

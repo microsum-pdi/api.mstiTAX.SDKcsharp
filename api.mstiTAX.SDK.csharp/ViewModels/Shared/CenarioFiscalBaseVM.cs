@@ -1,5 +1,4 @@
-﻿using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
@@ -7,28 +6,8 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public abstract class CenarioFiscalBaseVM : TaxNotificavel
+    public abstract class CenarioFiscalBaseVM
     {
-        public CenarioFiscalBaseVM(
-            EntidadeComercialVM Emitente, EntidadeComercialVM Destinatario, 
-            int? FinNFe,
-            int? Destinacao, int? LocalDestinacao,
-            int? Operacao, string OperacaoInternacional, 
-            string NaturezaDaOperacao, 
-            CampoAdicionalVM[] CamposAdicionais
-            )
-        {
-            this.Emitente = Emitente;
-            this.Destinatario = Destinatario;
-            this.FinNFe = FinNFe;
-            this.Destinacao = Destinacao;
-            this.LocalDestinacao = LocalDestinacao;
-            this.Operacao = Operacao;
-            this.OperacaoInternacional = OperacaoInternacional;
-            this.NaturezaDaOperacao = NaturezaDaOperacao;
-            this.CamposAdicionais = CamposAdicionais;
-        }
-
         [JsonProperty(Order = 1)]
         public EntidadeComercialVM Emitente { get; set; }
 
@@ -44,7 +23,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>4 - Devolução de mercadoria</para> 
         /// </summary> 
         [JsonProperty(Order = 3)]
-        public int? FinNFe { get; set; }
+        public int FinNFe { get; set; }
 
         /// <summary> 
         /// Tipo de destinação das mercadorias
@@ -53,7 +32,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>2 - Consumo</para> 
         /// </summary> 
         [JsonProperty(Order = 4)]
-        public int? Destinacao { get; set; }
+        public int Destinacao { get; set; }
 
         /// <summary> 
         /// Local de destinação das mercadorias (idDest)
@@ -63,7 +42,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>3 - Internacional</para> 
         /// </summary> 
         [JsonProperty(Order = 5)]
-        public int? LocalDestinacao { get; set; }
+        public int LocalDestinacao { get; set; }
 
         /// <summary> 
         /// Tipo de Operação
@@ -72,7 +51,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>1 - Saída</para> 
         /// </summary> 
         [JsonProperty(Order = 6)]
-        public int? Operacao { get; set; }
+        public int Operacao { get; set; }
 
         /// <summary>
         /// Indica se é uma importação ou uma devolução de importação

@@ -18,12 +18,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>MSTI-Alíquota padrão do ICMS de: GO para: GO  - Descrição da regra</para> 
         /// <para>(1, 2, 3, 4, 5)                               - Itens nos quais a regra foi aplicada</para> 
         /// </summary> 
-        public string[] RegrasAplicadasAosItens { get; set; }
+        public string[] RegrasAplicadasAosItens { get; set; } = new string[0];
 
         /// <summary>
         /// Lista de regras fiscais que foram aplicadas a operação fiscal (cabeçalho ou rodapé). Fora da região de detalhes (itens)
         /// </summary>
-        public string[] RegrasAplicadasGlobalmente { get; set; }
+        public string[] RegrasAplicadasGlobalmente { get; set; } = new string[0];
 
         public OperacaoFiscalVM OperacaoFiscal { get; set; }
     }

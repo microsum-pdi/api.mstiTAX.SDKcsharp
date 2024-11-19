@@ -1,6 +1,4 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
-using api.mstiTAX.SDK.csharp.Resources;
-using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
@@ -11,99 +9,8 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     /// <summary> 
     /// Informações da Nota Fiscal Eletrônica 
     /// </summary> 
-    public partial class RegraFiscalVM : TaxNotificavel
+    public partial class RegraFiscalVM
     {
-        public RegraFiscalVM(string Padrao, TaxETipoRegra Tipo, string Ativa, string Descricao, string EmbasamentoLegal, 
-            DateTime? VigenciaInicio, DateTime? VigenciaFim, string Condicao, CenarioFiscalRegraVM cenarioFiscal, 
-            ItemFiscalRegraVM itemFiscal, ICollection<ManipuladorVM> Manipuladores, ICollection<string> EvitarRegras)
-        {
-            this.Padrao = Padrao;
-            this.Tipo = Tipo;
-            this.Ativa = Ativa;
-            this.Descricao = Descricao;
-            this.EmbasamentoLegal = EmbasamentoLegal;
-            this.VigenciaInicio = VigenciaInicio;
-            this.VigenciaFim = VigenciaFim;
-            this.Condicao = Condicao;
-            this.CenarioFiscal = cenarioFiscal;
-            this.ItemFiscal = itemFiscal;
-            this.Manipuladores = Manipuladores;
-            this.EvitarRegras = EvitarRegras;
-
-            //Adiciona o CenarioFiscal na lista de itens validaveis
-            if (CenarioFiscal != null)
-            {
-                AddNotifications(CenarioFiscal);
-            }
-
-            //Adiciona o ItemFiscal na lista de itens validaveis
-            if (ItemFiscal != null)
-            {
-                AddNotifications(ItemFiscal);
-            }
-
-            //Adiciona os manipuladores na lista de itens validaveis
-            if (Manipuladores != null && Manipuladores?.Count > 0)
-            {
-                foreach (var manipulador in Manipuladores)
-                {
-                    AddNotifications(manipulador);
-                }
-            }
-
-            ExecutaValidacoes();
-        }
-
-        private void ExecutaValidacoes()
-        {
-            if (Padrao == "Sim")
-            {
-                AddNotification("Padrao ('Sim')", TaxResources.ViolacaoRegraPadrao);
-            }
-
-            #region Cenário fiscal e item fiscal
-            bool AlgumItemPreenchido = false;
-            // Não preenchido o cenário fiscal, nem o item fiscal
-            if (CenarioFiscal == null && ItemFiscal == null)
-            {
-                AddNotification("Regra muito genérica", TaxResources.RegraMuitoGenerica);
-            }
-            else
-            {
-                if (CenarioFiscal != null && CenarioFiscal.AlgumCampoPreenchido())
-                {
-                    AlgumItemPreenchido = true;
-                }
-                if (ItemFiscal != null && ItemFiscal.AlgumCampoPreenchido())
-                {
-                    AlgumItemPreenchido = true;
-                }
-
-                if (!AlgumItemPreenchido)
-                {
-                    AddNotification("Regra muito genérica", TaxResources.RegraMuitoGenerica);
-                }
-            }
-            #endregion
-
-            if (string.IsNullOrEmpty(Descricao))
-            {
-                AddNotification("Descricao ('" + Descricao + "')", TaxResources.DescricaoDaRegraNaoPreenchida);
-            }
-            else
-            {
-                if (Descricao.StartsWith("MSTI-"))
-                    AddNotification("Descricao ('" + Descricao + "')", TaxResources.RegraViolacaoDeDescricaoReservadaMSTI);
-                if (Descricao.Contains("█")) // <- ALT + 987
-                    AddNotification("Descricao ('" + Descricao + "')", TaxResources.RegraViolacaoDeDescricaoCaractereSeparador);
-            }
-
-            if (Manipuladores == null || Manipuladores?.Count == 0)
-            {
-                AddNotification("Manipuladores", TaxResources.ManipuladoresDaRegraNaoPreenchidos);
-            }
-        }
-
         public void RemoveCaracteresIlegais()
         {
             Descricao = Descricao.Replace(";", ",");

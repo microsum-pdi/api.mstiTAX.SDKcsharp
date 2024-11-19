@@ -11,7 +11,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Notifications
     {
         [IgnoreDataMember]
         [JsonIgnore]
-        public bool Invalid { get { return this.Notifications.Count > 0; } }        
+        public bool Invalid { get { return this.Notifications.Count > 0; } }
 
         /// <summary>
         /// Retorna a lista de falhas de validação (propriedade "Notifications"), em uma lista de string
