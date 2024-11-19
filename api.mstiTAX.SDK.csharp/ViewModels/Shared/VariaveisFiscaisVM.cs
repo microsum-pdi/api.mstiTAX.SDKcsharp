@@ -43,31 +43,31 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Valor Total Bruto do Produto
         /// </summary>
         [JsonProperty(PropertyName = "@vProd")]
-        public decimal @vProd { get; set; }
+        public double @vProd { get; set; }
 
         /// <summary>
         /// Valor Total do Frete
         /// </summary>
         [JsonProperty(PropertyName = "@vFrete")]
-        public decimal @vFrete { get; set; }
+        public double @vFrete { get; set; }
 
         /// <summary>
         /// Valor Total do Seguro
         /// </summary>
         [JsonProperty(PropertyName = "@vSeg")]
-        public decimal @vSeg { get; set; }
+        public double @vSeg { get; set; }
 
         /// <summary>
         /// Valor do Desconto
         /// </summary>
         [JsonProperty(PropertyName = "@vDesc")]
-        public decimal @vDesc { get; set; }
+        public double @vDesc { get; set; }
 
         /// <summary>
         /// Outras despesas acessórias
         /// </summary>
         [JsonProperty(PropertyName = "@vOutro")]
-        public decimal @vOutro { get; set; }
+        public double @vOutro { get; set; }
         #endregion
 
         #region Variáveis do ICMS
@@ -92,13 +92,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Percentual da Redução de base de cálculo do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_pRedBC")]
-        public decimal @ICMS_pRedBC { get; set; }
+        public double @ICMS_pRedBC { get; set; }
 
         /// <summary>
         /// Valor do ICMS desonerado
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vICMSDeson")]
-        public decimal @ICMS_vICMSDeson { get; set; }
+        public double @ICMS_vICMSDeson { get; set; }
 
         /// <summary> 
         /// Motivo da desoneração do ICMS
@@ -122,37 +122,37 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Valor da base de cálculo do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vBC")]
-        public decimal @ICMS_vBC { get; set; }
+        public double @ICMS_vBC { get; set; }
 
         /// <summary>
         /// Alíquota do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_pICMS")]
-        public decimal @ICMS_pICMS { get; set; }
+        public double @ICMS_pICMS { get; set; }
 
         /// <summary>
         /// Valor do ICMS da Operação (Valor como se não tivesse o diferimento)
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vICMSOp")]
-        public decimal @ICMS_vICMSOp { get; set; }
+        public double @ICMS_vICMSOp { get; set; }
 
         /// <summary>
         /// Percentual do diferimento
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_pDif")]
-        public decimal @ICMS_pDif { get; set; }
+        public double @ICMS_pDif { get; set; }
 
         /// <summary>
         /// Valor do ICMS diferido
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vICMSDif")]
-        public decimal @ICMS_vICMSDif { get; set; }
+        public double @ICMS_vICMSDif { get; set; }
 
         /// <summary>
         /// Valor do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vICMS")]
-        public decimal @ICMS_vICMS { get; set; }
+        public double @ICMS_vICMS { get; set; }
 
         /// <summary> 
         /// Modalidade de determinação da BC do ICMS ST
@@ -175,32 +175,32 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Em alguns estados, como São Paulo, é chamado de IVA, ou Índice de Valor Agregado.</para> 
         /// </summary> 
         [JsonProperty(PropertyName = "@ICMS_pMVAST")]
-        public decimal @ICMS_pMVAST { get; set; }
+        public double @ICMS_pMVAST { get; set; }
 
         /// <summary>
         /// Valor da BC do ICMS ST
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vBCST")]
-        public decimal @ICMS_vBCST { get; set; }
+        public double @ICMS_vBCST { get; set; }
 
 
         /// <summary>
         /// Percentual da Redução de BC do ICMS Substituição Tributária
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_pRedBCST")]
-        public decimal @ICMS_pRedBCST { get; set; }
+        public double @ICMS_pRedBCST { get; set; }
 
         /// <summary>
         /// Alíquota do imposto do ICMS Substituição Tributária
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_pICMSST")]
-        public decimal @ICMS_pICMSST { get; set; }
+        public double @ICMS_pICMSST { get; set; }
 
         /// <summary>
         /// Valor do ICMS Substituição Tributária
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vICMSST")]
-        public decimal @ICMS_vICMSST { get; set; }
+        public double @ICMS_vICMSST { get; set; }
         #endregion
 
         #region Variáveis do ICMS Interestadual
@@ -208,7 +208,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Valor da Base de Cálculo do ICMS na UF de destino.
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vBCUFDest")]
-        public decimal @ICMS_Inter_vBCUFDest { get; set; }
+        public double @ICMS_Inter_vBCUFDest { get; set; }
 
         /// <summary> 
         /// Percentual adicional inserido na alíquota interna da UF de destino, relativo ao Fundo de Combate à Pobreza (FCP) naquela UF.
@@ -216,7 +216,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Nota: Percentual máximo de 2%, conforme a legislação.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_pFCPUFDest")]
-        public decimal @ICMS_Inter_pFCPUFDest { get; set; }
+        public double @ICMS_Inter_pFCPUFDest { get; set; }
 
         /// <summary> 
         /// Alíquota adotada nas operações internas na UF de destino para o produto / mercadoria.
@@ -224,7 +224,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>A alíquota do Fundo de Combate a Pobreza, se existente para o produto / mercadoria, deve ser informada no campo próprio (pFCPUFDest) não devendo ser somada à essa alíquota interna.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_pICMSUFDest")]
-        public decimal @ICMS_Inter_pICMSUFDest { get; set; }
+        public double @ICMS_Inter_pICMSUFDest { get; set; }
 
         /// <summary> 
         /// Alíquota interestadual de acordo com as UF envolvidas 
@@ -234,7 +234,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>12% para os demais casos</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_pICMSInter")]
-        public decimal @ICMS_Inter_pICMSInter { get; set; }
+        public double @ICMS_Inter_pICMSInter { get; set; }
 
         /// <summary> 
         /// Percentual provisório de partilha do ICMS Interestadual
@@ -245,37 +245,37 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>100% a partir de 2019.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_pICMSInterPart")]
-        public decimal @ICMS_Inter_pICMSInterPart { get; set; } = 100;
+        public double @ICMS_Inter_pICMSInterPart { get; set; } = 100;
 
         /// <summary> 
         /// Valor do ICMS relativo ao Fundo de Combate à Pobreza (FCP)
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vFCP")]
-        public decimal @ICMS_Inter_vFCP { get; set; }
+        public double @ICMS_Inter_vFCP { get; set; }
 
         /// <summary> 
         /// Valor do FCP retido por substituição tributária
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vFCPST")]
-        public decimal @ICMS_Inter_vFCPST { get; set; }
+        public double @ICMS_Inter_vFCPST { get; set; }
 
         /// <summary> 
         /// Valor do ICMS relativo ao Fundo de Combate à Pobreza (FCP) retido por substituição tributária
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vFCPSTRet")]
-        public decimal @ICMS_Inter_vFCPSTRet { get; set; }
+        public double @ICMS_Inter_vFCPSTRet { get; set; }
 
         /// <summary> 
         /// Valor do ICMS relativo ao Fundo de Combate à Pobreza (FCP) da UF de destino.
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vFCPUFDest")]
-        public decimal @ICMS_Inter_vFCPUFDest { get; set; }
+        public double @ICMS_Inter_vFCPUFDest { get; set; }
 
         /// <summary> 
         /// Valor do ICMS Interestadual para a UF de destino (sem o valor do ICMS relativo ao FCP).
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vICMSUFDest")]
-        public decimal @ICMS_Inter_vICMSUFDest { get; set; }
+        public double @ICMS_Inter_vICMSUFDest { get; set; }
 
         /// <summary> 
         /// DIFAL Com cálculo por dentro
@@ -292,7 +292,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Nota: A partir de 2019, este valor será zero.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vICMSUFRemet")]
-        public decimal @ICMS_Inter_vICMSUFRemet { get; set; } = 0;
+        public double @ICMS_Inter_vICMSUFRemet { get; set; } = 0;
         #endregion
 
         #region IMCS com Tributação Monofásica
@@ -300,43 +300,43 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Quantidade tributada
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_qBCMono")]
-        public decimal @ICMS_Mono_qBCMono { get; set; } = 0;
+        public double @ICMS_Mono_qBCMono { get; set; } = 0;
 
         /// <summary>
         /// Alíquota ad rem do imposto
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMS")]
-        public decimal @ICMS_Mono_adRemICMS { get; set; } = 0;
+        public double @ICMS_Mono_adRemICMS { get; set; } = 0;
 
         /// <summary>
         /// Valor do ICMS próprio/devido
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMono")]
-        public decimal @ICMS_Mono_vICMSMono { get; set; } = 0;
+        public double @ICMS_Mono_vICMSMono { get; set; } = 0;
 
         /// <summary>
         /// Quantidade tributada sujeita a retenção
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_qBCMonoReten")]
-        public decimal @ICMS_Mono_qBCMonoReten { get; set; } = 0;
+        public double @ICMS_Mono_qBCMonoReten { get; set; } = 0;
 
         /// <summary>
         /// Alíquota ad rem do imposto com retenção
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMSReten")]
-        public decimal @ICMS_Mono_adRemICMSReten { get; set; } = 0;
+        public double @ICMS_Mono_adRemICMSReten { get; set; } = 0;
 
         /// <summary>
         /// Valor do ICMS com retenção
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoReten")]
-        public decimal @ICMS_Mono_vICMSMonoReten { get; set; } = 0;
+        public double @ICMS_Mono_vICMSMonoReten { get; set; } = 0;
 
         /// <summary>
         /// Percentual de redução do valor da alíquota ad rem do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_pRedAdRem")]
-        public decimal @ICMS_Mono_pRedAdRem { get; set; } = 0;
+        public double @ICMS_Mono_pRedAdRem { get; set; } = 0;
 
         /// <summary> 
         /// Motivo da redução do adrem
@@ -351,49 +351,49 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Valor do ICMS da operação
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoOp")]
-        public decimal @ICMS_Mono_vICMSMonoOp { get; set; } = 0;
+        public double @ICMS_Mono_vICMSMonoOp { get; set; } = 0;
 
         /// <summary>
         /// Percentual do diferimento
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_pDif")]
-        public decimal @ICMS_Mono_pDif { get; set; } = 0;
+        public double @ICMS_Mono_pDif { get; set; } = 0;
 
         /// <summary>
         /// Valor do ICMS diferido
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoDif")]
-        public decimal @ICMS_Mono_vICMSMonoDif { get; set; } = 0;
+        public double @ICMS_Mono_vICMSMonoDif { get; set; } = 0;
 
         /// <summary>
         /// Quantidade tributada diferida
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_qBCMonoDif")]
-        public decimal @ICMS_Mono_qBCMonoDif { get; set; } = 0;
+        public double @ICMS_Mono_qBCMonoDif { get; set; } = 0;
 
         /// <summary>
         /// Alíquota ad rem do imposto diferido
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMSDif")]
-        public decimal @ICMS_Mono_adRemICMSDif { get; set; } = 0;
+        public double @ICMS_Mono_adRemICMSDif { get; set; } = 0;
 
         /// <summary>
         /// Quantidade tributada retida anteriormente
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_qBCMonoRet")]
-        public decimal @ICMS_Mono_qBCMonoRet { get; set; } = 0;
+        public double @ICMS_Mono_qBCMonoRet { get; set; } = 0;
 
         /// <summary>
         /// Alíquota ad rem do imposto retido anteriormente
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMSRet")]
-        public decimal @ICMS_Mono_adRemICMSRet { get; set; } = 0;
+        public double @ICMS_Mono_adRemICMSRet { get; set; } = 0;
 
         /// <summary>
         /// Valor do ICMS retido anteriormente
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoRet")]
-        public decimal @ICMS_Mono_vICMSMonoRet { get; set; } = 0;
+        public double @ICMS_Mono_vICMSMonoRet { get; set; } = 0;
         #endregion
 
         #region Variáveis do Simples Nacional
@@ -418,13 +418,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Alíquota aplicável de cálculo do crédito (Simples Nacional)
         /// </summary>
         [JsonProperty(PropertyName = "@SN_pCredSN")]
-        public decimal @SN_pCredSN { get; set; }
+        public double @SN_pCredSN { get; set; }
 
         /// <summary>
         /// Valor crédito do ICMS que pode ser aproveitado nos termos do art. 23 da LC 123 (Simples Nacional)
         /// </summary>
         [JsonProperty(PropertyName = "@SN_vCredICMSSN")]
-        public decimal @SN_vCredICMSSN { get; set; }
+        public double @SN_vCredICMSSN { get; set; }
         #endregion
 
         #region Variáveis do IPI
@@ -483,7 +483,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo do IPI por alíquota.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_vBC")]
-        public decimal @IPI_vBC { get; set; }
+        public double @IPI_vBC { get; set; }
 
         /// <summary> 
         /// Alíquota do IPI
@@ -491,7 +491,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo do IPI por alíquota.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_pIPI")]
-        public decimal @IPI_pIPI { get; set; }
+        public double @IPI_pIPI { get; set; }
 
         /// <summary> 
         /// Quantidade total na unidade padrão para tributação
@@ -499,7 +499,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo do IPI por unidade.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_qUnid")]
-        public decimal @IPI_qUnid { get; set; }
+        public double @IPI_qUnid { get; set; }
 
         /// <summary> 
         /// Valor por Unidade Tributável
@@ -507,19 +507,19 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo do IPI por unidade.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_vUnid")]
-        public decimal @IPI_vUnid { get; set; }
+        public double @IPI_vUnid { get; set; }
 
         /// <summary>
         /// Valor do IPI
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_vIPI")]
-        public decimal @IPI_vIPI { get; set; }
+        public double @IPI_vIPI { get; set; }
 
         /// <summary>
         /// Valor do IPI devolvido
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_vIPIDevol")]
-        public decimal @IPI_vIPIDevol { get; set; }
+        public double @IPI_vIPIDevol { get; set; }
         #endregion
 
         #region Variáveis do II
@@ -527,31 +527,31 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Valor BC do Imposto de Importação
         /// </summary>
         [JsonProperty(PropertyName = "@II_vBC")]
-        public decimal @II_vBC { get; set; }
+        public double @II_vBC { get; set; }
 
         /// <summary> 
         /// Valor Imposto sobre Operações Financeiras
         /// </summary>
         [JsonProperty(PropertyName = "@II_vIOF")]
-        public decimal @II_vIOF { get; set; }
+        public double @II_vIOF { get; set; }
 
         /// <summary> 
         /// Aliquota do Imposto de Importação
         /// </summary>
         [JsonProperty(PropertyName = "@II_pII")]
-        public decimal @II_pII { get; set; }
+        public double @II_pII { get; set; }
 
         /// <summary> 
         /// Valor despesas aduaneiras
         /// </summary>
         [JsonProperty(PropertyName = "@II_vDespAdu")]
-        public decimal @II_vDespAdu { get; set; }
+        public double @II_vDespAdu { get; set; }
 
         /// <summary> 
         /// Valor Imposto de Importação
         /// </summary>
         [JsonProperty(PropertyName = "@II_vII")]
-        public decimal @II_vII { get; set; }
+        public double @II_vII { get; set; }
         #endregion
 
         #region Variáveis do PIS
@@ -588,7 +588,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo do PIS por Base de Cálculo e Alíquota em percentual</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_vBC")]
-        public decimal @PIS_vBC { get; set; }
+        public double @PIS_vBC { get; set; }
 
         /// <summary> 
         /// Alíquota do PIS (em percentual)
@@ -596,7 +596,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo do PIS por Base de Cálculo e Alíquota em percentual</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_pPIS")]
-        public decimal @PIS_pPIS { get; set; }
+        public double @PIS_pPIS { get; set; }
 
         /// <summary> 
         /// Quantidade Vendida
@@ -604,7 +604,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo do PIS por Quantidade Vendida e Alíquota em reais</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_qBCProd")]
-        public decimal @PIS_qBCProd { get; set; }
+        public double @PIS_qBCProd { get; set; }
 
         /// <summary> 
         /// Alíquota do PIS (em reais)
@@ -612,13 +612,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo do PIS por Quantidade Vendida e Alíquota em reais</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_vAliqProd")]
-        public decimal @PIS_vAliqProd { get; set; }
+        public double @PIS_vAliqProd { get; set; }
 
         /// <summary> 
         /// Valor do PIS
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_vPIS")]
-        public decimal @PIS_vPIS { get; set; }
+        public double @PIS_vPIS { get; set; }
         #endregion
 
         #region Variáveis da COFINS
@@ -655,7 +655,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo da COFINS por Base de Cálculo e Alíquota em percentual</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_vBC")]
-        public decimal @COFINS_vBC { get; set; }
+        public double @COFINS_vBC { get; set; }
 
         /// <summary> 
         /// Alíquota da COFINS (em percentual)
@@ -663,7 +663,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo da COFINS por Base de Cálculo e Alíquota em percentual</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_pCOFINS")]
-        public decimal @COFINS_pCOFINS { get; set; }
+        public double @COFINS_pCOFINS { get; set; }
 
         /// <summary> 
         /// Quantidade Vendida
@@ -671,7 +671,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo da COFINS por Quantidade Vendida e Alíquota em reais</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_qBCProd")]
-        public decimal @COFINS_qBCProd { get; set; }
+        public double @COFINS_qBCProd { get; set; }
 
         /// <summary> 
         /// Alíquota da COFINS (em reais)
@@ -679,13 +679,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>Cálculo da COFINS por Quantidade Vendida e Alíquota em reais</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_vAliqProd")]
-        public decimal @COFINS_vAliqProd { get; set; }
+        public double @COFINS_vAliqProd { get; set; }
 
         /// <summary> 
         /// Valor da COFINS
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_vCOFINS")]
-        public decimal @COFINS_vCOFINS { get; set; }
+        public double @COFINS_vCOFINS { get; set; }
         #endregion
 
         #region Variáveis do ISSQN
@@ -693,13 +693,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Valor da Base de Cálculo do ISSQN
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vBC")]
-        public decimal @ISSQN_vBC { get; set; }
+        public double @ISSQN_vBC { get; set; }
 
         /// <summary> 
         /// Alíquota do ISSQN
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vAliq")]
-        public decimal @ISSQN_vAliq { get; set; }
+        public double @ISSQN_vAliq { get; set; }
 
         /// <summary> 
         /// Código IBGE do município de ocorrência do fato gerador do ISSQN
@@ -717,31 +717,31 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Valor dedução para redução da Base de Cálculo
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vDeducao")]
-        public decimal @ISSQN_vDeducao { get; set; }
+        public double @ISSQN_vDeducao { get; set; }
 
         /// <summary> 
         /// Valor outras retenções
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vOutro")]
-        public decimal @ISSQN_vOutro { get; set; }
+        public double @ISSQN_vOutro { get; set; }
 
         /// <summary> 
         /// Valor desconto incondicionado
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vDescIncond")]
-        public decimal @ISSQN_vDescIncond { get; set; }
+        public double @ISSQN_vDescIncond { get; set; }
 
         /// <summary> 
         /// Valor desconto condicionado
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vDescCond")]
-        public decimal @ISSQN_vDescCond { get; set; }
+        public double @ISSQN_vDescCond { get; set; }
 
         /// <summary> 
         /// Valor retenção ISS
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vISSRet")]
-        public decimal @ISSQN_vISSRet { get; set; }
+        public double @ISSQN_vISSRet { get; set; }
 
         /// <summary> 
         /// Indicador da exigibilidade do ISS
