@@ -122,7 +122,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Valor da base de cálculo do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vBC")]
-        public double @ICMS_vBC { get; set; }
+        public double @ICMS_vBC { get; set; }        
 
         /// <summary>
         /// Alíquota do ICMS
