@@ -1,16 +1,12 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using Newtonsoft.Json;
-using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
-    [ComVisible(true)]
-    [ClassInterface(ClassInterfaceType.AutoDual)]
-    [AutoGuid]
-    public class EntidadeComercialVM
+    public class EntidadeComercialRegraFiscalVM
     {
         [JsonProperty(Order = 1)]
-        public TaxEUF UF { get; set; }
+        public TaxEUF? UF { get; set; }
 
         /// <summary> 
         /// Contribuinte do ICMS
@@ -28,7 +24,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>3 - Regime Normal</para> 
         /// </summary> 
         [JsonProperty(Order = 3)]
-        public int RegimeTributario { get; set; }
+        public int? RegimeTributario { get; set; }
 
         /// <summary> 
         /// Lucro Real ou Presumido Cumulativo
@@ -67,13 +63,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>9 - Não Contribuinte, que pode ou não possuir Inscrição Estadual no Cadastro de Contribuintes do ICMS</para> 
         /// </summary> 
         [JsonProperty(Order = 7)]
-        public int IndIEDest { get; set; }
+        public int? IndIEDest { get; set; }
 
         /// <summary>
         /// Alíquota aplicável de cálculo do crédito (Simples Nacional) 
         /// </summary>
         [JsonProperty(Order = 8)]
-        public double pCredSN { get; set; }
+        public double? pCredSN { get; set; }
 
         /// <summary>
         /// Campos adicionais do emitente da operação comercial, para os quais, poderão ser criadas regras 
