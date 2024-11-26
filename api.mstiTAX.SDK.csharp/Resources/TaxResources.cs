@@ -83,6 +83,7 @@
         public const string CampoAdicionalValorNaoPreenchido = "O valor do campo adicional deve ser informado corretamente";
 
         //Validações do cenario fiscal
+        public const string CenarioFiscalNaoInformaco = "O cenário fiscal deve ser preenchido";
         public const string CenarioFiscalFinalidadeIncorreta = "A finalidade da emissão deve ser um dos seguintes valores: 1, 2, 3 ou 4";
         public const string CenarioFiscalDestinacaoIncorreta = "A destinacao das mercadorias deve ser um dos seguintes valores: 1 ou 2";
         public const string CenarioFiscalLocalDestinacaoIncorreta = "O local de destinação das mercadorias deve ser um dos seguintes valores: 1, 2, ou 3";
@@ -106,6 +107,7 @@
         public const string DestinatarioIndicadorDaIeIncorreto = "Indicador da ID do destinatário preenchido incorretamente. Valores possíveis: 1, 2 ou 9";
 
         //Validações do item comercial da operação comercial
+        public const string ItemNaoInformado = "Deve ser enviado pelo menos 1 item para calcular impostos";
         public const string ItemComercialNumeroItemPreenchidoIncorretamente = "Número do item comercial preenchido incorretamente";
         public const string ItemComercialCodigoPreenchidoIncorretamente = "Código do item comercial preenchido incorretamente";
         public const string ItemComercialOrigemPreenchidoIncorretamente = "Origem do item comercial preenchido incorretamente";
