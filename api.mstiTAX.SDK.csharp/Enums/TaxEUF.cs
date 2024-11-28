@@ -6,6 +6,10 @@ namespace api.mstiTAX.SDK.csharp.Enums
     [ComVisible(true)]
     public enum TaxEUF
     {
+        /// Qualquer
+        [EnumMember(Value = "Qualquer")]
+        Qualquer = 00,
+
         /// Acre
         [EnumMember(Value = "AC")]
         AC = 12,
