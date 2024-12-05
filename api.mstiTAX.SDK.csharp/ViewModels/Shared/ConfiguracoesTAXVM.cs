@@ -1,4 +1,5 @@
 ﻿using NJsonSchema.Annotations;
+using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -6,6 +7,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 @"{
     ""TokenIBPT"": ""SDimwr16_FfxuWCrwaceaAHAxBxhYWjH-0svqXGYWN3sXxNq6qUlX0c1vEjG35Mx""
 }")]
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     public class ConfiguracoesTaxVM
     {
         /// <summary>
