@@ -256,8 +256,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         /// Executa a carga inicial de regras, com todas as regras padrões.
         /// </summary>
         /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public async Task<TaxResultVM<string>> IncluirRegrasPadroes() 
+        public async Task<TaxResultVM<string>> IncluirRegrasPadroes(OpcoesCargaDeRegrasVM opcoes)
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/padroes/cargainicial";
 
@@ -265,7 +264,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
 
             try
             {
-                HttpResponseMessage response = await ExecutaPut("", url);
+                HttpResponseMessage response = await ExecutaPut(opcoes, url);
 
                 var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
@@ -297,7 +296,6 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         /// Exclui todas as regras padrões da NF-e.
         /// </summary>
         /// <returns></returns>
-        /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<string>> ExcluirRegrasPadroes()
         {
             string url = configAmbienteSDK.URL + "/api/nfe/regrasfiscais/padroes/excluirtodas";

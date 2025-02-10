@@ -7,16 +7,16 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         ""EmitenteIndustrialOuEquiparado"": ""Sim"",
         ""EmiteNotaFiscalDeImportacao"": ""Sim"",
         ""EmiteNotaFiscalDeProdutosMonofasico"": ""Sim"",
-        ""EmiteNotaFiscalLucroReal"": ""Sim""
+        ""EmitenteLucroReal"": ""Sim""
     }")]
     public class OpcoesCargaDeRegrasVM
     {
         /// <summary> 
         /// Indica se o emitente é industrial ou equiparado a industrial 
         /// <para></para> 
-        /// <para>"Sim" -> Inclui regras relacionados ao cálculo do IPI (Imposto de Importação)</para> 
+        /// <para>"Sim" -> Inclui regras relacionados ao cálculo do IPI (Imposto sobre Produtos Industrializados)</para> 
         /// <para></para> 
-        /// <para>"Não" ou "" -> Não inclui regras relacionadas ao IPI (Imposto de Importação)</para> 
+        /// <para>"Não" ou "" -> Não inclui regras relacionadas ao IPI (Imposto sobre Produtos Industrializados)</para> 
         /// </summary> 
         public string EmitenteIndustrialOuEquiparado { get; set; }
 
@@ -45,6 +45,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para></para> 
         /// <para>"Não" ou "" -> Não inclui regras relacionadas ao PIS e COFINS</para> 
         /// </summary> 
-        public string EmiteNotaFiscalLucroReal { get; set; }
+        public string EmitenteLucroReal { get; set; }
     }
 }

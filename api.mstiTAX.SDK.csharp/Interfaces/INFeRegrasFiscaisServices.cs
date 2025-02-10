@@ -11,17 +11,14 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.NFe
         /// <summary>
         /// Executa a carga inicial de regras, com todas as regras padrões.
         /// </summary>
-        /// <param name="regra"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        Task<TaxResultVM<string>> IncluirRegrasPadroes();
+        /// <param name="opcoes"></param>        
+        /// <returns></returns>        
+        Task<TaxResultVM<string>> IncluirRegrasPadroes(OpcoesCargaDeRegrasVM opcoes);
 
         /// <summary>
         /// Exclui todas as regras padrões da NF-e.
         /// </summary>
-        /// <param name="regra"></param>
         /// <returns></returns>
-        /// <exception cref="Exception"></exception>
         Task<TaxResultVM<string>> ExcluirRegrasPadroes();
     }
 }
