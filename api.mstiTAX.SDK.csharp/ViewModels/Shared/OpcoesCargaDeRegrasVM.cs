@@ -39,7 +39,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public string EmiteNotaFiscalDeProdutosMonofasico { get; set; }
 
         /// <summary> 
-        /// Indica se o emitente emite nota fiscal está no lucro real (cumulativo ou não-cumulativo)
+        /// Indica se o emitente se enquadra no lucro real (cumulativo ou não-cumulativo)
         /// <para></para> 
         /// <para>"Sim" -> Inclui regras relacionados ao cálculo do PIS e COFINS</para> 
         /// <para></para> 
