@@ -116,7 +116,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <para>12 - Órgão de fomento e desenvolvimento agropecuário.</para> 
         /// </summary> 
         [JsonProperty(PropertyName = "@ICMS_motDesICMS")]
-        public int @ICMS_motDesICMS { get; set; }
+        public string @ICMS_motDesICMS { get; set; }
 
         /// <summary>
         /// Valor da base de cálculo do ICMS
