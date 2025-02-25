@@ -52,7 +52,33 @@ namespace api.mstiTAX.SDK.csharp.Services.IBPT
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao atualizar tabela IBPT." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
+                DetalheErro += "Erro ao atualizar tabela IBPT via IFormFile." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
+                DetalheErro += "Url: " + url + "\n";
+
+                throw new Exception(DetalheErro);
+            }
+        }
+
+        /// <summary>
+        /// Atualiza a tabela IBPT com alíquotas dos tributos aproximados a partir de um arquivo CSV recebido via array de bytes.
+        /// </summary>
+        /// <param name="conteudoArquivo"></param>
+        /// <returns>O resultado da atualização da tabela IBPT.</returns>
+        public async Task<TaxResultVM<string>> AtualizaTabelaIBPT(byte[] conteudoArquivo)
+        {
+            string url = configAmbienteSDK.URL + "/api/acessorios/ibpt/atualizartabela/bytearray";
+            try
+            {
+                HttpResponseMessage response = await ExecutaPost(conteudoArquivo, url);
+
+                TaxResultVM<string> resultado = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
+
+                return resultado;
+            }
+            catch (Exception ex)
+            {
+                string DetalheErro = "";
+                DetalheErro += "Erro ao atualizar tabela IBPT via array de bytes." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
