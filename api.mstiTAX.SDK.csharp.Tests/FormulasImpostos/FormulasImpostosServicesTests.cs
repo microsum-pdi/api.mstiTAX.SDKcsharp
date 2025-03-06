@@ -69,6 +69,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         {
             FormulaImpostoVM formulaEditada = formula.GetFirstData();
             
+            formulaEditada.Id= formula.GetFirstData().Id;
             formulaEditada.Nome = "Cálculo Fórmula Atualizado";
             
             TaxResultVM<FormulaImpostoVM> formulaPack = await formulasServices.Atualizar(formulaEditada);
