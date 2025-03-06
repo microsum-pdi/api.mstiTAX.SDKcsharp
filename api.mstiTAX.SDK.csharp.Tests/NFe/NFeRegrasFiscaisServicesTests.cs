@@ -250,7 +250,13 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         public async Task IncluirTodasRegrasPadroes()
         {
 
-            TaxResultVM<string> regraPack = await nFeRegrasFiscaisServices.IncluirRegrasPadroes();
+            TaxResultVM<string> regraPack = await nFeRegrasFiscaisServices.IncluirRegrasPadroes(
+                new OpcoesCargaDeRegrasVM() { 
+                    EmiteNotaFiscalDeImportacao = "Não",
+                    EmiteNotaFiscalDeProdutosMonofasico = "Não",
+                    EmitenteIndustrialOuEquiparado = "Não",
+                    EmitenteLucroReal = "Não"}
+                );
             Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 
