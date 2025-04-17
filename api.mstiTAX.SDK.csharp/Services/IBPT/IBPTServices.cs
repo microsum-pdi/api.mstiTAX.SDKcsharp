@@ -1,13 +1,13 @@
 ﻿using api.mstiTAX.SDK.csharp.Extensions;
-using api.mstiTAX.SDK.csharp.ViewModels.Config;
-using api.mstiTAX.SDK.csharp.ViewModels;
-using Newtonsoft.Json;
 using api.mstiTAX.SDK.csharp.Interfaces;
+using api.mstiTAX.SDK.csharp.ViewModels;
+using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using Microsoft.AspNetCore.Http;
+using Newtonsoft.Json;
+using System;
+using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Threading.Tasks;
-using System.Net.Http;
-using System;
 
 namespace api.mstiTAX.SDK.csharp.Services.IBPT
 {
@@ -30,7 +30,7 @@ namespace api.mstiTAX.SDK.csharp.Services.IBPT
         /// <returns></returns>
         public async Task<TaxResultVM<string>> AtualizaTabelaIBPT(IFormFile ArquivoCSV)
         {
-            string url = configAmbienteSDK.URL + "/api/acessorios/ibpt/atualizartabela";
+            string url = configAmbienteSDK.URL + "/api/tax/acessorios/ibpt/atualizartabela";
 
             try
             {
@@ -66,7 +66,7 @@ namespace api.mstiTAX.SDK.csharp.Services.IBPT
         /// <returns>O resultado da atualização da tabela IBPT.</returns>
         public async Task<TaxResultVM<string>> AtualizaTabelaIBPT(byte[] conteudoArquivo)
         {
-            string url = configAmbienteSDK.URL + "/api/acessorios/ibpt/atualizartabela/bytearray";
+            string url = configAmbienteSDK.URL + "/api/tax/acessorios/ibpt/atualizartabela/bytearray";
             try
             {
                 HttpResponseMessage response = await ExecutaPost(conteudoArquivo, url);

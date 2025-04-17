@@ -24,7 +24,7 @@ namespace api.mstiTAX.SDK.csharp.Services.VariaveisFiscais
         /// </summary>
         public async Task<TaxResultVM<VariaveisFiscaisVM>> ObterVariaveisFiscais()
         {
-            string url = $"{_configAmbienteSDK.URL}/api/variaveisfiscais";
+            string url = $"{_configAmbienteSDK.URL}/api/tax/variaveisfiscais";
             TaxResultVM<VariaveisFiscaisVM> result = new TaxResultVM<VariaveisFiscaisVM>();
 
             try

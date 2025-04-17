@@ -6,12 +6,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
     [AutoGuid]
-    public class ItemComercialVM 
+    public class ItemComercialVM
     {
         public void AtualizaValorUnitario(double valorUnitario)
         {
             ValorUnitario = valorUnitario;
-           // ExecutaValidacoes();
+            // ExecutaValidacoes();
         }
 
         /// <summary>

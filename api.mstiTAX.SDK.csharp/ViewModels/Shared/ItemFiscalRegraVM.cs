@@ -7,7 +7,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     /// <summary>
     /// Item fiscal, para o qual a regra deverá ser aplicada (opcional)
     /// </summary>
-    public class ItemFiscalRegraVM 
+    public class ItemFiscalRegraVM
     {
         /// <summary>
         /// NCM - Nomenclatura Comum no Mercosul

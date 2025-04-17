@@ -28,7 +28,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial)
         {
-            string url = $"{configAmbienteSDK.URL}/api/nfe/impostos";
+            string url = $"{configAmbienteSDK.URL}/api/tax/nfe/impostos";
             TaxResultVM<AplicarRegrasFiscaisRespostaVM> result = new TaxResultVM<AplicarRegrasFiscaisRespostaVM>();
 
             try
@@ -36,7 +36,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
                 HttpResponseMessage response = await ExecutaPost(operacaoComercial, url);
                 var resposta = JsonConvert.DeserializeObject<TaxResultVM<AplicarRegrasFiscaisRespostaVM>>(await response.Content.ReadAsStringAsync());
 
-                if(resposta == null)
+                if (resposta == null)
                 {
                     result
                         .WithStatusCode(TaxEHttpStatusCode.BadRequest)
@@ -49,7 +49,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
 
                 return result;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 string DetalheErro = "";
                 DetalheErro += "Erro ao calcular impostos da NF-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";

@@ -14,7 +14,7 @@ namespace api.mstiTAX.SDK.csharp.Extensions
     public static class StringExtensions
     {
 
-       
+
 
         /// <summary>
         /// Obtem uma substring com o tamanho máximo indicado
@@ -160,7 +160,7 @@ namespace api.mstiTAX.SDK.csharp.Extensions
                 return null;
             }
             return new String(valor.Where(Char.IsDigit).ToArray());
-           // return string.Join("", Regex.Split(valor, @"[^\d]"));
+            // return string.Join("", Regex.Split(valor, @"[^\d]"));
         }
 
         /// <summary>
@@ -672,7 +672,7 @@ namespace api.mstiTAX.SDK.csharp.Extensions
             StringBuilder stringBuilder = new StringBuilder();
             stringBuilder.Append(input);
 
-            for(int i = 0; i < caracteresParaRemover?.Length; i++)
+            for (int i = 0; i < caracteresParaRemover?.Length; i++)
             {
                 stringBuilder = stringBuilder.Replace(caracteresParaRemover[i], string.Empty);
             }

@@ -79,6 +79,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Campos adicionais do emitente da operação comercial, para os quais, poderão ser criadas regras 
         /// </summary>
         [JsonProperty(Order = 9)]
-        public CampoAdicionalVM[] CamposAdicionais { get; set; }        
+        public CampoAdicionalVM[] CamposAdicionais { get; set; }
     }
 }

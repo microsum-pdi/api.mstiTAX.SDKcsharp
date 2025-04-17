@@ -2,7 +2,7 @@
 
 namespace api.mstiTAX.SDK.csharp.Models
 {
-    public class TaxMstiList<T>: List<T>
+    public class TaxMstiList<T> : List<T>
     {
         /// <summary> 
         /// Quantidade total de registros que a lista poderá obter

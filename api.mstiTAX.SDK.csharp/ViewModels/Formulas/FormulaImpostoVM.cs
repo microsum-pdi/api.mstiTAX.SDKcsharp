@@ -1,5 +1,4 @@
-﻿using api.mstiTAX.SDK.csharp.Resources;
-//using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
+﻿//using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
 using Newtonsoft.Json;
 using NJsonSchema.Annotations;
 

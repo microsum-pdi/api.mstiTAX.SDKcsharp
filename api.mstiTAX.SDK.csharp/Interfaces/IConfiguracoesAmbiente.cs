@@ -12,7 +12,7 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
         /// <returns></returns>
         /// <exception cref="Exception"></exception>
         Task<TaxResultVM<ConfiguracoesTaxVM>> ObtemConfiguracoes();
-        
+
         /// <summary>
         /// Configura o ambiente da empresa, na API.TAX.
         /// </summary>

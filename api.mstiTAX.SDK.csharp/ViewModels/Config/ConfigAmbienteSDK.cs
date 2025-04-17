@@ -6,7 +6,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Config
     {
         public ConfigAmbienteSDK()
         {
-            
+
         }
 
 

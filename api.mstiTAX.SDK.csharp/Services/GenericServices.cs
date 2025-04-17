@@ -94,7 +94,7 @@ namespace api.mstiTAX.SDK.csharp.Services
 
         private void VerificaConfiguracaoAmbiente()
         {
-            if(configAmbienteSDK == null || 
+            if (configAmbienteSDK == null ||
                string.IsNullOrEmpty(configAmbienteSDK?.Token) ||
                string.IsNullOrEmpty(configAmbienteSDK?.URL))
             {

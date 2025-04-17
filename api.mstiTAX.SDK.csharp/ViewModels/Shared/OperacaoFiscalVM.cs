@@ -295,7 +295,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary>
         /// Informações adicionais do produto (norma referenciada, informações complementares, etc)
         /// </summary>
-        [JsonProperty(Order = 5)]        
+        [JsonProperty(Order = 5)]
         public string infAdProd { get; set; }
 
         [ComVisible(true)]

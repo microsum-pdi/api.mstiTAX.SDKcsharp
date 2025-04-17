@@ -13,7 +13,7 @@ namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
     {
         public ConfigAmbienteSDK _configAmbienteSDK { get; private set; }
 
-        public HealthCheckServices(ConfigAmbienteSDK configAmbienteSDK):base(configAmbienteSDK)
+        public HealthCheckServices(ConfigAmbienteSDK configAmbienteSDK) : base(configAmbienteSDK)
         {
             _configAmbienteSDK = configAmbienteSDK;
         }
@@ -23,7 +23,7 @@ namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
         /// </summary>
         public async Task<TaxResultVM<string>> HealthCheck()
         {
-            string url = $"{_configAmbienteSDK.URL}/api/health";
+            string url = $"{_configAmbienteSDK.URL}/api/tax/health";
             TaxResultVM<string> result = new TaxResultVM<string>();
 
             try

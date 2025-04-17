@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.NFCe
 {
-    public class NFCeImpostosServices: GenericServices, INFCeImpostosServices
+    public class NFCeImpostosServices : GenericServices, INFCeImpostosServices
     {
 
         private ConfigAmbienteSDK configAmbienteSDK;
@@ -29,7 +29,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial)
         {
-            string url = configAmbienteSDK.URL + "/api/nfce/impostos";
+            string url = configAmbienteSDK.URL + "/api/tax/nfce/impostos";
 
             TaxResultVM<AplicarRegrasFiscaisRespostaVM> result = new TaxResultVM<AplicarRegrasFiscaisRespostaVM>();
 

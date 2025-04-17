@@ -26,7 +26,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<ConfiguracoesTaxVM>> ObtemConfiguracoes()
         {
-            string url = $"{configAmbienteSDK.URL}/api/config";
+            string url = $"{configAmbienteSDK.URL}/api/tax/config";
             TaxResultVM<ConfiguracoesTaxVM> retorno = new TaxResultVM<ConfiguracoesTaxVM>();
 
             try
@@ -67,7 +67,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Config
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<ConfiguracoesTaxVM>> AtualizaConfiguracoes(ConfiguracoesTaxVM configuracoes)
         {
-            string url = $"{configAmbienteSDK.URL}/api/config";
+            string url = $"{configAmbienteSDK.URL}/api/tax/config";
             TaxResultVM<ConfiguracoesTaxVM> retorno = new TaxResultVM<ConfiguracoesTaxVM>();
 
             try
