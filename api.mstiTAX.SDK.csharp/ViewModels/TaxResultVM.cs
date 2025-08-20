@@ -75,6 +75,15 @@ namespace api.mstiTAX.SDK.csharp.ViewModels
                 return default;
             }
         }
+
+        /// <summary>
+        /// Retorno verdadeiro quando o StatusCode é igual a OK, caso contrário retornará false.
+        /// </summary>
+        /// <returns></returns>
+        public bool IsSuccessStatusCode()
+        {
+            return HttpStatusCode == TaxEHttpStatusCode.OK;
+        }
         #endregion
 
 
