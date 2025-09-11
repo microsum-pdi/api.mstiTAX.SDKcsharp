@@ -226,7 +226,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
 
         public async Task<TaxResultVM<RegraFiscalVM>> GetAll(RegraFiscalFiltroVM filtro)
         {
-            string queryString = filtro.ToQueryString();
+            string queryString = filtro?.ToQueryString();
 
             string url = configAmbienteSDK.URL + "/api/tax/nfce/regrasfiscais?" + queryString;
 
