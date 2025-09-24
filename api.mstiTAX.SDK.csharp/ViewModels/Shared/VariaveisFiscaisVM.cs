@@ -688,6 +688,492 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @COFINS_vCOFINS { get; set; }
         #endregion
 
+        #region Variáveis do IS (Imposto Seletivo)
+        /// <summary> 
+        /// Código de Situação Tributária do Imposto Seletivo - Tag [CSTIS(UB02)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IS_CST")]
+        public string @IS_CST { get; set; } = "";
+
+        /// <summary> 
+        /// Código de Classificação Tributária do Imposto Seletivo - Tag [cClassTribIS(UB03)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IS_cClassTribIS")]
+        public string @IS_cClassTribIS { get; set; } = "";
+
+        /// <summary> 
+        /// Valor da Base de Cálculo do Imposto Seletivo - Tag [vBCIS(UB05)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IS_vBC")]
+        public double @IS_vBC { get; set; } = 0;
+
+        /// <summary> 
+        /// Alíquota do Imposto Seletivo (percentual) - Tag [pIS(UB06)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IS_pIS")]
+        public double @IS_pIS { get; set; } = 0;
+
+        /// <summary> 
+        /// Alíquota específica por unidade de medida apropriada (unidade) - Tag [pISEspec(UB07)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IS_pISEspec")]
+        public double @IS_pISEspec { get; set; } = 0;
+
+        /// <summary> 
+        /// Unidade de Medida Tributável - Tag [uTrib(UB09)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IS_uTrib")]
+        public string @IS_uTrib { get; set; } = "";
+
+        /// <summary> 
+        /// Quantidade Tributável - Tag [qTrib(UB10)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IS_qTrib")]
+        public double @IS_qTrib { get; set; } = 0;
+
+        /// <summary> 
+        /// Valor do Imposto Seletivo - Tag [vIS(UB11)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IS_vIS")]
+        public double @IS_vIS { get; set; } = 0;
+
+        #endregion
+
+        #region Variáveis do IBS (Imposto de Bens e Serviços) e CBS (Contribuições de Bens e Serviços)
+        /// <summary> 
+        /// Código de Situao Tributria do IBS e CBS - Tag [CST(UB13)]
+        /// </summary> 
+        [JsonProperty(PropertyName = "@IBSCBS_CST")]
+        public string @IBSCBS_CST { get; set; } = "";
+
+        /// <summary>
+        /// Código de Classificação Tributária do IBS e CBS - Tag [cClassTrib(UB14)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_cClassTrib")]
+        public string @IBSCBS_cClassTrib { get; set; } = "";
+
+        /// <summary>
+        /// Base de cálculo do IBS e CBS - Tag [vBC(UB16)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_vBC")]
+        public double @IBSCBS_gIBSCBS_vBC { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota do IBS de competência das UF - Tag [pIBSUF(UB18)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_pIBSUF")]
+        public double @IBSCBS_gIBSCBS_gIBSUF_pIBSUF { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual do diferimento - Tag [pDif(UB22)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_gDif_pDif")]
+        public double @IBSCBS_gIBSCBS_gIBSUF_gDif_pDif { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Diferimento - Tag [vDif(UB23)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_gDif_vDif")]
+        public double @IBSCBS_gIBSCBS_gIBSUF_gDif_vDif { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do tributo devolvido - Tag [vDevTrib(UB25)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_gDevTrib_vDevTrib")]
+        public double @IBSCBS_gIBSCBS_gIBSUF_gDevTrib_vDevTrib { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual da redução de alíquota do cClassTrib - Tag [pRedAliq(UB27)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_gRed_pRedAliq")]
+        public double @IBSCBS_gIBSCBS_gIBSUF_gRed_pRedAliq { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota Efetiva do IBS de competência das UF que será aplicada a Base de Cálculo - Tag [pAliqEfet(UB28)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_gRed_pAliqEfet")]
+        public double @IBSCBS_gIBSCBS_gIBSUF_gRed_pAliqEfet { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do IBS de competência da UF - Tag [vIBSUF(UB35)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_vIBSUF")]
+        public double @IBSCBS_gIBSCBS_gIBSUF_vIBSUF { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota do IBS de competência do Município - Tag [pIBSMun(UB37)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_pIBSMun")]
+        public double @IBSCBS_gIBSCBS_gIBSMun_pIBSMun { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual do diferimento - Tag [pDif(UB41)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_gDif_pDif")]
+        public double @IBSCBS_gIBSCBS_gIBSMun_gDif_pDif { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Diferimento - Tag [vDif(UB42)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_gDif_vDif")]
+        public double @IBSCBS_gIBSCBS_gIBSMun_gDif_vDif { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do tributo devolvido - Tag [vDevTrib(UB44)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_gDevTrib_vDevTrib")]
+        public double @IBSCBS_gIBSCBS_gIBSMun_gDevTrib_vDevTrib { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual da redução de alíquota do cClassTrib - Tag [pRedAliq(UB46)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_gRed_pRedAliq")]
+        public double @IBSCBS_gIBSCBS_gIBSMun_gRed_pRedAliq { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota Efetiva do IBS de competência do Município que será aplicada a Base de Cálculo - Tag [pAliqEfet(UB47)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_gRed_pAliqEfet")]
+        public double @IBSCBS_gIBSCBS_gIBSMun_gRed_pAliqEfet { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do IBS de competência do Município - Tag [vIBSMun(UB54)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_vIBSMun")]
+        public double @IBSCBS_gIBSCBS_gIBSMun_vIBSMun { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do IBS - Tag [vIBS(UB54a)]
+        /// Valor do IBS (soma de vIBSUF e vIBSMun). Quando houver crédito presumido com indicador “IndDeduzCredPres=1”, o vCredPres deve ser abatido desse valor.
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_vIBS")]
+        public double @IBSCBS_gIBSCBS_vIBS { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota da CBS - Tag [pCBS(UB56)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_pCBS")]
+        public double @IBSCBS_gIBSCBS_gCBS_pCBS { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual do diferimento - Tag [pDif(UB60)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_gDif_pDif")]
+        public double @IBSCBS_gIBSCBS_gCBS_gDif_pDif { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do diferimento - Tag [vDif(UB61)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_gDif_vDif")]
+        public double @IBSCBS_gIBSCBS_gCBS_gDif_vDif { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do tributo devolvido - Tag [vDevTrib(UB63)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_gDevTrib_vDevTrib")]
+        public double @IBSCBS_gIBSCBS_gCBS_gDevTrib_vDevTrib { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual da redução de alíquota do cClassTrib - Tag [pRedAliq(UB65)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_gRed_pRedAliq")]
+        public double @IBSCBS_gIBSCBS_gCBS_gRed_pRedAliq { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota Efetiva da CBS que será aplicada a Base de Cálculo - Tag [pAliqEfet(UB66)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_gRed_pAliqEfet")]
+        public double @IBSCBS_gIBSCBS_gCBS_gRed_pAliqEfet { get; set; } = 0;
+
+        /// <summary>
+        /// Valor da CBS - Tag [vCBS(UB67)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_vCBS")]
+        public double @IBSCBS_gIBSCBS_gCBS_vCBS { get; set; } = 0;
+
+        /// <summary>
+        /// Código de Situação Tributária do IBS e CBS - Tag [CSTReg(UB69)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_CSTReg")]
+        public string @IBSCBS_gIBSCBS_gTribRegular_CSTReg { get; set; } = "";
+
+        /// <summary>
+        /// Código de Classificação Tributária do IBS e CBS - Tag [cClassTribReg(UB70)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_cClassTribReg")]
+        public string @IBSCBS_gIBSCBS_gTribRegular_cClassTribReg { get; set; } = "";
+
+        /// <summary>
+        /// Valor da alíquota do IBS da UF - Tag [pAliqEfetRegIBSUF(UB71)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegIBSUF")]
+        public double @IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegIBSUF { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Tributo do IBS da UF - Tag [vTribRegIBSUF(UB72)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_vTribRegIBSUF")]
+        public double @IBSCBS_gIBSCBS_gTribRegular_vTribRegIBSUF { get; set; } = 0;
+
+        /// <summary>
+        /// Valor da alíquota do IBS do Município - Tag [pAliqEfetRegIBSMun(UB72a)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegIBSMun")]
+        public double @IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegIBSMun { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Tributo do IBS do Município - Tag [vTribRegIBSMun(UB72b)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_vTribRegIBSMun")]
+        public double @IBSCBS_gIBSCBS_gTribRegular_vTribRegIBSMun { get; set; } = 0;
+
+        /// <summary>
+        /// Valor da alíquota da CBS - Tag [pAliqEfetRegCBS(UB72c)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegCBS")]
+        public double @IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegCBS { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Tributo da CBS - Tag [vTribRegCBS(UB72d)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_vTribRegCBS")]
+        public double @IBSCBS_gIBSCBS_gTribRegular_vTribRegCBS { get; set; } = 0;
+
+        /// <summary>
+        /// Código de Classificação do Crédito Presumido - Tag [cCredPres(UB74)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_cCredPres")]
+        public string @IBSCBS_gIBSCBS_gIBSCredPres_cCredPres { get; set; } = "";
+
+        /// <summary>
+        /// Percentual do Crédito Presumido - Tag [pCredPres(UB75)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_pCredPres")]
+        public double @IBSCBS_gIBSCBS_gIBSCredPres_pCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Crédito Presumido - Tag [vCredPres(UB76)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_vCredPres")]
+        public double @IBSCBS_gIBSCBS_gIBSCredPres_vCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Crédito Presumido em condição suspensiva - Tag [vCredPresCondSus(UB77)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_vCredPresCondSus")]
+        public double @IBSCBS_gIBSCBS_gIBSCredPres_vCredPresCondSus { get; set; } = 0;
+
+        /// <summary>
+        /// Código de Classificação do Crédito Presumido - Tag [cCredPres(UB79)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_cCredPres")]
+        public string @IBSCBS_gIBSCBS_gCBSCredPres_cCredPres { get; set; } = "";
+
+        /// <summary>
+        /// Percentual do Crédito Presumido - Tag [pCredPres(UB80)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_pCredPres")]
+        public double @IBSCBS_gIBSCBS_gCBSCredPres_pCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Crédito Presumido - Tag [vCredPres(UB81)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_vCredPres")]
+        public double @IBSCBS_gIBSCBS_gCBSCredPres_vCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Crédito Presumido em condição suspensiva - Tag [vCredPresCondSus(UB82)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_vCredPresCondSus")]
+        public double @IBSCBS_gIBSCBS_gCBSCredPres_vCredPresCondSus { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota do IBS de competência do Estado - Tag [pIBSUF(UB82b)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_pIBSUF")]
+        public double @IBSCBS_gIBSCBS_gTribCompraGov_pIBSUF { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Tributo do IBS da UF calculado - Tag [vIBSUF(UB82c)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_vIBSUF")]
+        public double @IBSCBS_gIBSCBS_gTribCompraGov_vIBSUF { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota do IBS de competência do Município - Tag [pIBSMun(UB82d)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_pIBSMun")]
+        public double @IBSCBS_gIBSCBS_gTribCompraGov_pIBSMun { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Tributo do IBS do Município calculado - Tag [vIBSMun(UB82e)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_vIBSMun")]
+        public double @IBSCBS_gIBSCBS_gTribCompraGov_vIBSMun { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota da CBS - Tag [pAliqCBS(UB82f)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_pAliqCBS")]
+        public double @IBSCBS_gIBSCBS_gTribCompraGov_pAliqCBS { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Tributo da CBS calculado - Tag [vTribCBS(UB82g)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_vTribCBS")]
+        public double @IBSCBS_gIBSCBS_gTribCompraGov_vTribCBS { get; set; } = 0;
+
+        /// <summary>
+        /// Quantidade tributada na monofasia - Tag [qBCMono(UB85)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoPadrao_qBCMono")]
+        public double @IBSCBS_gIBSCBSMono_gMonoPadrao_qBCMono { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem do IBS - Tag [adRemIBS(UB86)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoPadrao_adRemIBS")]
+        public double @IBSCBS_gIBSCBSMono_gMonoPadrao_adRemIBS { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem da CBS - Tag [adRemCBS(UB87)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoPadrao_adRemCBS")]
+        public double @IBSCBS_gIBSCBSMono_gMonoPadrao_adRemCBS { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do IBS monofásico - Tag [vIBSMono(UB88)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoPadrao_vIBSMono")]
+        public double @IBSCBS_gIBSCBSMono_gMonoPadrao_vIBSMono { get; set; } = 0;
+
+        /// <summary>
+        /// Valor da CBS monofásica - Tag [vCBSMono(UB89)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoPadrao_vCBSMono")]
+        public double @IBSCBS_gIBSCBSMono_gMonoPadrao_vCBSMono { get; set; } = 0;
+
+        /// <summary>
+        /// Quantidade tributada sujeita a retenção - Tag [qBCMonoReten(UB91)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_qBCMonoReten")]
+        public double @IBSCBS_gIBSCBSMono_gMonoReten_qBCMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem do IBS sujeito a retenção - Tag [adRemIBSReten(UB92)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_adRemIBSReten")]
+        public double @IBSCBS_gIBSCBSMono_gMonoReten_adRemIBSReten { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do IBS monofásico sujeito a retenção - Tag [vIBSMonoReten(UB93)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_vIBSMonoReten")]
+        public double @IBSCBS_gIBSCBSMono_gMonoReten_vIBSMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem da CBS sujeita a retenção - Tag [adRemCBSReten(UB93a)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_adRemCBSReten")]
+        public double @IBSCBS_gIBSCBSMono_gMonoReten_adRemCBSReten { get; set; } = 0;
+
+        /// <summary>
+        /// Valor da CBS monofásica sujeita a retenção - Tag [vCBSMonoReten(UB93b)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_vCBSMonoReten")]
+        public double @IBSCBS_gIBSCBSMono_gMonoReten_vCBSMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// Quantidade tributada retida anteriormente - Tag [qBCMonoRet(UB95)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoRet_qBCMonoRet")]
+        public double @IBSCBS_gIBSCBSMono_gMonoRet_qBCMonoRet { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem do IBS retido anteriormente - Tag [adRemIBSRet(UB96)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoRet_adRemIBSRet")]
+        public double @IBSCBS_gIBSCBSMono_gMonoRet_adRemIBSRet { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do IBS retido anteriormente - Tag [vIBSMonoRet(UB97)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoRet_vIBSMonoRet")]
+        public double @IBSCBS_gIBSCBSMono_gMonoRet_vIBSMonoRet { get; set; } = 0;
+
+        /// <summary>
+        /// Alíquota ad rem da CBS retida anteriormente - Tag [adRemCBSRet(UB98)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoRet_adRemCBSRet")]
+        public double @IBSCBS_gIBSCBSMono_gMonoRet_adRemCBSRet { get; set; } = 0;
+
+        /// <summary>
+        /// Valor da CBS retida anteriormente - Tag [vCBSMonoRet(UB98a)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoRet_vCBSMonoRet")]
+        public double @IBSCBS_gIBSCBSMono_gMonoRet_vCBSMonoRet { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual do diferimento do imposto monofásico - Tag [pDifIBS(UB100)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoDif_pDifIBS")]
+        public double @IBSCBS_gIBSCBSMono_gMonoDif_pDifIBS { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do IBS monofásico diferido - Tag [vIBSMonoDif(UB101)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoDif_vIBSMonoDif")]
+        public double @IBSCBS_gIBSCBSMono_gMonoDif_vIBSMonoDif { get; set; } = 0;
+
+        /// <summary>
+        /// Percentual do diferimento do imposto monofásico - Tag [pDifCBS(UB102)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoDif_pDifCBS")]
+        public double @IBSCBS_gIBSCBSMono_gMonoDif_pDifCBS { get; set; } = 0;
+
+        /// <summary>
+        /// Valor da CBS monofásica diferida - Tag [vCBSMonoDif(UB103)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoDif_vCBSMonoDif")]
+        public double @IBSCBS_gIBSCBSMono_gMonoDif_vCBSMonoDif { get; set; } = 0;
+
+        /// <summary>
+        /// Total de IBS monofásico do item - Tag [vTotIBSMonoItem(UB104)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_vTotIBSMonoItem")]
+        public double @IBSCBS_gIBSCBSMono_vTotIBSMonoItem { get; set; } = 0;
+
+        /// <summary>
+        /// Total da CBS monofásica do item - Tag [vTotCBSMonoItem(UB105)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_vTotCBSMonoItem")]
+        public double @IBSCBS_gIBSCBSMono_vTotCBSMonoItem { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do IBS a ser transferido - Tag [vIBS(UB107)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gTransfCred_vIBS")]
+        public double @IBSCBS_gTransfCred_vIBS { get; set; } = 0;
+
+        /// <summary>
+        /// Valor da CBS a ser transferida - Tag [vCBS(UB108)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gTransfCred_vCBS")]
+        public double @IBSCBS_gTransfCred_vCBS { get; set; } = 0;
+
+        /// <summary>
+        /// Tipo de classificação de acordo com o art. 450, § 1º, da LC 214/25 para o cálculo do crédito presumido na ZFM - Tag [tpCredPresIBSZFM(UB110)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_tpCredPresIBSZFM")]
+        public string @IBSCBS_tpCredPresIBSZFM { get; set; } = "";
+
+        /// <summary>
+        /// Valor do crédito presumido calculado sobre o saldo devedor apurado - Tag [vCredPresIBSZFM(UB111)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_vCredPresIBSZFM")]
+        public double @IBSCBS_vCredPresIBSZFM { get; set; } = 0;
+        #endregion
+
         #region Variáveis do ISSQN
         /// <summary> 
         /// Valor da Base de Cálculo do ISSQN

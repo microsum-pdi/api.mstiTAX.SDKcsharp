@@ -50,6 +50,8 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public ICMSTot ICMSTot { get; set; } = new ICMSTot();
 
         public ISSQNtot ISSQNtot { get; set; } = new ISSQNtot();
+
+        public IBSCBSTot IBSCBSTot { get; set; } = new IBSCBSTot();
     }
 
     /// <summary>
@@ -273,6 +275,65 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// @ISSQNtot_cRegTrib - Código do regime especial de tributação
         /// </summary>
         public int cRegTrib { get; set; } = 0;
+    }
+
+    /// <summary>
+    /// Totais referentes ao IBS e CBS
+    /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
+    public class IBSCBSTot
+    {
+        /// <summary>
+        /// @IBSCBSTot_vBCIBSCBS - Valor total da BC do IBS e da CBS [tag W35]
+        /// </summary>
+        public double vBC { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_vIBS - Valor total do IBS [tag W47]
+        /// </summary>
+        public double vIBS { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_vCBS - Valor total da CBS [tag W56]
+        /// </summary>
+        public double vCBS { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_vIS - Valor total do Imposto Seletivo [tag W33]
+        /// </summary>
+        public double vIS { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_vIBSMono - Valor total do IBS monofásico [tag W58]
+        /// </summary>
+        public double vIBSMono { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_vCBSMono - Valor total da CBS monofásica [tag W59]
+        /// </summary>
+        public double vCBSMono { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_vIBSMonoReten - Valor total do IBS monofásico sujeito a retenção [tag W59a]
+        /// </summary>
+        public double vIBSMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_vCBSMonoReten - Valor total da CBS monofásica sujeita a retenção [tag W59b]
+        /// </summary>
+        public double vCBSMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_vIBSMonoRet - Valor total do IBS monofásico retido anteriormente [tag W59c]
+        /// </summary>
+        public double vIBSMonoRet { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_vCBSMonoRet - Valor total da CBS monofásica retida anteriormente [tag W59d]
+        /// </summary>
+        public double vCBSMonoRet { get; set; } = 0;
     }
 
     [ComVisible(true)]
