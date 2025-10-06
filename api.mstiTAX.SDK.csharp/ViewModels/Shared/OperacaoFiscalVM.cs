@@ -50,6 +50,29 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public ICMSTot ICMSTot { get; set; } = new ICMSTot();
 
         public ISSQNtot ISSQNtot { get; set; } = new ISSQNtot();
+
+        public IBSCBSTot IBSCBSTot { get; set; } = new IBSCBSTot();
+
+        /// <summary>
+        /// @vNFTot - Valor total da NF-e com IBS / CBS / IS - vNFTot [W60]
+        /// </summary>
+        public double vNFTot { get; set; } = 0;
+
+        public ISTot ISTot { get; set; } = new ISTot();
+    }
+
+    /// <summary>
+    /// Grupo total do imposto seletivo	- ISTot [W31]
+    /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
+    public class ISTot
+    {
+        /// <summary>
+        /// @ISTot_vIS - Valor total do Imposto Seletivo [tag W33]
+        /// </summary>
+        public double vIS { get; set; } = 0;
     }
 
     /// <summary>
@@ -273,6 +296,130 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// @ISSQNtot_cRegTrib - Código do regime especial de tributação
         /// </summary>
         public int cRegTrib { get; set; } = 0;
+    }
+
+    /// <summary>
+    /// Totais referentes ao IBS e CBS
+    /// </summary>
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
+    public class IBSCBSTot
+    {
+        /// <summary>
+        /// @IBSCBSTot_vBCIBSCBS - Valor total da BC do IBS e da CBS - vBCIBSCBS [W35]
+        /// </summary>
+        public double vBCIBSCBS { get; set; } = 0;
+
+        #region  Grupo total do IBS - gIBS [W36]
+        #region Grupo total do IBS da UF - gIBSUF [W37]        
+        /// <summary>
+        /// @IBSCBSTot_gIBS_gIBSUF_vDif - Valor total do diferimento [W38]
+        /// </summary>
+        public double gIBS_gIBSUF_vDif { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gIBS_gIBSUF_vDevTrib - Valor total de devolução de tributos [W39]
+        /// </summary>
+        public double gIBS_gIBSUF_vDevTrib { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gIBS_gIBSUF_vIBSUF - Valor total do IBS da UF [W41]
+        /// </summary>
+        public double gIBS_gIBSUF_vIBSUF { get; set; } = 0;
+        #endregion
+
+        #region Grupo total do IBS do Município - gIBSMun [W42]
+        /// <summary>
+        /// @IBSCBSTot_gIBS_gIBSMun_vDif - Valor total do diferimento [W43]
+        /// </summary>
+        public double gIBS_gIBSMun_vDif { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gIBS_gIBSMun_vDevTrib - Valor total de devolução de tributos [W44]
+        /// </summary>
+        public double gIBS_gIBSMun_vDevTrib { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gIBS_gIBSMun_vIBSMun - Valor total do IBS do Município [W46]
+        /// </summary>
+        public double gIBS_gIBSMun_vIBSMun { get; set; } = 0;
+        #endregion
+
+        /// <summary>
+        /// @IBSCBSTot_gIBS_vIBS - Valor total do IBS [W47]
+        /// </summary>
+        public double gIBS_vIBS { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gIBS_vCredPres - Valor total do crédito presumido [W48]
+        /// </summary>
+        public double gIBS_vCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gIBS_vCredPresCondSus - Valor total do crédito presumido em condição suspensiva [W49]
+        /// </summary>
+        public double gIBS_vCredPresCondSus { get; set; } = 0;
+        #endregion
+
+        #region Grupo total da CBS - gCBS [W50]
+        /// <summary>
+        /// @IBSCBSTot_gCBS_vDif - Valor total do diferimento - vDif [W53]
+        /// </summary>
+        public double gCBS_vDif { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gCBS_vDevTrib - Valor total de devolução de tributos - vDevTrib [W54]
+        /// </summary>
+        public double gCBS_vDevTrib { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gCBS_vCBS - Valor total da CBS - vCBS [tag W56]
+        /// </summary>
+        public double gCBS_vCBS { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gCBS_vCredPres - Valor total do crédito presumido - vCredPres [tag W56a]
+        /// </summary>
+        public double gCBS_vCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gCBS_vCredPresCondSus - Valor total do crédito presumido em condição suspensiva - vCredPresCondSus [tag W56b]
+        /// </summary>
+        public double gCBS_vCredPresCondSus { get; set; } = 0;
+        #endregion
+
+        #region Grupo total da Monofasia - gMono [W57]
+        /// <summary>
+        /// @IBSCBSTot_gMono_vIBSMono - Valor total do IBS monofásico - vIBSMono [W58]
+        /// </summary>
+        public double gMono_vIBSMono { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gMono_vCBSMono - Valor total da CBS monofásica - vCBSMono [W59]
+        /// </summary>
+        public double gMono_vCBSMono { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gMono_vIBSMonoReten - Valor total do IBS monofásico sujeito a retenção - vIBSMonoReten [W59a]
+        /// </summary>
+        public double gMono_vIBSMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gMono_vCBSMonoReten - Valor total da CBS monofásica sujeita a retenção - vCBSMonoReten [W59b]
+        /// </summary>
+        public double gMono_vCBSMonoReten { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gMono_vIBSMonoRet - Valor total do IBS monofásico retido anteriormente - vIBSMonoRet [W59c]
+        /// </summary>
+        public double gMono_vIBSMonoRet { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gMono_vCBSMonoRet - Valor total da CBS monofásica retida anteriormente - vCBSMonoRet [W59d]
+        /// </summary>
+        public double gMono_vCBSMonoRet { get; set; } = 0;
+        #endregion
     }
 
     [ComVisible(true)]
