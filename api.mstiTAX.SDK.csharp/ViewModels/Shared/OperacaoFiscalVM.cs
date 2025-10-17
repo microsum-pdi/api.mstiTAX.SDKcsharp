@@ -70,7 +70,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     public class ISTot
     {
         /// <summary>
-        /// @ISTot_vIS - Valor total do Imposto Seletivo [tag W33]
+        /// @ISTot_vIS - Valor total do Imposto Seletivo - vIS [W33]
         /// </summary>
         public double vIS { get; set; } = 0;
     }
@@ -314,50 +314,50 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         #region  Grupo total do IBS - gIBS [W36]
         #region Grupo total do IBS da UF - gIBSUF [W37]        
         /// <summary>
-        /// @IBSCBSTot_gIBS_gIBSUF_vDif - Valor total do diferimento [W38]
+        /// @IBSCBSTot_gIBS_gIBSUF_vDif - Valor total do diferimento - vDif [W38]
         /// </summary>
         public double gIBS_gIBSUF_vDif { get; set; } = 0;
 
         /// <summary>
-        /// @IBSCBSTot_gIBS_gIBSUF_vDevTrib - Valor total de devolução de tributos [W39]
+        /// @IBSCBSTot_gIBS_gIBSUF_vDevTrib - Valor total de devolução de tributos - vDevTrib [W39]
         /// </summary>
         public double gIBS_gIBSUF_vDevTrib { get; set; } = 0;
 
         /// <summary>
-        /// @IBSCBSTot_gIBS_gIBSUF_vIBSUF - Valor total do IBS da UF [W41]
+        /// @IBSCBSTot_gIBS_gIBSUF_vIBSUF - Valor total do IBS da UF - vIBSUF [W41]
         /// </summary>
         public double gIBS_gIBSUF_vIBSUF { get; set; } = 0;
         #endregion
 
         #region Grupo total do IBS do Município - gIBSMun [W42]
         /// <summary>
-        /// @IBSCBSTot_gIBS_gIBSMun_vDif - Valor total do diferimento [W43]
+        /// @IBSCBSTot_gIBS_gIBSMun_vDif - Valor total do diferimento - vDif [W43]
         /// </summary>
         public double gIBS_gIBSMun_vDif { get; set; } = 0;
 
         /// <summary>
-        /// @IBSCBSTot_gIBS_gIBSMun_vDevTrib - Valor total de devolução de tributos [W44]
+        /// @IBSCBSTot_gIBS_gIBSMun_vDevTrib - Valor total de devolução de tributos - vDevTrib [W44]
         /// </summary>
         public double gIBS_gIBSMun_vDevTrib { get; set; } = 0;
 
         /// <summary>
-        /// @IBSCBSTot_gIBS_gIBSMun_vIBSMun - Valor total do IBS do Município [W46]
+        /// @IBSCBSTot_gIBS_gIBSMun_vIBSMun - Valor total do IBS do Município - vIBSMun [W46]
         /// </summary>
         public double gIBS_gIBSMun_vIBSMun { get; set; } = 0;
         #endregion
 
         /// <summary>
-        /// @IBSCBSTot_gIBS_vIBS - Valor total do IBS [W47]
+        /// @IBSCBSTot_gIBS_vIBS - Valor total do IBS - vIBS[W47]
         /// </summary>
         public double gIBS_vIBS { get; set; } = 0;
 
         /// <summary>
-        /// @IBSCBSTot_gIBS_vCredPres - Valor total do crédito presumido [W48]
+        /// @IBSCBSTot_gIBS_vCredPres - Valor total do crédito presumido - vCredPres [W48]
         /// </summary>
         public double gIBS_vCredPres { get; set; } = 0;
 
         /// <summary>
-        /// @IBSCBSTot_gIBS_vCredPresCondSus - Valor total do crédito presumido em condição suspensiva [W49]
+        /// @IBSCBSTot_gIBS_vCredPresCondSus - Valor total do crédito presumido em condição suspensiva - vCredPresCondSus [W49]
         /// </summary>
         public double gIBS_vCredPresCondSus { get; set; } = 0;
         #endregion
@@ -374,17 +374,17 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double gCBS_vDevTrib { get; set; } = 0;
 
         /// <summary>
-        /// @IBSCBSTot_gCBS_vCBS - Valor total da CBS - vCBS [tag W56]
+        /// @IBSCBSTot_gCBS_vCBS - Valor total da CBS - vCBS [W56]
         /// </summary>
         public double gCBS_vCBS { get; set; } = 0;
 
         /// <summary>
-        /// @IBSCBSTot_gCBS_vCredPres - Valor total do crédito presumido - vCredPres [tag W56a]
+        /// @IBSCBSTot_gCBS_vCredPres - Valor total do crédito presumido - vCredPres [W56a]
         /// </summary>
         public double gCBS_vCredPres { get; set; } = 0;
 
         /// <summary>
-        /// @IBSCBSTot_gCBS_vCredPresCondSus - Valor total do crédito presumido em condição suspensiva - vCredPresCondSus [tag W56b]
+        /// @IBSCBSTot_gCBS_vCredPresCondSus - Valor total do crédito presumido em condição suspensiva - vCredPresCondSus [W56b]
         /// </summary>
         public double gCBS_vCredPresCondSus { get; set; } = 0;
         #endregion
