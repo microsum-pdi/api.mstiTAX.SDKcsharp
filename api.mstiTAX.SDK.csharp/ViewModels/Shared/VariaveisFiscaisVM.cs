@@ -845,6 +845,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary>
         /// Valor do IBS - Tag [vIBS(UB54a)]
         /// Valor do IBS (soma de vIBSUF e vIBSMun). Quando houver crédito presumido com indicador “IndDeduzCredPres=1”, o vCredPres deve ser abatido desse valor.
+        /// (vIBS = vIBSUF + vIBSMun – vCredPres (se indDeduzCredPres=1))
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_vIBS")]
         public double @IBSCBS_gIBSCBS_vIBS { get; set; } = 0;
