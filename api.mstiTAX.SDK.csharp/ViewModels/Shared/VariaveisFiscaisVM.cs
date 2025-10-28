@@ -741,7 +741,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 
         #region Variáveis do IBS (Imposto de Bens e Serviços) e CBS (Contribuições de Bens e Serviços)
         /// <summary> 
-        /// Código de Situao Tributria do IBS e CBS - Tag [CST(UB13)]
+        /// Código de Situação Tributária do IBS e CBS - Tag [CST(UB13)]
         /// </summary> 
         [JsonProperty(PropertyName = "@IBSCBS_CST")]
         public string @IBSCBS_CST { get; set; } = "";
