@@ -2,6 +2,7 @@ using api.mstiTAX.SDK.csharp.Interfaces;
 using api.mstiTAX.SDK.csharp.Interfaces.Formulas;
 using api.mstiTAX.SDK.csharp.Interfaces.NFe;
 using api.mstiTAX.SDK.csharp.Services.Config;
+using api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras;
 using api.mstiTAX.SDK.csharp.Services.Formulas;
 using api.mstiTAX.SDK.csharp.Services.HealthCheck;
 using api.mstiTAX.SDK.csharp.Services.IBPT;
@@ -25,6 +26,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         private readonly IHealthCheckServices _healthCheckServices;
         private readonly IVariaveisFiscaisServices _variaveisFiscaisServices;
         private readonly IIBPTServices _iIBPTServices;
+        private readonly IExportarImportarServicos _exportarImportarServicos;
 
         public TaxSDKServices(ConfigAmbienteSDK configAmbienteSDK)
         {
@@ -38,6 +40,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
             _healthCheckServices = new HealthCheckServices(_configAmbienteSDK);
             _variaveisFiscaisServices = new VariaveisFiscaisServices(_configAmbienteSDK);
             _iIBPTServices = new IBPTServices(_configAmbienteSDK);
+            _exportarImportarServicos = new ExportarImportarServicos(_configAmbienteSDK);
         }
 
         /// <summary>
@@ -119,6 +122,15 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         {
             this.VerificaConfiguracaoSDK();
             return _variaveisFiscaisServices;
+        }
+
+        /// <summary>
+        /// Serviço para exportar e importar regras e fórmulas.
+        /// </summary>
+        public IExportarImportarServicos ServicoExportarImportar()
+        {
+            this.VerificaConfiguracaoSDK();
+            return _exportarImportarServicos;
         }
 
         private void VerificaConfiguracaoSDK()
