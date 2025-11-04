@@ -67,25 +67,25 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double Quantidade { get; set; }
 
         /// <summary>
-        /// Valor unitário do item (XML NF-e - vUnTrib)
+        /// Valor unitário do item (XML NF-e - vUnTrib) - Valor bruto, sem desconto
         /// </summary>
         [JsonProperty(Order = 8)]
         public double ValorUnitario { get; set; }
 
         /// <summary>
-        /// Valor do seguro atribuido ao item comercial (XML NF-e - vSeg)
+        /// Valor do seguro atribuido ao item comercial (XML NF-e - vSeg) - Valor total do seguro do item
         /// </summary>
         [JsonProperty(Order = 9)]
         public double Seguro { get; set; }
 
         /// <summary>
-        /// Valor do frete atribuido ao item comercial (XML NF-e - vFrete)
+        /// Valor do frete atribuido ao item comercial (XML NF-e - vFrete) - Valor total do frete do item
         /// </summary>
         [JsonProperty(Order = 10)]
         public double Frete { get; set; }
 
         /// <summary>
-        /// Valor das outras despesas acessórias atribuidas ao item comercial (XML NF-e - vOutro)
+        /// Valor das outras despesas acessórias atribuidas ao item comercial (XML NF-e - vOutro) -  Valor total das despesas do item
         /// </summary>
         [JsonProperty(Order = 11)]
         public double Despesas { get; set; }
