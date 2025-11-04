@@ -24,27 +24,23 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
         public async Task<TaxResultVM<string>> Exportar(ExportacaoPayloadVM payload)
         {
             string url = configAmbienteSDK.URL + "/api/tax/exportar-regras-e-formulas";
-
-            TaxResultVM<string> result = new TaxResultVM<string>();
-
+ 
             try
             {
                 HttpResponseMessage response = await ExecutaPost(payload, url);
-
-                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
+ 
+                if (response.IsSuccessStatusCode)
                 {
-                    result
-                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
-                        .WithMessage("Erro ao exportar regras e fórmulas.");
+                    var jsonString = await response.Content.ReadAsStringAsync();
+                    return new TaxResultVM<string>().WithData(jsonString);
                 }
                 else
                 {
-                    result = resposta;
+                    var errorContent = await response.Content.ReadAsStringAsync();
+                    return new TaxResultVM<string>()
+                        .WithStatusCode((TaxEHttpStatusCode)(int)response.StatusCode)
+                        .WithMessage($"Erro ao exportar regras e fórmulas: {errorContent}");
                 }
-
-                return result;
             }
             catch (Exception ex)
             {
