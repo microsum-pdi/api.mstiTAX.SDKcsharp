@@ -3,11 +3,10 @@ using api.mstiTAX.SDK.csharp.Extensions;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.Exportar;
-using Microsoft.AspNetCore.Http;
 using Newtonsoft.Json;
 using System;
+using System.Linq;
 using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
@@ -19,6 +18,45 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
         public ExportarImportarServicos(ConfigAmbienteSDK configAmbienteSDK) : base(configAmbienteSDK)
         {
             this.configAmbienteSDK = configAmbienteSDK;
+        }
+
+        public async Task<TaxResultVM<string>> ExportarRegrasNFe(ExportacaoPayloadVM payload)
+        {
+            if(!payload.RegrasNFe.Any()) 
+                return new TaxResultVM<string>()
+                    .WithStatusCode(TaxEHttpStatusCode.BadRequest)
+                    .WithMessage("Obrigatório especificar os IDs das regras a serem exportadas");
+
+            payload.RegrasNFCe = new string[] { "-1" };
+            payload.Formulas = new string[] { "-1" };
+
+            return await Exportar(payload);
+        }
+
+        public async Task<TaxResultVM<string>> ExportarRegrasNFCe(ExportacaoPayloadVM payload)
+        {
+            if(!payload.RegrasNFe.Any()) 
+                return new TaxResultVM<string>()
+                    .WithStatusCode(TaxEHttpStatusCode.BadRequest)
+                    .WithMessage("Obrigatório especificar os IDs das regras a serem exportadas");
+
+            payload.RegrasNFe = new string[] { "-1" };
+            payload.Formulas = new string[] { "-1" };
+
+            return await Exportar(payload);
+        }
+
+        public async Task<TaxResultVM<string>> ExportarFormulas(ExportacaoPayloadVM payload)
+        {
+            if(!payload.RegrasNFe.Any()) 
+                return new TaxResultVM<string>()
+                    .WithStatusCode(TaxEHttpStatusCode.BadRequest)
+                    .WithMessage("Obrigatório especificar os IDs das fórmulas a serem exportadas");
+
+            payload.RegrasNFe = new string[] { "-1" };
+            payload.RegrasNFCe = new string[] { "-1" };
+
+            return await Exportar(payload);
         }
 
         public async Task<TaxResultVM<string>> Exportar(ExportacaoPayloadVM payload)
@@ -52,31 +90,44 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
             }
         }
 
-        public async Task<TaxResultVM<string>> Importar(IFormFile fileStream)
+        public async Task<TaxResultVM<string>> Importar(byte[] conteudoArquivo)
+        {
+            string url = configAmbienteSDK.URL + "/api/tax/importar-regras-e-formulas/bytearray";
+
+            try
+            {
+                HttpResponseMessage response = await ExecutaPost(conteudoArquivo, url);
+
+                TaxResultVM<string> resultado = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
+
+                return resultado;
+            }
+            catch (Exception ex)
+            {
+                string DetalheErro = "";
+                DetalheErro += "Erro ao importar regras e fórmulas via array de bytes." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
+                DetalheErro += "Url: " + url + "\n";
+
+                throw new Exception(DetalheErro);
+            }
+        }
+
+        public async Task<TaxResultVM<string>> Importar(MultipartFormDataContent form)
         {
             string url = configAmbienteSDK.URL + "/api/tax/importar-regras-e-formulas";
 
             try
             {
-                using (MultipartFormDataContent form = new MultipartFormDataContent())
-                {
-                    form.Add(new StreamContent(fileStream.OpenReadStream())
-                    {
-                        Headers = { ContentLength = fileStream.Length, ContentType = new MediaTypeHeaderValue(fileStream.ContentType) }
+                HttpResponseMessage response = await ExecutaPostMultiPartFormAsync(url, form);
 
-                    }, "ArquivoDeRegrasEFormulas", "ArquivoDeRegrasEFormulas");
+                TaxResultVM<string> resultado = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
 
-                    HttpResponseMessage response = await ExecutaPostMultiPartFormAsync(url, form);
-
-                    TaxResultVM<string> resultado = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
-
-                    return resultado;
-                }
+                return resultado;
             }
             catch (Exception ex)
             {
                 string DetalheErro = "";
-                DetalheErro += "Erro ao importar regras e fórmulas via IFormFile." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
+                DetalheErro += "Erro ao importar regras e fórmulas via MultipartFormDataContent." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);

@@ -1,8 +1,11 @@
 ﻿using NJsonSchema.Annotations;
-using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Exportar
 {
+    [ComVisible(true)]
+    [ClassInterface(ClassInterfaceType.AutoDual)]
+    [AutoGuid]
     [JsonSchemaExtensionData("example", 
     @"{
         ""RegrasNFe"": [
@@ -14,8 +17,8 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Exportar
     }")]
     public class ExportacaoPayloadVM
     {
-        public List<string> RegrasNFe { get; set; }
-        public List<string> RegrasNFCe { get; set; }
-        public List<string> Formulas { get; set; }
+        public string[] RegrasNFe { get; set; }
+        public string[] RegrasNFCe { get; set; }
+        public string[] Formulas { get; set; }
     }
 }
