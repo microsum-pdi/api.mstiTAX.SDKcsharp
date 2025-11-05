@@ -35,7 +35,7 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
 
         public async Task<TaxResultVM<string>> ExportarRegrasNFCe(ExportacaoPayloadVM payload)
         {
-            if(!payload.RegrasNFe.Any()) 
+            if(!payload.RegrasNFCe.Any()) 
                 return new TaxResultVM<string>()
                     .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                     .WithMessage("Obrigatório especificar os IDs das regras a serem exportadas");
@@ -48,7 +48,7 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
 
         public async Task<TaxResultVM<string>> ExportarFormulas(ExportacaoPayloadVM payload)
         {
-            if(!payload.RegrasNFe.Any()) 
+            if(!payload.Formulas.Any()) 
                 return new TaxResultVM<string>()
                     .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                     .WithMessage("Obrigatório especificar os IDs das fórmulas a serem exportadas");
