@@ -4,31 +4,18 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Exportar
 {
     public class ImportacaoPayloadVM
     {
-        public List<RegrasNFe> RegrasNFe { get; set; }
+        public List<EstruturaImportacaoRegras_E_Formulas> RegrasNFe { get; set; }
 
-        public List<RegrasNFCe> RegrasNFCe { get; set; }
+        public List<EstruturaImportacaoRegras_E_Formulas> RegrasNFCe { get; set; }
+        
+        public List<EstruturaImportacaoRegras_E_Formulas> RegrasNFSe { get; set; }
 
-        public List<Formula> Formulas { get; set; }
+        public List<EstruturaImportacaoRegras_E_Formulas> Formulas { get; set; }
     }
 
-    public class Formula
-    {
+    public class EstruturaImportacaoRegras_E_Formulas {
         public string Nome { get; set; }
 
         public string Conteudo { get; set; }
-    }
-
-    public class RegrasNFCe
-    {
-        public string Nome { get; set; }
-
-        public string Conteudo { get; set; }
-    }
-
-    public class RegrasNFe
-    {
-        public string Nome { get; set; }
-
-        public string Conteudo { get; set; }
-    }
+    }   
 }
