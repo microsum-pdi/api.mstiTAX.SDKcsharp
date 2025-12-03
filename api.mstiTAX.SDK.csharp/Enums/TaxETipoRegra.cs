@@ -11,9 +11,8 @@ namespace api.mstiTAX.SDK.csharp.Enums
     /// <para>1 - Aliquota       - Manipulam as variáveis fiscais que representam as alíquotas dos impostos;</para> 
     /// <para>2 - BaseDeCalculo  - Manipulam as variáveis fiscais que representam as bases de cálculo dos impostos;</para> 
     /// <para>3 - Imposto        - Manipulam as variáveis fiscais que representam os valores dos impostos;</para> 
-    /// <para>4 - DIFAL          - ;</para> 
-    /// <para>5 - Item           - Regras que manipulam os itens (produtos ou serviços) da operação fiscal. </para> 
-    /// <para>    Ex.: CFOP, bases de cálculo, alíquotas, impostos, etc.</para> 
+    /// <para>4 - DIFAL          - Diferencial de Alíquotas ou ICMS Interestadual;</para> 
+    /// <para>5 - Item           - Regras que manipulam os itens (produtos) da operação fiscal. </para> 
     /// <para>6 - OperacaoFiscal - Manipulam o cabeçalho ou rodapé da operação fiscal.</para> 
     /// </summary> 
     [ComVisible(true)]
@@ -44,8 +43,8 @@ namespace api.mstiTAX.SDK.csharp.Enums
         DIFAL = 4,
 
         /// <summary>
-        /// <para>Item - Regras que manipulam os itens (produtos ou serviços) da operação fiscal. </para> 
-        /// <para>       Ex.: CFOP, bases de cálculo, alíquotas, impostos, etc.</para> 
+        /// <para>Item - Regras que manipulam os itens (produtos) da operação fiscal. </para> 
+        /// <para>       Ex.: CFOP, CST, códigos diversos, etc.</para> 
         /// </summary>
         [EnumMember(Value = "Item")]
         Item = 5,

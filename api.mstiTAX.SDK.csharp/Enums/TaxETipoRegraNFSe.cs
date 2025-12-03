@@ -1,0 +1,50 @@
+﻿using System.Runtime.InteropServices;
+using System.Runtime.Serialization;
+
+namespace api.mstiTAX.SDK.csharp.Enums
+{
+    /// <summary> 
+    /// Tipo da regra (Geral ou Itens) 
+    /// 
+    /// <para>O processamento das regras ocorrerá na seguinte sequência:</para> 
+    /// 
+    /// <para>1 - Aliquota       - Manipulam as variáveis fiscais que representam as alíquotas dos impostos;</para> 
+    /// <para>2 - BaseDeCalculo  - Manipulam as variáveis fiscais que representam as bases de cálculo dos impostos;</para> 
+    /// <para>3 - Imposto        - Manipulam as variáveis fiscais que representam os valores dos impostos;</para> 
+    /// <para>5 - Item           - Regras que manipulam informações cadastrais dos itens (serviços) da operação fiscal. </para> 
+    /// <para>6 - OperacaoFiscal - Manipulam o cabeçalho ou rodapé da operação fiscal.</para> 
+    /// </summary> 
+    [ComVisible(true)]
+    public enum TaxETipoRegraNFSe
+    {
+        /// <summary>
+        /// Aliquota - Manipulam as variáveis fiscais que representam as alíquotas dos impostos
+        /// </summary>
+        [EnumMember(Value = "Aliquota")]
+        Aliquota = 1,
+
+        /// <summary>
+        /// BaseDeCalculo - Manipulam as variáveis fiscais que representam as bases de cálculo dos impostos
+        /// </summary>
+        [EnumMember(Value = "BaseDeCalculo")]
+        BaseDeCalculo = 2,
+
+        /// <summary>
+        /// Imposto - Manipulam as variáveis fiscais que representam os valores dos impostos
+        /// </summary>
+        [EnumMember(Value = "Imposto")]
+        Imposto = 3,
+
+        /// <summary>
+        /// Item - Regras que manipulam os itens (serviços) da operação fiscal.
+        /// </summary>
+        [EnumMember(Value = "Item")]
+        Item = 4,
+
+        /// <summary>
+        /// OperacaoFiscal - Manipulam o cabeçalho ou rodapé da operação fiscal
+        /// </summary>
+        [EnumMember(Value = "OperacaoFiscal")]
+        OperacaoFiscal = 5
+    }
+}

@@ -33,6 +33,7 @@
         public const string FormulaPadraoEditarFalha = "Não é possível editar uma fórmula padrão. Em vez disso, duplique-a e depois a exclua";
 
         //Mensagens do cadastro de regras
+        public const string RegraPadraoSimNaoInvalido = "Deve ser informado o valor 'Não' ou 'Sim'";
         public const string NCMPreenchidoIncorretamente = "NCM do item deve possuir até 8 caracteres numéricos";
         public const string ViolacaoRegraPadrao = "Não é possível cadastrar ou editar regras padrões";
         public const string RegraMuitoGenerica = "Para melhorar o desempenho, pelo menos um item do cenário fiscal, ou do item fiscal, deve ser preenchido";
@@ -89,6 +90,14 @@
         public const string CenarioFiscalLocalDestinacaoIncorreta = "O local de destinação das mercadorias deve ser um dos seguintes valores: 1, 2, ou 3";
         public const string CenarioFiscalOperacaoIncorreta = "A operação deve ser um dos seguintes valores: 0 ou 1";
         public const string CenarioFiscalOperacaoInternacional = "Deve ser informado se trata-se de uma operação internacional: 'Sim' ou 'Não'";
+
+        //Validações do cadastro de regras da NFS-e
+        public const string NFSeRegraInvalida = "Deve ser enviado um objeto no formato [RegraFiscalNFSeVM]";
+
+        //Validações do cenario fiscal NFSe
+        public const string NFSeCenarioFiscalNaoInformaco = "O cenário fiscal deve ser preenchido";
+        public const string NFSeCodigoCidadeIncorreto = "O código da cidade deve ser preenchido com 7 caracteres numéricos [Tabela IBGE]";
+        public const string NFSeCodigoPaisIncorreto = "O código da país deve ser preenchido com 4 caracteres numéricos [Tabela BACEN]";
 
         //Validações do emitente da operação comercial
         public const string RemetenteUFPreenchidoIncorretamente = "UF do emitente preenchida incorretamente";

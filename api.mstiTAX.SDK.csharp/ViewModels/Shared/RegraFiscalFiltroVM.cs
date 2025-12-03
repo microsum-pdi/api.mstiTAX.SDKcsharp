@@ -18,7 +18,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>        
         public string Padrao { get; set; } = "";
 
-        public TaxETipoRegra? Tipo { get; set; }
+        public TaxETipoRegraNFSe? Tipo { get; set; }
 
         /// <summary>
         /// Indica se a regra está ativa ou inativa

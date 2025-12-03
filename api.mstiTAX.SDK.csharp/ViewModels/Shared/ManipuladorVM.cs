@@ -8,13 +8,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     public class ManipuladorVM
     {
         /// <summary>
-        /// Caminho do nó do JSON a ser modificado
+        /// Nome da variável fiscal à ser modificada
         /// </summary>
         [JsonProperty(Order = 1)]
         public string Campo { get; set; }
 
         /// <summary> 
-        /// Valor a ser aplicado no nó do JSON 
+        /// Valor a ser aplicado à variável fiscal
         /// <para></para> 
         /// <para>Podem ser enviados valores nos seguintes formatos:</para> 
         /// <para></para> 

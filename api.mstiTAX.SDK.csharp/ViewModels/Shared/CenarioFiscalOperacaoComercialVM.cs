@@ -63,7 +63,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public string OperacaoInternacional { get; set; }
 
         /// <summary> 
-        /// Natureza da operação
+        /// Descrição da natureza da operação
         /// </summary> 
         [JsonProperty(Order = 8)]
         public string NaturezaDaOperacao { get; set; }

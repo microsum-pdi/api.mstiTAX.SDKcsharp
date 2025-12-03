@@ -11,7 +11,6 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.NFe
         /// </summary>
         /// <param name="operacaoComercial"></param>
         /// <returns></returns>
-        /// <exception cref="Exception"></exception>
         Task<TaxResultVM<AplicarRegrasFiscaisRespostaVM>> CalcularImpostos(OperacaoComercialVM operacaoComercial);
     }
 }

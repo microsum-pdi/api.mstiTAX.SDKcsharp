@@ -13,7 +13,6 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
 {
     public class NFCeImpostosServices : GenericServices, INFCeImpostosServices
     {
-
         private ConfigAmbienteSDK configAmbienteSDK;
 
         public NFCeImpostosServices(ConfigAmbienteSDK configAmbienteSDK) : base(configAmbienteSDK)
