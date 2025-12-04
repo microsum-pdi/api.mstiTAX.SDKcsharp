@@ -26,7 +26,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
       ""cTribMun"": ""456"",
       ""cNBS"": ""789"",
       ""ValorServico"": 150.85,
-      ""vDescCond"": 0.8,
+      ""vDescCond"": 0.0,
       ""vDescIncond"": 0.05
     },
     {
@@ -35,7 +35,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
       ""cTribMun"": ""456"",
       ""cNBS"": ""789"",
       ""ValorServico"": 250.85,
-      ""vDescCond"": 0.8,
+      ""vDescCond"": 0.0,
       ""vDescIncond"": 0.05
     }
   ]

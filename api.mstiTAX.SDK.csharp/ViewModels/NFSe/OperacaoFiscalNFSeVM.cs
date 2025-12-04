@@ -36,6 +36,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
         public double @trib_tribMun_vBCISSQN { get; set; }
 
         /// <summary>
+        /// Valor do ISSQN
+        /// </summary>
+        [JsonProperty(PropertyName = "@trib_tribMun_vISSQN")]
+        public double @trib_tribMun_vISSQN { get; set; }
+
+        /// <summary>
         /// Valor de redução da base de cálculo do benefício municipal
         /// </summary>
         [JsonProperty(PropertyName = "@trib_tribMun_BM_vRedBCBM")]
@@ -215,6 +221,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
         /// </summary>
         [JsonProperty(PropertyName = "@trib_tribMun_vBCISSQN")]
         public double @trib_tribMun_vBCISSQN { get; set; }
+
+        /// <summary>
+        /// Valor do ISSQN
+        /// </summary>
+        [JsonProperty(PropertyName = "@trib_tribMun_vISSQN")]
+        public double @trib_tribMun_vISSQN { get; set; }
 
         /// <summary>
         /// Código de Situação Tributária (CST) do PIS/COFINS (00 a 09)
