@@ -8,6 +8,7 @@ using api.mstiTAX.SDK.csharp.Services.HealthCheck;
 using api.mstiTAX.SDK.csharp.Services.IBPT;
 using api.mstiTAX.SDK.csharp.Services.NFCe;
 using api.mstiTAX.SDK.csharp.Services.NFe;
+using api.mstiTAX.SDK.csharp.Services.NFSe;
 using api.mstiTAX.SDK.csharp.Services.VariaveisFiscais;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using System;
@@ -19,6 +20,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         private readonly ConfigAmbienteSDK _configAmbienteSDK;
         private readonly IConfiguracoesAmbienteServices _configuracoesAmbienteServices;
         private readonly IFormulasImpostosServices _formulasImpostosServices;
+        private readonly INFSeImpostosServices _nfseImpostosServices;
         private readonly INFeImpostosServices _nfeImpostosServices;
         private readonly INFeRegrasFiscaisServices _nfeRegrasFiscaisServices;
         private readonly INFCeImpostosServices _nfceImpostosServices;
@@ -33,6 +35,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
             this._configAmbienteSDK = configAmbienteSDK;
             _configuracoesAmbienteServices = new ConfiguracoesAmbienteServices(_configAmbienteSDK);
             _formulasImpostosServices = new FormulasImpostosServices(_configAmbienteSDK);
+            _nfseImpostosServices = new NFSeImpostosServices(_configAmbienteSDK);
             _nfeImpostosServices = new NFeImpostosServices(_configAmbienteSDK);
             _nfeRegrasFiscaisServices = new NFeRegrasFiscaisServices(_configAmbienteSDK);
             _nfceImpostosServices = new NFCeImpostosServices(_configAmbienteSDK);
@@ -77,6 +80,15 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         {
             this.VerificaConfiguracaoSDK();
             return _healthCheckServices;
+        }
+
+        /// <summary>
+        /// Serviço de calculo de impostos da nota fiscal consumidor
+        /// </summary>
+        public INFSeImpostosServices ServicoNotaFiscalDeServicolImposto()
+        {
+            this.VerificaConfiguracaoSDK();
+            return _nfseImpostosServices;
         }
 
         /// <summary>
