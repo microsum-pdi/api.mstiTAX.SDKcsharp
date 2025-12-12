@@ -33,6 +33,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFSe
 
             try
             {
+                //url = "https://localhost:7001/api/nfse/impostos";
                 HttpResponseMessage response = await ExecutaPost(operacaoComercial, url);
 
                 var resposta = JsonConvert.DeserializeObject<TaxResultVM<AplicarRegrasFiscaisNFSeRespostaVM>>(await response.Content.ReadAsStringAsync());
