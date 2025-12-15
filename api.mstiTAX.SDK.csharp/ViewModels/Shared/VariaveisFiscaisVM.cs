@@ -1162,6 +1162,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         [JsonProperty(PropertyName = "@IBSCBS_gTransfCred_vCBS")]
         public double @IBSCBS_gTransfCred_vCBS { get; set; } = 0;
 
+        ///// Tipo de classificaÃ§Ã£o de acordo com o art. 450, Â§ 1Âº, da LC 214/25 para o cÃ¡lculo do crÃ©dito presumido na ZFM - Tag [tpCredPresIBSZFM(UB110)]
         /// <summary>
         /// Tipo de classificação de acordo com o art. 450, § 1º, da LC 214/25 para o cálculo do crédito presumido na ZFM - Tag [tpCredPresIBSZFM(UB110)]
         /// </summary>
