@@ -1242,7 +1242,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gCredPresOper_vBCCredPres { get; set; } = 0;
 
         /// <summary> 
-        /// Valor da Base de Cálculo do Crédito Presumido da Operação - Tag [cCredPres(UB122)] 
+        /// Código de Classificação do Crédito Presumido - Tag [cCredPres(UB122)] 
         /// <para></para>
         /// 
         /// <para>Utilizar tabela cCredPres (Anexo IV). Exemplos: 1 - Aquisição de Produtor Rural não contribuinte:</para>
