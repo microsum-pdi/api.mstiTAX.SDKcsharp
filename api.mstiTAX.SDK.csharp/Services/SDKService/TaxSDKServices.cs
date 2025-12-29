@@ -29,14 +29,12 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         private readonly IVariaveisFiscaisServices _variaveisFiscaisServices;
         private readonly IIBPTServices _iIBPTServices;
         private readonly IExportarImportarServicos _exportarImportarServicos;
-        private readonly INFSeImpostosServices _nfseImpostosServices;
 
         public TaxSDKServices(ConfigAmbienteSDK configAmbienteSDK)
         {
             this._configAmbienteSDK = configAmbienteSDK;
             _configuracoesAmbienteServices = new ConfiguracoesAmbienteServices(_configAmbienteSDK);
             _formulasImpostosServices = new FormulasImpostosServices(_configAmbienteSDK);
-            _nfseImpostosServices = new NFSeImpostosServices(_configAmbienteSDK);
             _nfeImpostosServices = new NFeImpostosServices(_configAmbienteSDK);
             _nfeRegrasFiscaisServices = new NFeRegrasFiscaisServices(_configAmbienteSDK);
             _nfceImpostosServices = new NFCeImpostosServices(_configAmbienteSDK);
@@ -82,12 +80,6 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         {
             this.VerificaConfiguracaoSDK();
             return _healthCheckServices;
-        }
-
-        public INFSeImpostosServices ServicoNotaFiscalDeServicolImposto()
-        {
-            this.VerificaConfiguracaoSDK();
-            return _nfseImpostosServices;
         }
 
         /// <summary>
