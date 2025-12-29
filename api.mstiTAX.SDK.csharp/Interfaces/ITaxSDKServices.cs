@@ -10,10 +10,17 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
         /// </summary>
         IConfiguracoesAmbienteServices ServicoConfiguracoesAmbiente();
 
+
         /// <summary>
         /// Serviço de fórmulas de impostos
         /// </summary>
         IFormulasImpostosServices ServicoFormulasImpostos();
+
+        /// <summary>
+        /// Serviço de calculo de impostos da nota fiscal de serviço
+        /// </summary>
+        /// <returns></returns>
+        INFSeImpostosServices ServicoNotaFiscalDeServicolImposto();
 
         /// <summary>
         /// Serviço de calculo de impostos da nota fiscal

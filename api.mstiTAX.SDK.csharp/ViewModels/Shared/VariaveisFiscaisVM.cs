@@ -773,7 +773,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Tag opcional. Informar "1" para sim
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_indDoacao")]
-        public int @IBSCBS_indDoacao { get; set; } = 0;
+        public string @IBSCBS_indDoacao { get; set; } = "0";
 
         /// <summary>
         /// Base de cálculo do IBS e CBS - Tag [vBC(UB16)]
@@ -1299,7 +1299,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Ano e mês referência do período de apuração (AAAA-MM) - Tag [competApur(UB132)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gCredPresIBSZFM_competApur")]
-        public double @IBSCBS_gCredPresIBSZFM_competApur { get; set; } = 0;
+        public string @IBSCBS_gCredPresIBSZFM_competApur { get; set; } = "";
 
         /// <summary>
         /// Tipo de classificação de acordo com o art. 450, § 1º, da LC 214/25 para o cálculo do crédito presumido na ZFM - Tag [tpCredPresIBSZFM(UB133)]

@@ -8,6 +8,7 @@ using api.mstiTAX.SDK.csharp.Services.HealthCheck;
 using api.mstiTAX.SDK.csharp.Services.IBPT;
 using api.mstiTAX.SDK.csharp.Services.NFCe;
 using api.mstiTAX.SDK.csharp.Services.NFe;
+using api.mstiTAX.SDK.csharp.Services.NFSe;
 using api.mstiTAX.SDK.csharp.Services.VariaveisFiscais;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using System;
@@ -27,6 +28,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         private readonly IVariaveisFiscaisServices _variaveisFiscaisServices;
         private readonly IIBPTServices _iIBPTServices;
         private readonly IExportarImportarServicos _exportarImportarServicos;
+        private readonly INFSeImpostosServices _nfseImpostosServices;
 
         public TaxSDKServices(ConfigAmbienteSDK configAmbienteSDK)
         {
@@ -41,6 +43,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
             _variaveisFiscaisServices = new VariaveisFiscaisServices(_configAmbienteSDK);
             _iIBPTServices = new IBPTServices(_configAmbienteSDK);
             _exportarImportarServicos = new ExportarImportarServicos(_configAmbienteSDK);
+            _nfseImpostosServices = new NFSeImpostosServices(_configAmbienteSDK);
         }
 
         /// <summary>
@@ -77,6 +80,12 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         {
             this.VerificaConfiguracaoSDK();
             return _healthCheckServices;
+        }
+
+        public INFSeImpostosServices ServicoNotaFiscalDeServicolImposto()
+        {
+            this.VerificaConfiguracaoSDK();
+            return _nfseImpostosServices;
         }
 
         /// <summary>
@@ -144,5 +153,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
             if (string.IsNullOrEmpty(this._configAmbienteSDK.URL))
                 throw new Exception("Nenhuma 'URL' de conexão fornecido ao amiTAX - SDK.");
         }
+
+
     }
 }
