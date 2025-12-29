@@ -94,10 +94,12 @@
         //Validações do cadastro de regras da NFS-e
         public const string NFSeRegraInvalida = "Deve ser enviado um objeto no formato [RegraFiscalNFSeVM]";
 
-        //Validações do cenario fiscal NFSe
+        //Validações da NFSe
         public const string NFSeCenarioFiscalNaoInformaco = "O cenário fiscal deve ser preenchido";
         public const string NFSeCodigoCidadeIncorreto = "O código da cidade deve ser preenchido com 7 caracteres numéricos [Tabela IBGE]";
-        public const string NFSeCodigoPaisIncorreto = "O código da país deve ser preenchido com 4 caracteres numéricos [Tabela BACEN]";
+        public const string NFSeCodigoPaisIncorreto = "O código do país deve ser preenchido com 4 caracteres numéricos [Tabela BACEN]";
+        public const string NFSePrestadorNaoInformado = "Dados do prestador do serviço devem ser informados";
+        public const string NFSeTomadorNaoInformado = "Dados do tomador do serviço devem ser informados";
 
         //Validações do emitente da operação comercial
         public const string RemetenteUFPreenchidoIncorretamente = "UF do emitente preenchida incorretamente";

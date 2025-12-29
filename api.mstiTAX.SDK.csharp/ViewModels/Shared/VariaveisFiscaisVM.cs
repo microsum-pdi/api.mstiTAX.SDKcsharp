@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
     /// <summary>
-    /// Vari·veis fiscais que podem ser utilizadas para construÁ„o de fÛrmulas ou expressıes das regras
+    /// Vari√°veis fiscais que podem ser utilizadas para constru√ß√£o de f√≥rmulas ou express√µes das regras
     /// </summary>
     [ComVisible(true)]
     [ClassInterface(ClassInterfaceType.AutoDual)]
@@ -13,28 +13,28 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     {
         #region Atributos do item fiscal
         /// <summary>
-        /// CÛdigo Fiscal de OperaÁıes e PrestaÁıes
+        /// C√≥digo Fiscal de Opera√ß√µes e Presta√ß√µes
         /// </summary>
         [JsonProperty(PropertyName = "@CFOP")]
         public string @CFOP { get; set; } = "";
 
         /// <summary>
-        /// NCM - CÛdigo da Nomenclatura Comum no Mercosul
+        /// NCM - C√≥digo da Nomenclatura Comum no Mercosul
         /// </summary>
         [JsonProperty(PropertyName = "@NCM")]
         public string @NCM { get; set; } = "";
 
         /// <summary>
-        /// CÛdigo Especificador da SubstituiÁ„o Tribut·ria
+        /// C√≥digo Especificador da Substitui√ß√£o Tribut√°ria
         /// </summary>
         [JsonProperty(PropertyName = "@CEST")]
         public string @CEST { get; set; } = "";
 
         /// <summary>
-        /// CÛdigo de BenefÌcio Fiscal utilizado pela UF, aplicado ao item
+        /// C√≥digo de Benef√≠cio Fiscal utilizado pela UF, aplicado ao item
         /// <para></para>
         /// 
-        /// Obs.: Deve ser utilizado o mesmo cÛdigo adotado na EFD e outras declaraÁıes, nas UF que o exigem. (IncluÌdo na NT 2016/002)
+        /// Obs.: Deve ser utilizado o mesmo c√≥digo adotado na EFD e outras declara√ß√µes, nas UF que o exigem. (Inclu√≠do na NT 2016/002)
         /// </summary>
         [JsonProperty(PropertyName = "@cBenef")]
         public string @cBenef { get; set; } = "";
@@ -64,32 +64,45 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @vDesc { get; set; }
 
         /// <summary>
-        /// Outras despesas acessÛrias
+        /// Outras despesas acess√≥rias
         /// </summary>
         [JsonProperty(PropertyName = "@vOutro")]
         public double @vOutro { get; set; }
+
+        /// <summary> 
+        /// Classifica√ß√£o para subapura√ß√£o do IBS na ZFM. - Tag [tpCredPresIBSZFM(I05k)]
+        /// 
+        /// <para>Classifica√ß√£o conforme percentuais definidos no art. 450, ¬ß 1¬∫, da LC 214/25 para o c√°lculo do cr√©dito presumido:</para> 
+        /// <para>0 - Sem Cr√©dito Presumido</para> 
+        /// <para>1 - Bens de consumo final (55%)</para> 
+        /// <para>2 - Bens de capital (75%)</para> 
+        /// <para>3 - Bens intermedi√°rios (90,25%)</para> 
+        /// <para>4 - Bens de inform√°tica e outros definidos em legisla√ß√£o (100%)</para> 
+        /// </summary>
+        [JsonProperty(PropertyName = "@tpCredPresIBSZFM")]
+        public string @tpCredPresIBSZFM { get; set; } = "";
         #endregion
 
-        #region Vari·veis do ICMS
+        #region Vari√°veis do ICMS
         /// <summary>
-        /// CÛdigo da SituaÁ„o Tribut·ria do ICMS
+        /// C√≥digo da Situa√ß√£o Tribut√°ria do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_CST")]
         public string @ICMS_CST { get; set; } = "";
 
         /// <summary> 
-        /// Modalidade de determinaÁ„o da base de c·lculo do ICMS
+        /// Modalidade de determina√ß√£o da base de c√°lculo do ICMS
         /// 
         /// <para>0 - Margem Valor Agregado (%);</para> 
         /// <para>1 - Pauta (Valor);</para> 
-        /// <para>2 - PreÁo Tabelado M·x. (valor);</para> 
-        /// <para>3 - Valor da operaÁ„o.</para> 
+        /// <para>2 - Pre√ßo Tabelado M√°x. (valor);</para> 
+        /// <para>3 - Valor da opera√ß√£o.</para> 
         /// </summary> 
         [JsonProperty(PropertyName = "@ICMS_modBC")]
         public int @ICMS_modBC { get; set; }
 
         /// <summary>
-        /// Percentual da ReduÁ„o de base de c·lculo do ICMS
+        /// Percentual da Redu√ß√£o de base de c√°lculo do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_pRedBC")]
         public double @ICMS_pRedBC { get; set; }
@@ -101,37 +114,37 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ICMS_vICMSDeson { get; set; }
 
         /// <summary> 
-        /// Motivo da desoneraÁ„o do ICMS
+        /// Motivo da desonera√ß√£o do ICMS
         /// 
-        /// <para>1 - T·xi;</para> 
-        /// <para>3 - Uso na agropecu·ria / Produtor Agropecu·rio;</para> 
+        /// <para>1 - T√°xi;</para> 
+        /// <para>3 - Uso na agropecu√°ria / Produtor Agropecu√°rio;</para> 
         /// <para>4 - Frotista/Locadora;</para> 
-        /// <para>5 - Diplom·tico/Consular;</para> 
-        /// <para>6 - Utilit·rios e Motocicletas da AmazÙnia Ocidental e ¡reas de Livre ComÈrcio (ResoluÁ„o 714/88 e 790/94 ñ CONTRAN e suas alteraÁıes);</para> 
+        /// <para>5 - Diplom√°tico/Consular;</para> 
+        /// <para>6 - Utilit√°rios e Motocicletas da Amaz√¥nia Ocidental e √Åreas de Livre Com√©rcio (Resolu√ß√£o 714/88 e 790/94 ‚Äì CONTRAN e suas altera√ß√µes);</para> 
         /// <para>7 - SUFRAMA;</para> 
-        /// <para>8 - Venda a ”rg„o P˙blico;</para> 
+        /// <para>8 - Venda a √ìrg√£o P√∫blico;</para> 
         /// <para>9 - Outros;</para> 
-        /// <para>10 - Deficiente Condutor (ConvÍnio ICMS 38/12);</para> 
-        /// <para>11 - Deficiente N„o Condutor (ConvÍnio ICMS 38/12);</para> 
-        /// <para>12 - ”rg„o de fomento e desenvolvimento agropecu·rio.</para> 
+        /// <para>10 - Deficiente Condutor (Conv√™nio ICMS 38/12);</para> 
+        /// <para>11 - Deficiente N√£o Condutor (Conv√™nio ICMS 38/12);</para> 
+        /// <para>12 - √ìrg√£o de fomento e desenvolvimento agropecu√°rio.</para> 
         /// </summary> 
         [JsonProperty(PropertyName = "@ICMS_motDesICMS")]
         public string @ICMS_motDesICMS { get; set; }
 
         /// <summary>
-        /// Valor da base de c·lculo do ICMS
+        /// Valor da base de c√°lculo do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vBC")]
         public double @ICMS_vBC { get; set; }
 
         /// <summary>
-        /// AlÌquota do ICMS
+        /// Al√≠quota do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_pICMS")]
         public double @ICMS_pICMS { get; set; }
 
         /// <summary>
-        /// Valor do ICMS da OperaÁ„o (Valor como se n„o tivesse o diferimento)
+        /// Valor do ICMS da Opera√ß√£o (Valor como se n√£o tivesse o diferimento)
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vICMSOp")]
         public double @ICMS_vICMSOp { get; set; }
@@ -155,9 +168,9 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ICMS_vICMS { get; set; }
 
         /// <summary> 
-        /// Modalidade de determinaÁ„o da BC do ICMS ST
+        /// Modalidade de determina√ß√£o da BC do ICMS ST
         /// 
-        /// <para>0 - PreÁo tabelado ou m·ximo sugerido;</para> 
+        /// <para>0 - Pre√ßo tabelado ou m√°ximo sugerido;</para> 
         /// <para>1 - Lista Negativa (valor);</para> 
         /// <para>2 - Lista Positiva (valor);</para> 
         /// <para>3 - Lista Neutra (valor);</para> 
@@ -168,11 +181,11 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public int @ICMS_modBCST { get; set; }
 
         /// <summary> 
-        /// Margem de Valor Agregado - Percentual da margem de valor Adicionado do ICMS SubstituiÁ„o Tribut·ria
+        /// Margem de Valor Agregado - Percentual da margem de valor Adicionado do ICMS Substitui√ß√£o Tribut√°ria
         /// 
-        /// <para>Margem de Valor Agregado, ou simplesmente MVA, È um dos componentes do c·lculo</para> 
-        /// <para>do imposto devido nas operaÁıes sujeitas ‡ substituiÁ„o tribut·ria.</para> 
-        /// <para>Em alguns estados, como S„o Paulo, È chamado de IVA, ou Õndice de Valor Agregado.</para> 
+        /// <para>Margem de Valor Agregado, ou simplesmente MVA, √© um dos componentes do c√°lculo</para> 
+        /// <para>do imposto devido nas opera√ß√µes sujeitas √† substitui√ß√£o tribut√°ria.</para> 
+        /// <para>Em alguns estados, como S√£o Paulo, √© chamado de IVA, ou √çndice de Valor Agregado.</para> 
         /// </summary> 
         [JsonProperty(PropertyName = "@ICMS_pMVAST")]
         public double @ICMS_pMVAST { get; set; }
@@ -185,59 +198,59 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 
 
         /// <summary>
-        /// Percentual da ReduÁ„o de BC do ICMS SubstituiÁ„o Tribut·ria
+        /// Percentual da Redu√ß√£o de BC do ICMS Substitui√ß√£o Tribut√°ria
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_pRedBCST")]
         public double @ICMS_pRedBCST { get; set; }
 
         /// <summary>
-        /// AlÌquota do imposto do ICMS SubstituiÁ„o Tribut·ria
+        /// Al√≠quota do imposto do ICMS Substitui√ß√£o Tribut√°ria
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_pICMSST")]
         public double @ICMS_pICMSST { get; set; }
 
         /// <summary>
-        /// Valor do ICMS SubstituiÁ„o Tribut·ria
+        /// Valor do ICMS Substitui√ß√£o Tribut√°ria
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vICMSST")]
         public double @ICMS_vICMSST { get; set; }
         #endregion
 
-        #region Vari·veis do ICMS Interestadual
+        #region Vari√°veis do ICMS Interestadual
         /// <summary>
-        /// Valor da Base de C·lculo do ICMS na UF de destino.
+        /// Valor da Base de C√°lculo do ICMS na UF de destino.
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vBCUFDest")]
         public double @ICMS_Inter_vBCUFDest { get; set; }
 
         /// <summary> 
-        /// Percentual adicional inserido na alÌquota interna da UF de destino, relativo ao Fundo de Combate ‡ Pobreza (FCP) naquela UF.
+        /// Percentual adicional inserido na al√≠quota interna da UF de destino, relativo ao Fundo de Combate √† Pobreza (FCP) naquela UF.
         /// 
-        /// <para>Nota: Percentual m·ximo de 2%, conforme a legislaÁ„o.</para> 
+        /// <para>Nota: Percentual m√°ximo de 2%, conforme a legisla√ß√£o.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_pFCPUFDest")]
         public double @ICMS_Inter_pFCPUFDest { get; set; }
 
         /// <summary> 
-        /// AlÌquota adotada nas operaÁıes internas na UF de destino para o produto / mercadoria.
+        /// Al√≠quota adotada nas opera√ß√µes internas na UF de destino para o produto / mercadoria.
         /// 
-        /// <para>A alÌquota do Fundo de Combate a Pobreza, se existente para o produto / mercadoria, deve ser informada no campo prÛprio (pFCPUFDest) n„o devendo ser somada ‡ essa alÌquota interna.</para> 
+        /// <para>A al√≠quota do Fundo de Combate a Pobreza, se existente para o produto / mercadoria, deve ser informada no campo pr√≥prio (pFCPUFDest) n√£o devendo ser somada √† essa al√≠quota interna.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_pICMSUFDest")]
         public double @ICMS_Inter_pICMSUFDest { get; set; }
 
         /// <summary> 
-        /// AlÌquota interestadual de acordo com as UF envolvidas 
+        /// Al√≠quota interestadual de acordo com as UF envolvidas 
         /// 
-        /// <para>4% alÌquota interestadual para produtos importados</para> 
-        /// <para>7% para os Estados de origem do Sul e Sudeste (exceto ES), destinado para os Estados do Norte, Nordeste, Centro-Oeste e EspÌrito Santo</para> 
+        /// <para>4% al√≠quota interestadual para produtos importados</para> 
+        /// <para>7% para os Estados de origem do Sul e Sudeste (exceto ES), destinado para os Estados do Norte, Nordeste, Centro-Oeste e Esp√≠rito Santo</para> 
         /// <para>12% para os demais casos</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_pICMSInter")]
         public double @ICMS_Inter_pICMSInter { get; set; }
 
         /// <summary> 
-        /// Percentual provisÛrio de partilha do ICMS Interestadual
+        /// Percentual provis√≥rio de partilha do ICMS Interestadual
         /// 
         /// <para>40% em 2016;</para> 
         /// <para>60% em 2017;</para> 
@@ -248,25 +261,25 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ICMS_Inter_pICMSInterPart { get; set; } = 100;
 
         /// <summary> 
-        /// Valor do ICMS relativo ao Fundo de Combate ‡ Pobreza (FCP)
+        /// Valor do ICMS relativo ao Fundo de Combate √† Pobreza (FCP)
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vFCP")]
         public double @ICMS_Inter_vFCP { get; set; }
 
         /// <summary> 
-        /// Valor do FCP retido por substituiÁ„o tribut·ria
+        /// Valor do FCP retido por substitui√ß√£o tribut√°ria
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vFCPST")]
         public double @ICMS_Inter_vFCPST { get; set; }
 
         /// <summary> 
-        /// Valor do ICMS relativo ao Fundo de Combate ‡ Pobreza (FCP) retido por substituiÁ„o tribut·ria
+        /// Valor do ICMS relativo ao Fundo de Combate √† Pobreza (FCP) retido por substitui√ß√£o tribut√°ria
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vFCPSTRet")]
         public double @ICMS_Inter_vFCPSTRet { get; set; }
 
         /// <summary> 
-        /// Valor do ICMS relativo ao Fundo de Combate ‡ Pobreza (FCP) da UF de destino.
+        /// Valor do ICMS relativo ao Fundo de Combate √† Pobreza (FCP) da UF de destino.
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vFCPUFDest")]
         public double @ICMS_Inter_vFCPUFDest { get; set; }
@@ -278,10 +291,10 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ICMS_Inter_vICMSUFDest { get; set; }
 
         /// <summary> 
-        /// DIFAL Com c·lculo por dentro
+        /// DIFAL Com c√°lculo por dentro
         /// 
-        /// <para>Sim/N„o</para> 
-        /// <para>Estados que exigem o c·lculo diferenciado s„o: RO, PA, TO, PE, AL, SE, BA, MG, PR, SC e RS.</para> 
+        /// <para>Sim/N√£o</para> 
+        /// <para>Estados que exigem o c√°lculo diferenciado s√£o: RO, PA, TO, PE, AL, SE, BA, MG, PR, SC e RS.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_DifalPorDentro")]
         public string @ICMS_Inter_DifalPorDentro { get; set; }
@@ -289,13 +302,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary> 
         /// Valor do ICMS Interestadual para a UF do emitente.
         /// 
-        /// <para>Nota: A partir de 2019, este valor ser· zero.</para> 
+        /// <para>Nota: A partir de 2019, este valor ser√° zero.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Inter_vICMSUFRemet")]
         public double @ICMS_Inter_vICMSUFRemet { get; set; } = 0;
         #endregion
 
-        #region IMCS com TributaÁ„o Monof·sica
+        #region IMCS com Tributa√ß√£o Monof√°sica
         /// <summary>
         /// Quantidade tributada
         /// </summary>
@@ -303,43 +316,43 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ICMS_Mono_qBCMono { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem do imposto
+        /// Al√≠quota ad rem do imposto
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMS")]
         public double @ICMS_Mono_adRemICMS { get; set; } = 0;
 
         /// <summary>
-        /// Valor do ICMS prÛprio/devido
+        /// Valor do ICMS pr√≥prio/devido
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMono")]
         public double @ICMS_Mono_vICMSMono { get; set; } = 0;
 
         /// <summary>
-        /// Quantidade tributada sujeita a retenÁ„o
+        /// Quantidade tributada sujeita a reten√ß√£o
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_qBCMonoReten")]
         public double @ICMS_Mono_qBCMonoReten { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem do imposto com retenÁ„o
+        /// Al√≠quota ad rem do imposto com reten√ß√£o
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMSReten")]
         public double @ICMS_Mono_adRemICMSReten { get; set; } = 0;
 
         /// <summary>
-        /// Valor do ICMS com retenÁ„o
+        /// Valor do ICMS com reten√ß√£o
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoReten")]
         public double @ICMS_Mono_vICMSMonoReten { get; set; } = 0;
 
         /// <summary>
-        /// Percentual de reduÁ„o do valor da alÌquota ad rem do ICMS
+        /// Percentual de redu√ß√£o do valor da al√≠quota ad rem do ICMS
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_pRedAdRem")]
         public double @ICMS_Mono_pRedAdRem { get; set; } = 0;
 
         /// <summary> 
-        /// Motivo da reduÁ„o do adrem
+        /// Motivo da redu√ß√£o do adrem
         /// 
         /// <para>1 - Transporte coletivo de passageiros;</para> 
         /// <para>9 - Outros;</para> 
@@ -348,7 +361,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public string @ICMS_Mono_motRedAdRem { get; set; }
 
         /// <summary>
-        /// Valor do ICMS da operaÁ„o
+        /// Valor do ICMS da opera√ß√£o
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_vICMSMonoOp")]
         public double @ICMS_Mono_vICMSMonoOp { get; set; } = 0;
@@ -372,7 +385,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ICMS_Mono_qBCMonoDif { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem do imposto diferido
+        /// Al√≠quota ad rem do imposto diferido
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMSDif")]
         public double @ICMS_Mono_adRemICMSDif { get; set; } = 0;
@@ -384,7 +397,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ICMS_Mono_qBCMonoRet { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem do imposto retido anteriormente
+        /// Al√≠quota ad rem do imposto retido anteriormente
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_Mono_adRemICMSRet")]
         public double @ICMS_Mono_adRemICMSRet { get; set; } = 0;
@@ -396,40 +409,40 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ICMS_Mono_vICMSMonoRet { get; set; } = 0;
         #endregion
 
-        #region Vari·veis do Simples Nacional
+        #region Vari√°veis do Simples Nacional
         /// <summary> 
-        /// CÛdigo de SituaÁ„o da OperaÁ„o ñ Simples Nacional
+        /// C√≥digo de Situa√ß√£o da Opera√ß√£o ‚Äì Simples Nacional
         /// 
-        /// <para>101 - Tributada pelo Simples Nacional com permiss„o de crÈdito;</para> 
-        /// <para>102 - Tributada pelo Simples Nacional sem permiss„o de crÈdito;</para> 
-        /// <para>103 - IsenÁ„o do ICMS no Simples Nacional para faixa de receita bruta;</para> 
-        /// <para>201 - Tributada pelo Simples Nacional com permiss„o de crÈdito e com cobranÁa do ICMS por substituiÁ„o tribut·ria;</para> 
-        /// <para>202 - Tributada pelo Simples Nacional sem permiss„o de crÈdito e com cobranÁa do ICMS por substituiÁ„o tribut·ria;</para> 
-        /// <para>203 - IsenÁ„o do ICMS no Simples Nacional para faixa de receita bruta e com cobranÁa do ICMS por substituiÁ„o tribut·ria;</para> 
+        /// <para>101 - Tributada pelo Simples Nacional com permiss√£o de cr√©dito;</para> 
+        /// <para>102 - Tributada pelo Simples Nacional sem permiss√£o de cr√©dito;</para> 
+        /// <para>103 - Isen√ß√£o do ICMS no Simples Nacional para faixa de receita bruta;</para> 
+        /// <para>201 - Tributada pelo Simples Nacional com permiss√£o de cr√©dito e com cobran√ßa do ICMS por substitui√ß√£o tribut√°ria;</para> 
+        /// <para>202 - Tributada pelo Simples Nacional sem permiss√£o de cr√©dito e com cobran√ßa do ICMS por substitui√ß√£o tribut√°ria;</para> 
+        /// <para>203 - Isen√ß√£o do ICMS no Simples Nacional para faixa de receita bruta e com cobran√ßa do ICMS por substitui√ß√£o tribut√°ria;</para> 
         /// <para>300 - Imune;</para> 
-        /// <para>400 - N„o tributada pelo Simples Nacional;</para> 
-        /// <para>500 - ICMS cobrado anteriormente por substituiÁ„o tribut·ria (substituÌdo) ou por antecipaÁ„o;</para> 
+        /// <para>400 - N√£o tributada pelo Simples Nacional;</para> 
+        /// <para>500 - ICMS cobrado anteriormente por substitui√ß√£o tribut√°ria (substitu√≠do) ou por antecipa√ß√£o;</para> 
         /// <para>900 - Outros.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@SN_CSOSN")]
         public string @SN_CSOSN { get; set; } = "";
 
         /// <summary>
-        /// AlÌquota aplic·vel de c·lculo do crÈdito (Simples Nacional)
+        /// Al√≠quota aplic√°vel de c√°lculo do cr√©dito (Simples Nacional)
         /// </summary>
         [JsonProperty(PropertyName = "@SN_pCredSN")]
         public double @SN_pCredSN { get; set; }
 
         /// <summary>
-        /// Valor crÈdito do ICMS que pode ser aproveitado nos termos do art. 23 da LC 123 (Simples Nacional)
+        /// Valor cr√©dito do ICMS que pode ser aproveitado nos termos do art. 23 da LC 123 (Simples Nacional)
         /// </summary>
         [JsonProperty(PropertyName = "@SN_vCredICMSSN")]
         public double @SN_vCredICMSSN { get; set; }
         #endregion
 
-        #region Vari·veis do IPI
+        #region Vari√°veis do IPI
         /// <summary> 
-        /// CÛdigo de Enquadramento Legal do IPI (tabela a ser criada pela RFB)
+        /// C√≥digo de Enquadramento Legal do IPI (tabela a ser criada pela RFB)
         /// 
         /// <para>Preenchimento conforme Atos Normativos editados pela Receita Federal</para> 
         /// </summary>
@@ -437,13 +450,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public string @IPI_cEnq { get; set; } = "";
 
         /// <summary>
-        /// CNPJ do produtor da mercadoria, quando diferente do emitente. Somente para os casos de exportaÁ„o direta ou indireta.
+        /// CNPJ do produtor da mercadoria, quando diferente do emitente. Somente para os casos de exporta√ß√£o direta ou indireta.
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_CNPJProd")]
         public string @IPI_CNPJProd { get; set; } = "";
 
         /// <summary> 
-        /// CÛdigo do selo de controle IPI
+        /// C√≥digo do selo de controle IPI
         /// 
         /// <para>Preenchimento conforme Atos Normativos editados pela Receita Federal</para> 
         /// </summary>
@@ -457,54 +470,54 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public string @IPI_qSelo { get; set; } = "";
 
         /// <summary> 
-        /// CÛdigo da situaÁ„o tribut·ria do IPI
+        /// C√≥digo da situa√ß√£o tribut√°ria do IPI
         /// 
-        /// <para>00 - Entrada com recuperaÁ„o de crÈdito;</para> 
-        /// <para>01 - Entrada tributada com alÌquota zero;</para> 
+        /// <para>00 - Entrada com recupera√ß√£o de cr√©dito;</para> 
+        /// <para>01 - Entrada tributada com al√≠quota zero;</para> 
         /// <para>02 - Entrada isenta;</para> 
-        /// <para>03 - Entrada n„o-tributada;</para> 
+        /// <para>03 - Entrada n√£o-tributada;</para> 
         /// <para>04 - Entrada imune;</para> 
-        /// <para>05 - Entrada com suspens„o;</para> 
+        /// <para>05 - Entrada com suspens√£o;</para> 
         /// <para>49 - Outras entradas;</para> 
-        /// <para>50 - SaÌda tributada;</para> 
-        /// <para>51 - SaÌda tributada com alÌquota zero;</para> 
-        /// <para>52 - SaÌda isenta;</para> 
-        /// <para>53 - SaÌda n„o-tributada;</para> 
-        /// <para>54 - SaÌda imune;</para> 
-        /// <para>55 - SaÌda com suspens„o;</para> 
-        /// <para>99 - Outras saÌdas.</para> 
+        /// <para>50 - Sa√≠da tributada;</para> 
+        /// <para>51 - Sa√≠da tributada com al√≠quota zero;</para> 
+        /// <para>52 - Sa√≠da isenta;</para> 
+        /// <para>53 - Sa√≠da n√£o-tributada;</para> 
+        /// <para>54 - Sa√≠da imune;</para> 
+        /// <para>55 - Sa√≠da com suspens√£o;</para> 
+        /// <para>99 - Outras sa√≠das.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_CST")]
         public string @IPI_CST { get; set; } = "";
 
         /// <summary> 
-        /// Valor da Base de C·lculo do IPI
+        /// Valor da Base de C√°lculo do IPI
         /// 
-        /// <para>C·lculo do IPI por alÌquota.</para> 
+        /// <para>C√°lculo do IPI por al√≠quota.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_vBC")]
         public double @IPI_vBC { get; set; }
 
         /// <summary> 
-        /// AlÌquota do IPI
+        /// Al√≠quota do IPI
         /// 
-        /// <para>C·lculo do IPI por alÌquota.</para> 
+        /// <para>C√°lculo do IPI por al√≠quota.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_pIPI")]
         public double @IPI_pIPI { get; set; }
 
         /// <summary> 
-        /// Quantidade total na unidade padr„o para tributaÁ„o
+        /// Quantidade total na unidade padr√£o para tributa√ß√£o
         /// 
-        /// <para>C·lculo do IPI por unidade.</para> 
+        /// <para>C√°lculo do IPI por unidade.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_qUnid")]
         public double @IPI_qUnid { get; set; }
 
         /// <summary> 
-        /// Valor por Unidade Tribut·vel
+        /// Valor por Unidade Tribut√°vel
         /// 
-        /// <para>C·lculo do IPI por unidade.</para> 
+        /// <para>C√°lculo do IPI por unidade.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@IPI_vUnid")]
         public double @IPI_vUnid { get; set; }
@@ -522,21 +535,21 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IPI_vIPIDevol { get; set; }
         #endregion
 
-        #region Vari·veis do II
+        #region Vari√°veis do II
         /// <summary> 
-        /// Valor BC do Imposto de ImportaÁ„o
+        /// Valor BC do Imposto de Importa√ß√£o
         /// </summary>
         [JsonProperty(PropertyName = "@II_vBC")]
         public double @II_vBC { get; set; }
 
         /// <summary> 
-        /// Valor Imposto sobre OperaÁıes Financeiras
+        /// Valor Imposto sobre Opera√ß√µes Financeiras
         /// </summary>
         [JsonProperty(PropertyName = "@II_vIOF")]
         public double @II_vIOF { get; set; }
 
         /// <summary> 
-        /// Aliquota do Imposto de ImportaÁ„o
+        /// Aliquota do Imposto de Importa√ß√£o
         /// </summary>
         [JsonProperty(PropertyName = "@II_pII")]
         public double @II_pII { get; set; }
@@ -548,52 +561,52 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @II_vDespAdu { get; set; }
 
         /// <summary> 
-        /// Valor Imposto de ImportaÁ„o
+        /// Valor Imposto de Importa√ß√£o
         /// </summary>
         [JsonProperty(PropertyName = "@II_vII")]
         public double @II_vII { get; set; }
         #endregion
 
-        #region Vari·veis do PIS
+        #region Vari√°veis do PIS
         /// <summary> 
-        /// CÛdigo de SituaÁ„o Tribut·ria do PIS
+        /// C√≥digo de Situa√ß√£o Tribut√°ria do PIS
         /// 
-        /// <para>01 - OperaÁ„o Tribut·vel (base de c·lculo = valor da operaÁ„o alÌquota normal (cumulativo/n„o cumulativo));</para> 
-        /// <para>02 - OperaÁ„o Tribut·vel (base de c·lculo = valor da operaÁ„o (alÌquota diferenciada));</para> 
-        /// <para>03 - OperaÁ„o Tribut·vel (base de c·lculo = quantidade vendida x alÌquota por unidade de produto);</para> 
-        /// <para>04 - OperaÁ„o Tribut·vel (tributaÁ„o monof·sica (alÌquota zero));</para> 
-        /// <para>05 - OperaÁ„o Tribut·vel (SubstituiÁ„o Tribut·ria);</para> 
-        /// <para>06 - OperaÁ„o Tribut·vel (alÌquota zero);</para> 
-        /// <para>07 - OperaÁ„o Isenta da ContribuiÁ„o;</para> 
-        /// <para>08 - OperaÁ„o Sem IncidÍncia da ContribuiÁ„o;</para> 
-        /// <para>09 - OperaÁ„o com Suspens„o da ContribuiÁ„o;</para> 
-        /// <para>49 - Outras OperaÁıes de SaÌda;</para> 
-        /// <para>50 - OperaÁ„o com Direito a CrÈdito - Vinculada Exclusivamente a Receita Tributada no Mercado Interno;</para> 
-        /// <para>51 - OperaÁ„o com Direito a CrÈdito - Vinculada Exclusivamente a Receita N„o Tributada no Mercado Interno;</para> 
-        /// <para>52 - OperaÁ„o com Direito a CrÈdito ñ Vinculada Exclusivamente a Receita de ExportaÁ„o;</para> 
-        /// <para>53 - OperaÁ„o com Direito a CrÈdito - Vinculada a Receitas Tributadas e N„o-Tributadas no Mercado Interno;</para> 
-        /// <para>54 - OperaÁ„o com Direito a CrÈdito - Vinculada a Receitas Tributadas no Mercado Interno e de ExportaÁ„o;</para> 
-        /// <para>55 - OperaÁ„o com Direito a CrÈdito - Vinculada a Receitas N„o-Tributadas no Mercado Interno e de ExportaÁ„o;</para> 
-        /// <para>56 - OperaÁ„o com Direito a CrÈdito - Vinculada a Receitas Tributadas e N„o-Tributadas no Mercado Interno, e de ExportaÁ„o;</para> 
-        /// <para>60 - CrÈdito Presumido - OperaÁ„o de AquisiÁ„o Vinculada Exclusivamente a Receita Tributada no Mercado Interno;</para> 
-        /// <para>61 - CrÈdito Presumido - OperaÁ„o de AquisiÁ„o Vinculada Exclusivamente a Receita N„o-Tributada no Mercado Interno;</para> 
-        /// <para>62 - CrÈdito Presumido - OperaÁ„o de AquisiÁ„o Vinculada Exclusivamente a Receita de ExportaÁ„o.</para> 
+        /// <para>01 - Opera√ß√£o Tribut√°vel (base de c√°lculo = valor da opera√ß√£o al√≠quota normal (cumulativo/n√£o cumulativo));</para> 
+        /// <para>02 - Opera√ß√£o Tribut√°vel (base de c√°lculo = valor da opera√ß√£o (al√≠quota diferenciada));</para> 
+        /// <para>03 - Opera√ß√£o Tribut√°vel (base de c√°lculo = quantidade vendida x al√≠quota por unidade de produto);</para> 
+        /// <para>04 - Opera√ß√£o Tribut√°vel (tributa√ß√£o monof√°sica (al√≠quota zero));</para> 
+        /// <para>05 - Opera√ß√£o Tribut√°vel (Substitui√ß√£o Tribut√°ria);</para> 
+        /// <para>06 - Opera√ß√£o Tribut√°vel (al√≠quota zero);</para> 
+        /// <para>07 - Opera√ß√£o Isenta da Contribui√ß√£o;</para> 
+        /// <para>08 - Opera√ß√£o Sem Incid√™ncia da Contribui√ß√£o;</para> 
+        /// <para>09 - Opera√ß√£o com Suspens√£o da Contribui√ß√£o;</para> 
+        /// <para>49 - Outras Opera√ß√µes de Sa√≠da;</para> 
+        /// <para>50 - Opera√ß√£o com Direito a Cr√©dito - Vinculada Exclusivamente a Receita Tributada no Mercado Interno;</para> 
+        /// <para>51 - Opera√ß√£o com Direito a Cr√©dito - Vinculada Exclusivamente a Receita N√£o Tributada no Mercado Interno;</para> 
+        /// <para>52 - Opera√ß√£o com Direito a Cr√©dito ‚Äì Vinculada Exclusivamente a Receita de Exporta√ß√£o;</para> 
+        /// <para>53 - Opera√ß√£o com Direito a Cr√©dito - Vinculada a Receitas Tributadas e N√£o-Tributadas no Mercado Interno;</para> 
+        /// <para>54 - Opera√ß√£o com Direito a Cr√©dito - Vinculada a Receitas Tributadas no Mercado Interno e de Exporta√ß√£o;</para> 
+        /// <para>55 - Opera√ß√£o com Direito a Cr√©dito - Vinculada a Receitas N√£o-Tributadas no Mercado Interno e de Exporta√ß√£o;</para> 
+        /// <para>56 - Opera√ß√£o com Direito a Cr√©dito - Vinculada a Receitas Tributadas e N√£o-Tributadas no Mercado Interno, e de Exporta√ß√£o;</para> 
+        /// <para>60 - Cr√©dito Presumido - Opera√ß√£o de Aquisi√ß√£o Vinculada Exclusivamente a Receita Tributada no Mercado Interno;</para> 
+        /// <para>61 - Cr√©dito Presumido - Opera√ß√£o de Aquisi√ß√£o Vinculada Exclusivamente a Receita N√£o-Tributada no Mercado Interno;</para> 
+        /// <para>62 - Cr√©dito Presumido - Opera√ß√£o de Aquisi√ß√£o Vinculada Exclusivamente a Receita de Exporta√ß√£o.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_CST")]
         public string @PIS_CST { get; set; } = "";
 
         /// <summary> 
-        /// Valor da Base de C·lculo do PIS
+        /// Valor da Base de C√°lculo do PIS
         /// 
-        /// <para>C·lculo do PIS por Base de C·lculo e AlÌquota em percentual</para> 
+        /// <para>C√°lculo do PIS por Base de C√°lculo e Al√≠quota em percentual</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_vBC")]
         public double @PIS_vBC { get; set; }
 
         /// <summary> 
-        /// AlÌquota do PIS (em percentual)
+        /// Al√≠quota do PIS (em percentual)
         /// 
-        /// <para>C·lculo do PIS por Base de C·lculo e AlÌquota em percentual</para> 
+        /// <para>C√°lculo do PIS por Base de C√°lculo e Al√≠quota em percentual</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_pPIS")]
         public double @PIS_pPIS { get; set; }
@@ -601,15 +614,15 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary> 
         /// Quantidade Vendida
         /// 
-        /// <para>C·lculo do PIS por Quantidade Vendida e AlÌquota em reais</para> 
+        /// <para>C√°lculo do PIS por Quantidade Vendida e Al√≠quota em reais</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_qBCProd")]
         public double @PIS_qBCProd { get; set; }
 
         /// <summary> 
-        /// AlÌquota do PIS (em reais)
+        /// Al√≠quota do PIS (em reais)
         /// 
-        /// <para>C·lculo do PIS por Quantidade Vendida e AlÌquota em reais</para> 
+        /// <para>C√°lculo do PIS por Quantidade Vendida e Al√≠quota em reais</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@PIS_vAliqProd")]
         public double @PIS_vAliqProd { get; set; }
@@ -621,46 +634,46 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @PIS_vPIS { get; set; }
         #endregion
 
-        #region Vari·veis da COFINS
+        #region Vari√°veis da COFINS
         /// <summary> 
-        /// CÛdigo de SituaÁ„o Tribut·ria da COFINS
+        /// C√≥digo de Situa√ß√£o Tribut√°ria da COFINS
         /// 
-        /// <para>01 - OperaÁ„o Tribut·vel (base de c·lculo = valor da operaÁ„o alÌquota normal (cumulativo/n„o cumulativo));</para> 
-        /// <para>02 - OperaÁ„o Tribut·vel (base de c·lculo = valor da operaÁ„o (alÌquota diferenciada));</para> 
-        /// <para>03 - OperaÁ„o Tribut·vel (base de c·lculo = quantidade vendida x alÌquota por unidade de produto);</para> 
-        /// <para>04 - OperaÁ„o Tribut·vel (tributaÁ„o monof·sica (alÌquota zero));</para> 
-        /// <para>05 - OperaÁ„o Tribut·vel (SubstituiÁ„o Tribut·ria);</para> 
-        /// <para>06 - OperaÁ„o Tribut·vel (alÌquota zero);</para> 
-        /// <para>07 - OperaÁ„o Isenta da ContribuiÁ„o;</para> 
-        /// <para>08 - OperaÁ„o Sem IncidÍncia da ContribuiÁ„o;</para> 
-        /// <para>09 - OperaÁ„o com Suspens„o da ContribuiÁ„o;</para> 
-        /// <para>49 - Outras OperaÁıes de SaÌda;</para> 
-        /// <para>50 - OperaÁ„o com Direito a CrÈdito - Vinculada Exclusivamente a Receita Tributada no Mercado Interno;</para> 
-        /// <para>51 - OperaÁ„o com Direito a CrÈdito - Vinculada Exclusivamente a Receita N„o Tributada no Mercado Interno;</para> 
-        /// <para>52 - OperaÁ„o com Direito a CrÈdito ñ Vinculada Exclusivamente a Receita de ExportaÁ„o;</para> 
-        /// <para>53 - OperaÁ„o com Direito a CrÈdito - Vinculada a Receitas Tributadas e N„o-Tributadas no Mercado Interno;</para> 
-        /// <para>54 - OperaÁ„o com Direito a CrÈdito - Vinculada a Receitas Tributadas no Mercado Interno e de ExportaÁ„o;</para> 
-        /// <para>55 - OperaÁ„o com Direito a CrÈdito - Vinculada a Receitas N„o-Tributadas no Mercado Interno e de ExportaÁ„o;</para> 
-        /// <para>56 - OperaÁ„o com Direito a CrÈdito - Vinculada a Receitas Tributadas e N„o-Tributadas no Mercado Interno, e de ExportaÁ„o;</para> 
-        /// <para>60 - CrÈdito Presumido - OperaÁ„o de AquisiÁ„o Vinculada Exclusivamente a Receita Tributada no Mercado Interno;</para> 
-        /// <para>61 - CrÈdito Presumido - OperaÁ„o de AquisiÁ„o Vinculada Exclusivamente a Receita N„o-Tributada no Mercado Interno;</para> 
-        /// <para>62 - CrÈdito Presumido - OperaÁ„o de AquisiÁ„o Vinculada Exclusivamente a Receita de ExportaÁ„o.</para> 
+        /// <para>01 - Opera√ß√£o Tribut√°vel (base de c√°lculo = valor da opera√ß√£o al√≠quota normal (cumulativo/n√£o cumulativo));</para> 
+        /// <para>02 - Opera√ß√£o Tribut√°vel (base de c√°lculo = valor da opera√ß√£o (al√≠quota diferenciada));</para> 
+        /// <para>03 - Opera√ß√£o Tribut√°vel (base de c√°lculo = quantidade vendida x al√≠quota por unidade de produto);</para> 
+        /// <para>04 - Opera√ß√£o Tribut√°vel (tributa√ß√£o monof√°sica (al√≠quota zero));</para> 
+        /// <para>05 - Opera√ß√£o Tribut√°vel (Substitui√ß√£o Tribut√°ria);</para> 
+        /// <para>06 - Opera√ß√£o Tribut√°vel (al√≠quota zero);</para> 
+        /// <para>07 - Opera√ß√£o Isenta da Contribui√ß√£o;</para> 
+        /// <para>08 - Opera√ß√£o Sem Incid√™ncia da Contribui√ß√£o;</para> 
+        /// <para>09 - Opera√ß√£o com Suspens√£o da Contribui√ß√£o;</para> 
+        /// <para>49 - Outras Opera√ß√µes de Sa√≠da;</para> 
+        /// <para>50 - Opera√ß√£o com Direito a Cr√©dito - Vinculada Exclusivamente a Receita Tributada no Mercado Interno;</para> 
+        /// <para>51 - Opera√ß√£o com Direito a Cr√©dito - Vinculada Exclusivamente a Receita N√£o Tributada no Mercado Interno;</para> 
+        /// <para>52 - Opera√ß√£o com Direito a Cr√©dito ‚Äì Vinculada Exclusivamente a Receita de Exporta√ß√£o;</para> 
+        /// <para>53 - Opera√ß√£o com Direito a Cr√©dito - Vinculada a Receitas Tributadas e N√£o-Tributadas no Mercado Interno;</para> 
+        /// <para>54 - Opera√ß√£o com Direito a Cr√©dito - Vinculada a Receitas Tributadas no Mercado Interno e de Exporta√ß√£o;</para> 
+        /// <para>55 - Opera√ß√£o com Direito a Cr√©dito - Vinculada a Receitas N√£o-Tributadas no Mercado Interno e de Exporta√ß√£o;</para> 
+        /// <para>56 - Opera√ß√£o com Direito a Cr√©dito - Vinculada a Receitas Tributadas e N√£o-Tributadas no Mercado Interno, e de Exporta√ß√£o;</para> 
+        /// <para>60 - Cr√©dito Presumido - Opera√ß√£o de Aquisi√ß√£o Vinculada Exclusivamente a Receita Tributada no Mercado Interno;</para> 
+        /// <para>61 - Cr√©dito Presumido - Opera√ß√£o de Aquisi√ß√£o Vinculada Exclusivamente a Receita N√£o-Tributada no Mercado Interno;</para> 
+        /// <para>62 - Cr√©dito Presumido - Opera√ß√£o de Aquisi√ß√£o Vinculada Exclusivamente a Receita de Exporta√ß√£o.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_CST")]
         public string @COFINS_CST { get; set; } = "";
 
         /// <summary> 
-        /// Valor da Base de C·lculo da COFINS
+        /// Valor da Base de C√°lculo da COFINS
         /// 
-        /// <para>C·lculo da COFINS por Base de C·lculo e AlÌquota em percentual</para> 
+        /// <para>C√°lculo da COFINS por Base de C√°lculo e Al√≠quota em percentual</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_vBC")]
         public double @COFINS_vBC { get; set; }
 
         /// <summary> 
-        /// AlÌquota da COFINS (em percentual)
+        /// Al√≠quota da COFINS (em percentual)
         /// 
-        /// <para>C·lculo da COFINS por Base de C·lculo e AlÌquota em percentual</para> 
+        /// <para>C√°lculo da COFINS por Base de C√°lculo e Al√≠quota em percentual</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_pCOFINS")]
         public double @COFINS_pCOFINS { get; set; }
@@ -668,15 +681,15 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary> 
         /// Quantidade Vendida
         /// 
-        /// <para>C·lculo da COFINS por Quantidade Vendida e AlÌquota em reais</para> 
+        /// <para>C√°lculo da COFINS por Quantidade Vendida e Al√≠quota em reais</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_qBCProd")]
         public double @COFINS_qBCProd { get; set; }
 
         /// <summary> 
-        /// AlÌquota da COFINS (em reais)
+        /// Al√≠quota da COFINS (em reais)
         /// 
-        /// <para>C·lculo da COFINS por Quantidade Vendida e AlÌquota em reais</para> 
+        /// <para>C√°lculo da COFINS por Quantidade Vendida e Al√≠quota em reais</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@COFINS_vAliqProd")]
         public double @COFINS_vAliqProd { get; set; }
@@ -688,45 +701,45 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @COFINS_vCOFINS { get; set; }
         #endregion
 
-        #region Vari·veis do IS (Imposto Seletivo)
+        #region Vari√°veis do IS (Imposto Seletivo)
         /// <summary> 
-        /// CÛdigo de SituaÁ„o Tribut·ria do Imposto Seletivo - Tag [CSTIS(UB02)]
+        /// C√≥digo de Situa√ß√£o Tribut√°ria do Imposto Seletivo - Tag [CSTIS(UB02)]
         /// </summary>
         [JsonProperty(PropertyName = "@IS_CST")]
         public string @IS_CST { get; set; } = "";
 
         /// <summary> 
-        /// CÛdigo de ClassificaÁ„o Tribut·ria do Imposto Seletivo - Tag [cClassTribIS(UB03)]
+        /// C√≥digo de Classifica√ß√£o Tribut√°ria do Imposto Seletivo - Tag [cClassTribIS(UB03)]
         /// </summary>
         [JsonProperty(PropertyName = "@IS_cClassTribIS")]
         public string @IS_cClassTribIS { get; set; } = "";
 
         /// <summary> 
-        /// Valor da Base de C·lculo do Imposto Seletivo - Tag [vBCIS(UB05)]
+        /// Valor da Base de C√°lculo do Imposto Seletivo - Tag [vBCIS(UB05)]
         /// </summary>
         [JsonProperty(PropertyName = "@IS_vBC")]
         public double @IS_vBC { get; set; } = 0;
 
         /// <summary> 
-        /// AlÌquota do Imposto Seletivo (percentual) - Tag [pIS(UB06)]
+        /// Al√≠quota do Imposto Seletivo (percentual) - Tag [pIS(UB06)]
         /// </summary>
         [JsonProperty(PropertyName = "@IS_pIS")]
         public double @IS_pIS { get; set; } = 0;
 
         /// <summary> 
-        /// AlÌquota especÌfica por unidade de medida apropriada (unidade) - Tag [pISEspec(UB07)]
+        /// Al√≠quota espec√≠fica por unidade de medida apropriada (unidade) - Tag [pISEspec(UB07)]
         /// </summary>
         [JsonProperty(PropertyName = "@IS_pISEspec")]
         public double @IS_pISEspec { get; set; } = 0;
 
         /// <summary> 
-        /// Unidade de Medida Tribut·vel - Tag [uTrib(UB09)]
+        /// Unidade de Medida Tribut√°vel - Tag [uTrib(UB09)]
         /// </summary>
         [JsonProperty(PropertyName = "@IS_uTrib")]
         public string @IS_uTrib { get; set; } = "";
 
         /// <summary> 
-        /// Quantidade Tribut·vel - Tag [qTrib(UB10)]
+        /// Quantidade Tribut√°vel - Tag [qTrib(UB10)]
         /// </summary>
         [JsonProperty(PropertyName = "@IS_qTrib")]
         public double @IS_qTrib { get; set; } = 0;
@@ -739,27 +752,37 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 
         #endregion
 
-        #region Vari·veis do IBS (Imposto de Bens e ServiÁos) e CBS (ContribuiÁıes de Bens e ServiÁos)
+        #region Vari√°veis do IBS (Imposto de Bens e Servi√ßos) e CBS (Contribui√ß√µes de Bens e Servi√ßos)
+        
+        #region gIBSCBS
         /// <summary> 
-        /// CÛdigo de SituaÁ„o Tribut·ria do IBS e CBS - Tag [CST(UB13)]
+        /// C√≥digo de Situa√ß√£o Tribut√°ria do IBS e CBS - Tag [CST(UB13)]
         /// </summary> 
         [JsonProperty(PropertyName = "@IBSCBS_CST")]
         public string @IBSCBS_CST { get; set; } = "";
 
         /// <summary>
-        /// CÛdigo de ClassificaÁ„o Tribut·ria do IBS e CBS - Tag [cClassTrib(UB14)]
+        /// C√≥digo de Classifica√ß√£o Tribut√°ria do IBS e CBS - Tag [cClassTrib(UB14)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_cClassTrib")]
         public string @IBSCBS_cClassTrib { get; set; } = "";
 
+        /// <summary> 
+        /// Indica a natureza da opera√ß√£o de doa√ß√£o, orientando a apura√ß√£o e a gera√ß√£o de d√©bitos ou estornos conforme o cen√°rio - Tag [indDoacao(UB14a)]
+        /// <para></para>
+        /// Tag opcional. Informar "1" para sim
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_indDoacao")]
+        public string @IBSCBS_indDoacao { get; set; } = "0";
+
         /// <summary>
-        /// Base de c·lculo do IBS e CBS - Tag [vBC(UB16)]
+        /// Base de c√°lculo do IBS e CBS - Tag [vBC(UB16)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_vBC")]
         public double @IBSCBS_gIBSCBS_vBC { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota do IBS de competÍncia das UF - Tag [pIBSUF(UB18)]
+        /// Al√≠quota do IBS de compet√™ncia das UF - Tag [pIBSUF(UB18)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_pIBSUF")]
         public double @IBSCBS_gIBSCBS_gIBSUF_pIBSUF { get; set; } = 0;
@@ -783,25 +806,25 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gIBSCBS_gIBSUF_gDevTrib_vDevTrib { get; set; } = 0;
 
         /// <summary>
-        /// Percentual da reduÁ„o de alÌquota do cClassTrib - Tag [pRedAliq(UB27)]
+        /// Percentual da redu√ß√£o de al√≠quota do cClassTrib - Tag [pRedAliq(UB27)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_gRed_pRedAliq")]
         public double @IBSCBS_gIBSCBS_gIBSUF_gRed_pRedAliq { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota Efetiva do IBS de competÍncia das UF que ser· aplicada a Base de C·lculo - Tag [pAliqEfet(UB28)]
+        /// Al√≠quota Efetiva do IBS de compet√™ncia das UF que ser√° aplicada a Base de C√°lculo - Tag [pAliqEfet(UB28)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_gRed_pAliqEfet")]
         public double @IBSCBS_gIBSCBS_gIBSUF_gRed_pAliqEfet { get; set; } = 0;
 
         /// <summary>
-        /// Valor do IBS de competÍncia da UF - Tag [vIBSUF(UB35)]
+        /// Valor do IBS de compet√™ncia da UF - Tag [vIBSUF(UB35)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSUF_vIBSUF")]
         public double @IBSCBS_gIBSCBS_gIBSUF_vIBSUF { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota do IBS de competÍncia do MunicÌpio - Tag [pIBSMun(UB37)]
+        /// Al√≠quota do IBS de compet√™ncia do Munic√≠pio - Tag [pIBSMun(UB37)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_pIBSMun")]
         public double @IBSCBS_gIBSCBS_gIBSMun_pIBSMun { get; set; } = 0;
@@ -825,33 +848,33 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gIBSCBS_gIBSMun_gDevTrib_vDevTrib { get; set; } = 0;
 
         /// <summary>
-        /// Percentual da reduÁ„o de alÌquota do cClassTrib - Tag [pRedAliq(UB46)]
+        /// Percentual da redu√ß√£o de al√≠quota do cClassTrib - Tag [pRedAliq(UB46)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_gRed_pRedAliq")]
         public double @IBSCBS_gIBSCBS_gIBSMun_gRed_pRedAliq { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota Efetiva do IBS de competÍncia do MunicÌpio que ser· aplicada a Base de C·lculo - Tag [pAliqEfet(UB47)]
+        /// Al√≠quota Efetiva do IBS de compet√™ncia do Munic√≠pio que ser√° aplicada a Base de C√°lculo - Tag [pAliqEfet(UB47)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_gRed_pAliqEfet")]
         public double @IBSCBS_gIBSCBS_gIBSMun_gRed_pAliqEfet { get; set; } = 0;
 
         /// <summary>
-        /// Valor do IBS de competÍncia do MunicÌpio - Tag [vIBSMun(UB54)]
+        /// Valor do IBS de compet√™ncia do Munic√≠pio - Tag [vIBSMun(UB54)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSMun_vIBSMun")]
         public double @IBSCBS_gIBSCBS_gIBSMun_vIBSMun { get; set; } = 0;
 
         /// <summary>
         /// Valor do IBS - Tag [vIBS(UB54a)]
-        /// Valor do IBS (soma de vIBSUF e vIBSMun). Quando houver crÈdito presumido com indicador ìIndDeduzCredPres=1î, o vCredPres deve ser abatido desse valor.
-        /// (vIBS = vIBSUF + vIBSMun ñ vCredPres (se indDeduzCredPres=1))
+        /// Valor do IBS (soma de vIBSUF e vIBSMun). Quando houver cr√©dito presumido com indicador ‚ÄúIndDeduzCredPres=1‚Äù, o vCredPres deve ser abatido desse valor.
+        /// (vIBS = vIBSUF + vIBSMun ‚Äì vCredPres (se indDeduzCredPres=1))
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_vIBS")]
         public double @IBSCBS_gIBSCBS_vIBS { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota da CBS - Tag [pCBS(UB56)]
+        /// Al√≠quota da CBS - Tag [pCBS(UB56)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_pCBS")]
         public double @IBSCBS_gIBSCBS_gCBS_pCBS { get; set; } = 0;
@@ -875,13 +898,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gIBSCBS_gCBS_gDevTrib_vDevTrib { get; set; } = 0;
 
         /// <summary>
-        /// Percentual da reduÁ„o de alÌquota do cClassTrib - Tag [pRedAliq(UB65)]
+        /// Percentual da redu√ß√£o de al√≠quota do cClassTrib - Tag [pRedAliq(UB65)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_gRed_pRedAliq")]
         public double @IBSCBS_gIBSCBS_gCBS_gRed_pRedAliq { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota Efetiva da CBS que ser· aplicada a Base de C·lculo - Tag [pAliqEfet(UB66)]
+        /// Al√≠quota Efetiva da CBS que ser√° aplicada a Base de C√°lculo - Tag [pAliqEfet(UB66)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBS_gRed_pAliqEfet")]
         public double @IBSCBS_gIBSCBS_gCBS_gRed_pAliqEfet { get; set; } = 0;
@@ -893,19 +916,19 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gIBSCBS_gCBS_vCBS { get; set; } = 0;
 
         /// <summary>
-        /// CÛdigo de SituaÁ„o Tribut·ria do IBS e CBS - Tag [CSTReg(UB69)]
+        /// C√≥digo de Situa√ß√£o Tribut√°ria do IBS e CBS - Tag [CSTReg(UB69)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_CSTReg")]
         public string @IBSCBS_gIBSCBS_gTribRegular_CSTReg { get; set; } = "";
 
         /// <summary>
-        /// CÛdigo de ClassificaÁ„o Tribut·ria do IBS e CBS - Tag [cClassTribReg(UB70)]
+        /// C√≥digo de Classifica√ß√£o Tribut√°ria do IBS e CBS - Tag [cClassTribReg(UB70)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_cClassTribReg")]
         public string @IBSCBS_gIBSCBS_gTribRegular_cClassTribReg { get; set; } = "";
 
         /// <summary>
-        /// Valor da alÌquota do IBS da UF - Tag [pAliqEfetRegIBSUF(UB71)]
+        /// Valor da al√≠quota do IBS da UF - Tag [pAliqEfetRegIBSUF(UB71)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegIBSUF")]
         public double @IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegIBSUF { get; set; } = 0;
@@ -917,19 +940,19 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gIBSCBS_gTribRegular_vTribRegIBSUF { get; set; } = 0;
 
         /// <summary>
-        /// Valor da alÌquota do IBS do MunicÌpio - Tag [pAliqEfetRegIBSMun(UB72a)]
+        /// Valor da al√≠quota do IBS do Munic√≠pio - Tag [pAliqEfetRegIBSMun(UB72a)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegIBSMun")]
         public double @IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegIBSMun { get; set; } = 0;
 
         /// <summary>
-        /// Valor do Tributo do IBS do MunicÌpio - Tag [vTribRegIBSMun(UB72b)]
+        /// Valor do Tributo do IBS do Munic√≠pio - Tag [vTribRegIBSMun(UB72b)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_vTribRegIBSMun")]
         public double @IBSCBS_gIBSCBS_gTribRegular_vTribRegIBSMun { get; set; } = 0;
 
         /// <summary>
-        /// Valor da alÌquota da CBS - Tag [pAliqEfetRegCBS(UB72c)]
+        /// Valor da al√≠quota da CBS - Tag [pAliqEfetRegCBS(UB72c)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegCBS")]
         public double @IBSCBS_gIBSCBS_gTribRegular_pAliqEfetRegCBS { get; set; } = 0;
@@ -940,80 +963,81 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribRegular_vTribRegCBS")]
         public double @IBSCBS_gIBSCBS_gTribRegular_vTribRegCBS { get; set; } = 0;
 
-        /// <summary>
-        /// CÛdigo de ClassificaÁ„o do CrÈdito Presumido - Tag [cCredPres(UB74)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_cCredPres")]
-        public string @IBSCBS_gIBSCBS_gIBSCredPres_cCredPres { get; set; } = "";
+        ///// <summary>
+        ///// C√≥digo de Classifica√ß√£o do Cr√©dito Presumido - Tag [cCredPres(UB74)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_cCredPres")]
+        //public string @IBSCBS_gIBSCBS_gIBSCredPres_cCredPres { get; set; } = "";
+
+        ///// <summary>
+        ///// Percentual do Cr√©dito Presumido - Tag [pCredPres(UB75)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_pCredPres")]
+        //public double @IBSCBS_gIBSCBS_gIBSCredPres_pCredPres { get; set; } = 0;
+
+        ///// <summary>
+        ///// Valor do Cr√©dito Presumido - Tag [vCredPres(UB76)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_vCredPres")]
+        //public double @IBSCBS_gIBSCBS_gIBSCredPres_vCredPres { get; set; } = 0;
 
         /// <summary>
-        /// Percentual do CrÈdito Presumido - Tag [pCredPres(UB75)]
+        ///// Valor do Cr√©dito Presumido em condi√ß√£o suspensiva - Tag [vCredPresCondSus(UB77)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_vCredPresCondSus")]
+        //public double @IBSCBS_gIBSCBS_gIBSCredPres_vCredPresCondSus { get; set; } = 0;
+
+        ///// <summary>
+        ///// C√≥digo de Classifica√ß√£o do Cr√©dito Presumido - Tag [cCredPres(UB79)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_cCredPres")]
+        //public string @IBSCBS_gIBSCBS_gCBSCredPres_cCredPres { get; set; } = "";
+
+        ///// <summary>
+        ///// Percentual do Cr√©dito Presumido - Tag [pCredPres(UB80)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_pCredPres")]
+        //public double @IBSCBS_gIBSCBS_gCBSCredPres_pCredPres { get; set; } = 0;
+
+        ///// <summary>
+        ///// Valor do Cr√©dito Presumido - Tag [vCredPres(UB81)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_vCredPres")]
+        //public double @IBSCBS_gIBSCBS_gCBSCredPres_vCredPres { get; set; } = 0;
+
+        ///// <summary>
+        ///// Valor do Cr√©dito Presumido em condi√ß√£o suspensiva - Tag [vCredPresCondSus(UB82)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_vCredPresCondSus")]
+        //public double @IBSCBS_gIBSCBS_gCBSCredPres_vCredPresCondSus { get; set; } = 0;
+
+        #region UB82a - gTribCompraGov - Grupo de informa√ß√µes da composi√ß√£o do valor do IBS e da CBS em compras governamentais
+        /// <summary>
+        /// Al√≠quota do IBS de compet√™ncia do Estado - Tag [pAliqIBSUF(UB82b)]
         /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_pCredPres")]
-        public double @IBSCBS_gIBSCBS_gIBSCredPres_pCredPres { get; set; } = 0;
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_pAliqIBSUF")]
+        public double IBSCBS_gIBSCBS_gTribCompraGov_pAliqIBSUF { get; set; } = 0;
 
         /// <summary>
-        /// Valor do CrÈdito Presumido - Tag [vCredPres(UB76)]
+        /// Valor do Tributo do IBS da UF calculado - Tag [vTribIBSUF(UB82c)]
         /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_vCredPres")]
-        public double @IBSCBS_gIBSCBS_gIBSCredPres_vCredPres { get; set; } = 0;
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_vTribIBSUF")]
+        public double @IBSCBS_gIBSCBS_gTribCompraGov_vTribIBSUF { get; set; } = 0;
 
         /// <summary>
-        /// Valor do CrÈdito Presumido em condiÁ„o suspensiva - Tag [vCredPresCondSus(UB77)]
+        /// Al√≠quota do IBS de compet√™ncia do Munic√≠pio - Tag [pAliqIBSMun(UB82d)]
         /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gIBSCredPres_vCredPresCondSus")]
-        public double @IBSCBS_gIBSCBS_gIBSCredPres_vCredPresCondSus { get; set; } = 0;
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_pAliqIBSMun")]
+        public double IBSCBS_gIBSCBS_gTribCompraGov_pAliqIBSMun { get; set; } = 0;
 
         /// <summary>
-        /// CÛdigo de ClassificaÁ„o do CrÈdito Presumido - Tag [cCredPres(UB79)]
+        /// Valor do Tributo do IBS do Munic√≠pio calculado - Tag [vTribIBSMun(UB82e)]
         /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_cCredPres")]
-        public string @IBSCBS_gIBSCBS_gCBSCredPres_cCredPres { get; set; } = "";
+        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_vTribIBSMun")]
+        public double @IBSCBS_gIBSCBS_gTribCompraGov_vTribIBSMun { get; set; } = 0;
 
         /// <summary>
-        /// Percentual do CrÈdito Presumido - Tag [pCredPres(UB80)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_pCredPres")]
-        public double @IBSCBS_gIBSCBS_gCBSCredPres_pCredPres { get; set; } = 0;
-
-        /// <summary>
-        /// Valor do CrÈdito Presumido - Tag [vCredPres(UB81)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_vCredPres")]
-        public double @IBSCBS_gIBSCBS_gCBSCredPres_vCredPres { get; set; } = 0;
-
-        /// <summary>
-        /// Valor do CrÈdito Presumido em condiÁ„o suspensiva - Tag [vCredPresCondSus(UB82)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gCBSCredPres_vCredPresCondSus")]
-        public double @IBSCBS_gIBSCBS_gCBSCredPres_vCredPresCondSus { get; set; } = 0;
-
-        /// <summary>
-        /// AlÌquota do IBS de competÍncia do Estado - Tag [pIBSUF(UB82b)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_pIBSUF")]
-        public double @IBSCBS_gIBSCBS_gTribCompraGov_pIBSUF { get; set; } = 0;
-
-        /// <summary>
-        /// Valor do Tributo do IBS da UF calculado - Tag [vIBSUF(UB82c)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_vIBSUF")]
-        public double @IBSCBS_gIBSCBS_gTribCompraGov_vIBSUF { get; set; } = 0;
-
-        /// <summary>
-        /// AlÌquota do IBS de competÍncia do MunicÌpio - Tag [pIBSMun(UB82d)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_pIBSMun")]
-        public double @IBSCBS_gIBSCBS_gTribCompraGov_pIBSMun { get; set; } = 0;
-
-        /// <summary>
-        /// Valor do Tributo do IBS do MunicÌpio calculado - Tag [vIBSMun(UB82e)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_vIBSMun")]
-        public double @IBSCBS_gIBSCBS_gTribCompraGov_vIBSMun { get; set; } = 0;
-
-        /// <summary>
-        /// AlÌquota da CBS - Tag [pAliqCBS(UB82f)]
+        /// Al√≠quota da CBS - Tag [pAliqCBS(UB82f)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_pAliqCBS")]
         public double @IBSCBS_gIBSCBS_gTribCompraGov_pAliqCBS { get; set; } = 0;
@@ -1023,6 +1047,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBS_gTribCompraGov_vTribCBS")]
         public double @IBSCBS_gIBSCBS_gTribCompraGov_vTribCBS { get; set; } = 0;
+        #endregion
 
         /// <summary>
         /// Quantidade tributada na monofasia - Tag [qBCMono(UB85)]
@@ -1031,55 +1056,55 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gIBSCBSMono_gMonoPadrao_qBCMono { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem do IBS - Tag [adRemIBS(UB86)]
+        /// Al√≠quota ad rem do IBS - Tag [adRemIBS(UB86)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoPadrao_adRemIBS")]
         public double @IBSCBS_gIBSCBSMono_gMonoPadrao_adRemIBS { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem da CBS - Tag [adRemCBS(UB87)]
+        /// Al√≠quota ad rem da CBS - Tag [adRemCBS(UB87)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoPadrao_adRemCBS")]
         public double @IBSCBS_gIBSCBSMono_gMonoPadrao_adRemCBS { get; set; } = 0;
 
         /// <summary>
-        /// Valor do IBS monof·sico - Tag [vIBSMono(UB88)]
+        /// Valor do IBS monof√°sico - Tag [vIBSMono(UB88)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoPadrao_vIBSMono")]
         public double @IBSCBS_gIBSCBSMono_gMonoPadrao_vIBSMono { get; set; } = 0;
 
         /// <summary>
-        /// Valor da CBS monof·sica - Tag [vCBSMono(UB89)]
+        /// Valor da CBS monof√°sica - Tag [vCBSMono(UB89)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoPadrao_vCBSMono")]
         public double @IBSCBS_gIBSCBSMono_gMonoPadrao_vCBSMono { get; set; } = 0;
 
         /// <summary>
-        /// Quantidade tributada sujeita a retenÁ„o - Tag [qBCMonoReten(UB91)]
+        /// Quantidade tributada sujeita a reten√ß√£o - Tag [qBCMonoReten(UB91)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_qBCMonoReten")]
         public double @IBSCBS_gIBSCBSMono_gMonoReten_qBCMonoReten { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem do IBS sujeito a retenÁ„o - Tag [adRemIBSReten(UB92)]
+        /// Al√≠quota ad rem do IBS sujeito a reten√ß√£o - Tag [adRemIBSReten(UB92)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_adRemIBSReten")]
         public double @IBSCBS_gIBSCBSMono_gMonoReten_adRemIBSReten { get; set; } = 0;
 
         /// <summary>
-        /// Valor do IBS monof·sico sujeito a retenÁ„o - Tag [vIBSMonoReten(UB93)]
+        /// Valor do IBS monof√°sico sujeito a reten√ß√£o - Tag [vIBSMonoReten(UB93)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_vIBSMonoReten")]
         public double @IBSCBS_gIBSCBSMono_gMonoReten_vIBSMonoReten { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem da CBS sujeita a retenÁ„o - Tag [adRemCBSReten(UB93a)]
+        /// Al√≠quota ad rem da CBS sujeita a reten√ß√£o - Tag [adRemCBSReten(UB93a)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_adRemCBSReten")]
         public double @IBSCBS_gIBSCBSMono_gMonoReten_adRemCBSReten { get; set; } = 0;
 
         /// <summary>
-        /// Valor da CBS monof·sica sujeita a retenÁ„o - Tag [vCBSMonoReten(UB93b)]
+        /// Valor da CBS monof√°sica sujeita a reten√ß√£o - Tag [vCBSMonoReten(UB93b)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoReten_vCBSMonoReten")]
         public double @IBSCBS_gIBSCBSMono_gMonoReten_vCBSMonoReten { get; set; } = 0;
@@ -1091,7 +1116,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gIBSCBSMono_gMonoRet_qBCMonoRet { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem do IBS retido anteriormente - Tag [adRemIBSRet(UB96)]
+        /// Al√≠quota ad rem do IBS retido anteriormente - Tag [adRemIBSRet(UB96)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoRet_adRemIBSRet")]
         public double @IBSCBS_gIBSCBSMono_gMonoRet_adRemIBSRet { get; set; } = 0;
@@ -1103,7 +1128,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gIBSCBSMono_gMonoRet_vIBSMonoRet { get; set; } = 0;
 
         /// <summary>
-        /// AlÌquota ad rem da CBS retida anteriormente - Tag [adRemCBSRet(UB98)]
+        /// Al√≠quota ad rem da CBS retida anteriormente - Tag [adRemCBSRet(UB98)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoRet_adRemCBSRet")]
         public double @IBSCBS_gIBSCBSMono_gMonoRet_adRemCBSRet { get; set; } = 0;
@@ -1115,37 +1140,37 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @IBSCBS_gIBSCBSMono_gMonoRet_vCBSMonoRet { get; set; } = 0;
 
         /// <summary>
-        /// Percentual do diferimento do imposto monof·sico - Tag [pDifIBS(UB100)]
+        /// Percentual do diferimento do imposto monof√°sico - Tag [pDifIBS(UB100)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoDif_pDifIBS")]
         public double @IBSCBS_gIBSCBSMono_gMonoDif_pDifIBS { get; set; } = 0;
 
         /// <summary>
-        /// Valor do IBS monof·sico diferido - Tag [vIBSMonoDif(UB101)]
+        /// Valor do IBS monof√°sico diferido - Tag [vIBSMonoDif(UB101)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoDif_vIBSMonoDif")]
         public double @IBSCBS_gIBSCBSMono_gMonoDif_vIBSMonoDif { get; set; } = 0;
 
         /// <summary>
-        /// Percentual do diferimento do imposto monof·sico - Tag [pDifCBS(UB102)]
+        /// Percentual do diferimento do imposto monof√°sico - Tag [pDifCBS(UB102)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoDif_pDifCBS")]
         public double @IBSCBS_gIBSCBSMono_gMonoDif_pDifCBS { get; set; } = 0;
 
         /// <summary>
-        /// Valor da CBS monof·sica diferida - Tag [vCBSMonoDif(UB103)]
+        /// Valor da CBS monof√°sica diferida - Tag [vCBSMonoDif(UB103)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_gMonoDif_vCBSMonoDif")]
         public double @IBSCBS_gIBSCBSMono_gMonoDif_vCBSMonoDif { get; set; } = 0;
 
         /// <summary>
-        /// Total de IBS monof·sico do item - Tag [vTotIBSMonoItem(UB104)]
+        /// Total de IBS monof√°sico do item - Tag [vTotIBSMonoItem(UB104)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_vTotIBSMonoItem")]
         public double @IBSCBS_gIBSCBSMono_vTotIBSMonoItem { get; set; } = 0;
 
         /// <summary>
-        /// Total da CBS monof·sica do item - Tag [vTotCBSMonoItem(UB105)]
+        /// Total da CBS monof√°sica do item - Tag [vTotCBSMonoItem(UB105)]
         /// </summary>
         [JsonProperty(PropertyName = "@IBSCBS_gIBSCBSMono_vTotCBSMonoItem")]
         public double @IBSCBS_gIBSCBSMono_vTotCBSMonoItem { get; set; } = 0;
@@ -1162,52 +1187,177 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         [JsonProperty(PropertyName = "@IBSCBS_gTransfCred_vCBS")]
         public double @IBSCBS_gTransfCred_vCBS { get; set; } = 0;
 
-        /// <summary>
-        /// Tipo de classificaÁ„o de acordo com o art. 450, ß 1∫, da LC 214/25 para o c·lculo do crÈdito presumido na ZFM - Tag [tpCredPresIBSZFM(UB110)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_tpCredPresIBSZFM")]
-        public string @IBSCBS_tpCredPresIBSZFM { get; set; } = "";
+        ///// <summary>
+        ///// Tipo de classifica√ß√£o de acordo com o art. 450, ¬ß 1¬∫, da LC 214/25 para o c√°lculo do cr√©dito presumido na ZFM - Tag [tpCredPresIBSZFM(UB110)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_tpCredPresIBSZFM")]
+        //public string @IBSCBS_tpCredPresIBSZFM { get; set; } = "";
 
-        /// <summary>
-        /// Valor do crÈdito presumido calculado sobre o saldo devedor apurado - Tag [vCredPresIBSZFM(UB111)]
-        /// </summary>
-        [JsonProperty(PropertyName = "@IBSCBS_vCredPresIBSZFM")]
-        public double @IBSCBS_vCredPresIBSZFM { get; set; } = 0;
+        ///// <summary>
+        ///// Valor do cr√©dito presumido calculado sobre o saldo devedor apurado - Tag [vCredPresIBSZFM(UB111)]
+        ///// </summary>
+        //[JsonProperty(PropertyName = "@IBSCBS_vCredPresIBSZFM")]
+        //public double @IBSCBS_vCredPresIBSZFM { get; set; } = 0;
         #endregion
 
-        #region Vari·veis do ISSQN
+        #region UB112 - gAjusteCompet - Ajuste de Compet√™ncia
+        /// <summary>
+        /// Ano e m√™s refer√™ncia do per√≠odo de apura√ß√£o (AAAA-MM) - Tag [competApur(UB113)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gAjusteCompet_competApur")]
+        public string @IBSCBS_gAjusteCompet_competApur { get; set; } = "";
+
+        /// <summary>
+        /// Valor do IBS - Tag [vIBS(UB114)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gAjusteCompet_vIBS")]
+        public double @IBSCBS_gAjusteCompet_vIBS { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do CBS - Tag [vCBS(UB115)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gAjusteCompet_vCBS")]
+        public double @IBSCBS_gAjusteCompet_vCBS { get; set; } = 0;
+        #endregion
+
+        #region gEstornoCred - Estorno de Cr√©dito
+        /// <summary>
+        /// Valor do IBS a ser estornado - Tag [vIBSEstCred(UB117)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gEstornoCred_vIBSEstCred")]
+        public double @IBSCBS_gEstornoCred_vIBSEstCred { get; set; } = 0;
+
+        /// <summary>
+        /// Valor da CBS a ser estornado - Tag [vCBSEstCred(UB118)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gEstornoCred_vCBSEstCred")]
+        public double @IBSCBS_gEstornoCred_vCBSEstCred { get; set; } = 0;
+        #endregion
+
+        #region gCredPresOper - Cr√©dito Presumido da Opera√ß√£o
+        /// <summary>
+        /// Valor da Base de C√°lculo do Cr√©dito Presumido da Opera√ß√£o - Tag [vBCCredPres(UB121)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresOper_vBCCredPres")]
+        public double @IBSCBS_gCredPresOper_vBCCredPres { get; set; } = 0;
+
         /// <summary> 
-        /// Valor da Base de C·lculo do ISSQN
+        /// C√≥digo de Classifica√ß√£o do Cr√©dito Presumido - Tag [cCredPres(UB122)] 
+        /// <para></para>
+        /// 
+        /// <para>Utilizar tabela cCredPres (Anexo IV). Exemplos: 1 - Aquisi√ß√£o de Produtor Rural n√£o contribuinte:</para>
+        /// <para>2 - Tomador de servi√ßo de transporte de TAC PF n√£o contrib.</para>
+        /// <para>3 - Aquisi√ß√£o de pessoa f√≠sica com destino a reciclagem.</para>
+        /// <para>4 - Aquisi√ß√£o de bens m√≥veis de PF n√£o contrib. para revenda (ve√≠culos / brech√≥).</para>
+        /// <para>5 - Regime opcional para cooperativa.</para>
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresOper_cCredPres")]
+        public string @IBSCBS_gCredPresOper_cCredPres { get; set; } = "";
+
+        #region gIBSCredPres - Grupo de Informa√ß√µes do Cr√©dito Presumido referente ao IBS
+        /// <summary>
+        /// Percentual do Cr√©dito Presumido - Tag [pCredPres(UB124)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresOper_gIBSCredPres_pCredPres")]
+        public double @IBSCBS_gCredPresOper_gIBSCredPres_pCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Cr√©dito Presumido - Tag [vCredPres(UB125)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresOper_gIBSCredPres_vCredPres")]
+        public double @IBSCBS_gCredPresOper_gIBSCredPres_vCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Cr√©dito Presumido Condi√ß√£o Suspensiva, preencher apenas para cCredPres que possui indica√ß√£o de Condi√ß√£o Suspensiva. - Tag [vCredPresCondSus(UB126)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresOper_gIBSCredPres_vCredPresCondSus")]
+        public double @IBSCBS_gCredPresOper_gIBSCredPres_vCredPresCondSus { get; set; } = 0;
+        #endregion
+
+        #region gCBSCredPres - Grupo de Informa√ß√µes do Cr√©dito Presumido referente a CBS
+        /// <summary>
+        /// Percentual do Cr√©dito Presumido - Tag [pCredPres(UB128)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresOper_gCBSCredPres_pCredPres")]
+        public double @IBSCBS_gCredPresOper_gCBSCredPres_pCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Cr√©dito Presumido - Tag [vCredPres(UB129)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresOper_gCBSCredPres_vCredPres")]
+        public double @IBSCBS_gCredPresOper_gCBSCredPres_vCredPres { get; set; } = 0;
+
+        /// <summary>
+        /// Valor do Cr√©dito Presumido Condi√ß√£o Suspensiva, preencher apenas para cCredPres que possui indica√ß√£o de Condi√ß√£o Suspensiva. - Tag [vCredPresCondSus(UB130)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresOper_gCBSCredPres_vCredPresCondSus")]
+        public double @IBSCBS_gCredPresOper_gCBSCredPres_vCredPresCondSus { get; set; } = 0;
+        #endregion
+
+        #region UB131 gCredPresIBSZFM - Grupo para apropria√ß√£o de cr√©dito presumido de IBS sobre o saldo devedor na ZFM (art. 450, ¬ß 1¬∫, LC 214/25)
+        /// <summary>
+        /// Ano e m√™s refer√™ncia do per√≠odo de apura√ß√£o (AAAA-MM) - Tag [competApur(UB132)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresIBSZFM_competApur")]
+        public string @IBSCBS_gCredPresIBSZFM_competApur { get; set; } = "";
+
+        /// <summary>
+        /// Tipo de classifica√ß√£o de acordo com o art. 450, ¬ß 1¬∫, da LC 214/25 para o c√°lculo do cr√©dito presumido na ZFM - Tag [tpCredPresIBSZFM(UB133)]
+        /// 
+        /// <para>Classifica√ß√£o conforme percentuais definidos no art. 450, ¬ß 1¬∫, da LC 214/25 para o c√°lculo do cr√©dito presumido:</para> 
+        /// <para>0 - Sem Cr√©dito Presumido</para> 
+        /// <para>1 - Bens de consumo final (55%)</para> 
+        /// <para>2 - Bens de capital (75%)</para> 
+        /// <para>3 - Bens intermedi√°rios (90,25%)</para> 
+        /// <para>4 - Bens de inform√°tica e outros definidos em legisla√ß√£o (100%)</para> 
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresIBSZFM_tpCredPresIBSZFM")]
+        public string @IBSCBS_gCredPresIBSZFM_tpCredPresIBSZFM { get; set; } = "";
+
+        /// <summary>
+        /// Valor do cr√©dito presumido calculado sobre o saldo devedor apurado - Tag [vCredPresIBSZFM(UB134)]
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_gCredPresIBSZFM_vCredPresIBSZFM")]
+        public double @IBSCBS_gCredPresIBSZFM_vCredPresIBSZFM { get; set; } = 0;
+        #endregion
+
+        #endregion
+
+        #endregion
+
+        #region Vari√°veis do ISSQN
+        /// <summary> 
+        /// Valor da Base de C√°lculo do ISSQN
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vBC")]
         public double @ISSQN_vBC { get; set; }
 
         /// <summary> 
-        /// AlÌquota do ISSQN
+        /// Al√≠quota do ISSQN
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vAliq")]
         public double @ISSQN_vAliq { get; set; }
 
         /// <summary> 
-        /// CÛdigo IBGE do municÌpio de ocorrÍncia do fato gerador do ISSQN
+        /// C√≥digo IBGE do munic√≠pio de ocorr√™ncia do fato gerador do ISSQN
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_cMunFG")]
         public string @ISSQN_cMunFG { get; set; } = "";
 
         /// <summary> 
-        /// Item da Lista de ServiÁos no padr„o ABRASF (Formato: NN.NN)
+        /// Item da Lista de Servi√ßos no padr√£o ABRASF (Formato: NN.NN)
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_cListServ")]
         public string @ISSQN_cListServ { get; set; } = "";
 
         /// <summary> 
-        /// Valor deduÁ„o para reduÁ„o da Base de C·lculo
+        /// Valor dedu√ß√£o para redu√ß√£o da Base de C√°lculo
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vDeducao")]
         public double @ISSQN_vDeducao { get; set; }
 
         /// <summary> 
-        /// Valor outras retenÁıes
+        /// Valor outras reten√ß√µes
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vOutro")]
         public double @ISSQN_vOutro { get; set; }
@@ -1225,7 +1375,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ISSQN_vDescCond { get; set; }
 
         /// <summary> 
-        /// Valor retenÁ„o ISS
+        /// Valor reten√ß√£o ISS
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_vISSRet")]
         public double @ISSQN_vISSRet { get; set; }
@@ -1233,43 +1383,43 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <summary> 
         /// Indicador da exigibilidade do ISS
         /// 
-        /// <para>1 - ExigÌvel;</para> 
-        /// <para>2 - N„o incidÍncia;</para> 
-        /// <para>3 - IsenÁ„o;</para> 
-        /// <para>4 - ExportaÁ„o;</para> 
+        /// <para>1 - Exig√≠vel;</para> 
+        /// <para>2 - N√£o incid√™ncia;</para> 
+        /// <para>3 - Isen√ß√£o;</para> 
+        /// <para>4 - Exporta√ß√£o;</para> 
         /// <para>5 - Imunidade;</para> 
-        /// <para>6 - Exigibilidade Suspensa por Decis„o Judicial;</para> 
+        /// <para>6 - Exigibilidade Suspensa por Decis√£o Judicial;</para> 
         /// <para>7 - Exigibilidade Suspensa por Processo Administrativo.</para> 
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_indISS")]
         public int @ISSQN_indISS { get; set; }
 
         /// <summary> 
-        /// CÛdigo do serviÁo prestado dentro do municÌpio
+        /// C√≥digo do servi√ßo prestado dentro do munic√≠pio
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_cServico")]
         public string @ISSQN_cServico { get; set; } = "";
 
         /// <summary> 
-        /// CÛdigo do MunicÌpio de incidÍncia do imposto
+        /// C√≥digo do Munic√≠pio de incid√™ncia do imposto
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_cMun")]
         public string @ISSQN_cMun { get; set; } = "";
 
         /// <summary> 
-        /// CÛdigo do PaÌs onde o serviÁo foi prestado
+        /// C√≥digo do Pa√≠s onde o servi√ßo foi prestado
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_cPais")]
         public string @ISSQN_cPais { get; set; } = "";
 
         /// <summary> 
-        /// N˙mero do processo judicial ou administrativo de suspens„o da exigibilidade
+        /// N√∫mero do processo judicial ou administrativo de suspens√£o da exigibilidade
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_nProcesso")]
         public string @ISSQN_nProcesso { get; set; } = "";
 
         /// <summary> 
-        /// Indicador de incentivo Fiscal (1=Sim; 2=N„o;)
+        /// Indicador de incentivo Fiscal (1=Sim; 2=N√£o;)
         /// </summary>
         [JsonProperty(PropertyName = "@ISSQN_indIncentivo")]
         public int @ISSQN_indIncentivo { get; set; }
