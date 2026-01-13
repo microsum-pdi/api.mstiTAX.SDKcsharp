@@ -196,6 +196,8 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
 
         public bool AlgumCampoPreenchido()
         {
+            if (!string.IsNullOrEmpty(cPaisPrestacao)) return true;
+            if (!string.IsNullOrEmpty(cCidadePrestacao)) return true;
             if (!string.IsNullOrEmpty(NaturezaDaOperacao)) return true;
             if (Prestador != null && Prestador.AlgumCampoPreenchido()) return true;
             if (Tomador != null && Tomador.AlgumCampoPreenchido()) return true;
