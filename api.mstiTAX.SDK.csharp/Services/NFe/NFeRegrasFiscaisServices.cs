@@ -250,47 +250,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
 
                 throw new Exception(DetalheErro);
             }
-        }
-
-        /// <summary>
-        /// Executa a carga inicial de regras, com todas as regras padrões.
-        /// </summary>
-        /// <returns></returns>
-        public async Task<TaxResultVM<string>> IncluirRegrasPadroes(OpcoesCargaDeRegrasVM opcoes)
-        {
-            string url = configAmbienteSDK.URL + "/api/tax/nfe/regrasfiscais/padroes/cargainicial";
-
-            TaxResultVM<string> result = new TaxResultVM<string>();
-
-            try
-            {
-                HttpResponseMessage response = await ExecutaPut(opcoes, url);
-
-                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
-                {
-                    result
-                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
-                        .WithMessage("Erro ao incluir regras padrões");
-                }
-                else
-                {
-                    result = resposta;
-                }
-
-                return result;
-            }
-            catch (Exception ex)
-            {
-                string DetalheErro = "";
-                DetalheErro += "Erro ao incluir regras padrões." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
-                DetalheErro += "Url: " + url + "\n";
-
-                throw new Exception(DetalheErro);
-            }
-
-        }
+        }        
 
         /// <summary>
         /// Exclui todas as regras padrões da NF-e.

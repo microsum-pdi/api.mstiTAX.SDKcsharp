@@ -260,46 +260,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
 
                 throw new Exception(DetalheErro);
             }
-        }
-
-        /// <summary>
-        /// Executa a carga inicial das fórmulas padrões para todos os impostos
-        /// </summary>
-        /// <returns></returns>
-        public async Task<TaxResultVM<string>> IncluirFormulasPadroes()
-        {
-            string url = configAmbienteSDK.URL + "/api/tax/formulas/padroes/cargainicial";
-
-            TaxResultVM<string> result = new TaxResultVM<string>();
-
-            try
-            {
-                HttpResponseMessage response = await ExecutaPut("", url);
-
-                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
-                {
-                    result
-                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
-                        .WithMessage("Erro ao incluir fórmulas padrões");
-                }
-                else
-                {
-                    result = resposta;
-                }
-
-                return result;
-            }
-            catch (Exception ex)
-            {
-                string DetalheErro = "";
-                DetalheErro += "Erro ao incluir fórmulas padrões." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
-                DetalheErro += "Url: " + url + "\n";
-
-                throw new Exception(DetalheErro);
-            }
-        }
+        }        
 
         /// <summary>
         /// Exclui todas as fórmulas padrões
