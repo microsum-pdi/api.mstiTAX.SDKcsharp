@@ -11,7 +11,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     ""EmbasamentoLegal"": ""Descrição do embasamento legal (leis, normas técnicas, etc.) para aplicação desta regra"",
     ""VigenciaInicio"": ""2020-01-01"",
     ""VigenciaFim"": ""2050-12-31"",
-    ""Condicao"": ""(Item.NCM = '12345678' AND Item.CamposAdicionais.CodigoGrupo = 'G_123')"",
+    ""Condicao"": ""(Item.NCM = '12345678')"",
     ""CenarioFiscal"": {
         ""emitente"": {
             ""uf"": ""GO"",
@@ -21,15 +21,8 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             ""LucroRealCumulativo"": ""Não"",
             ""IndustrialOuEquiparado"": ""Não"",
             ""indIEDest"": 1,
-            ""PCredSN"": 0,
-            ""camposAdicionais"": [
-             {
-                ""campo"": ""CampoAdicionalTexto"",
-                ""tipo"": ""Numerico"",
-                ""valor"": 10
-             }
-            ]
-    },
+            ""PCredSN"": 0
+        },
         ""destinatario"": {
             ""uf"": ""TO"",
             ""contribuinteICMS"": ""Sim"",
@@ -38,28 +31,14 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             ""LucroRealCumulativo"": ""Não"",
             ""IndustrialOuEquiparado"": ""Não"",
             ""indIEDest"": 1,
-            ""PCredSN"": 0,            
-            ""camposAdicionais"": [
-             {
-                ""campo"": ""CampoAdicionalTexto"",
-                ""tipo"": ""Numerico"",
-                ""valor"": 10
-             }
-            ]
-    },
+            ""PCredSN"": 0
+        },
         ""finNFe"": 1,
         ""destinacao"": 1,
         ""localDestinacao"": 1,
         ""operacao"": 1,
         ""operacaoInternacional"": ""Não"",
-        ""naturezaDaOperacao"": ""Venda de produtos"",
-        ""camposAdicionais"": [
-        {
-            ""campo"": ""CampoAdicionalTexto"",
-            ""tipo"": ""Texto"",
-            ""valor"": ""ValorQualquer""
-        }
-    ]
+        ""naturezaDaOperacao"": ""Venda de produtos""
   },
 ""ItemFiscal"":{
         ""NCM"": """",

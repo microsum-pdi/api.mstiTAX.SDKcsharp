@@ -11,57 +11,36 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     ""EmbasamentoLegal"": ""Descrição do embasamento legal (leis, normas técnicas, etc.) para aplicação desta regra"",
     ""VigenciaInicio"": ""2020-01-01"",
     ""VigenciaFim"": ""2050-12-31"",
-    ""Condicao"": ""(Item.NCM = '12345678' AND Item.CamposAdicionais.CodigoGrupo = 'G_123')"",
+    ""Condicao"": ""(Item.NCM = '12345678')"",
     ""CenarioFiscal"": {
         ""emitente"": {
             ""uf"": ""GO"",
             ""contribuinteICMS"": ""Sim"",
             ""regimeTributario"": 1,
-            ""indIEDest"": 1,
-            ""camposAdicionais"": [
-             {
-                ""campo"": ""CampoAdicionalTexto"",
-                ""tipo"": ""Numerico"",
-                ""valor"": 10
-             }
-            ]
-    },
+            ""indIEDest"": 1
+        },
         ""destinatario"": {
             ""uf"": ""GO"",
             ""contribuinteICMS"": ""Sim"",
             ""regimeTributario"": 1,
-            ""indIEDest"": 1,
-            ""camposAdicionais"": [
-             {
-                ""campo"": ""CampoAdicionalTexto"",
-                ""tipo"": ""Texto"",
-                ""valor"": ""ValorQualquer""
-             }
-            ]
-    },
+            ""indIEDest"": 1
+        },
         ""finNFe"": 1,
         ""destinacao"": 1,
         ""localDestinacao"": 1,
         ""operacao"": 1,
-        ""operacaoInternacional"": ""Não"",
-        ""camposAdicionais"": [
-        {
-            ""campo"": ""CampoAdicionalTexto"",
-            ""tipo"": ""Texto"",
-            ""valor"": ""ValorQualquer""
-        }
-    ]
-  },
-""Manipuladores"": [
-        {
-            ""Campo"": ""Imposto.VariaveisFiscais.@CFOP"",
-            ""Valor"": ""Valor(5101)""
-        },
-        {
-            ""Campo"": ""Imposto.VariaveisFiscais.@SN_CSOSN"",
-            ""Valor"": ""Valor(102)""
-        }
-    ]
+        ""operacaoInternacional"": ""Não""
+   },
+    ""Manipuladores"": [
+    {
+        ""Campo"": ""Imposto.VariaveisFiscais.@CFOP"",
+        ""Valor"": ""Valor(5101)""
+    },
+    {
+        ""Campo"": ""Imposto.VariaveisFiscais.@SN_CSOSN"",
+        ""Valor"": ""Valor(102)""
+    }
+ ]
 }")]
     public class RegraFiscalNFCeVM : RegraFiscalVM
     {

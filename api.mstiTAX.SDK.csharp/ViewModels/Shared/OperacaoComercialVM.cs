@@ -14,42 +14,21 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
    ""lucroRealCumulativo"": ""Não"",
    ""industrialOuEquiparado"": ""Não"",
    ""indIEDest"": 1,
-   ""pCredSN"": 3.5,
-   ""camposAdicionais"": [     
-     {     
-       ""campo"": ""CampoAdicionalTexto"",
-       ""tipo"": 0,
-       ""valor"": 10     
-     }     
-   ]     
+   ""pCredSN"": 3.5
  },
  ""destinatario"": {     
    ""uf"": ""GO"",
    ""contribuinteICMS"": ""Sim"",
    ""regimeTributario"": 3,
    ""indIEDest"": 1,
-   ""pCredSN"": 0,
-   ""camposAdicionais"": [     
-     {     
-       ""campo"": ""CampoAdicionalTexto"",
-       ""tipo"": 1,
-       ""valor"": ""ValorQualquer""     
-     }     
-   ]     
+   ""pCredSN"": 0
  },
  ""finNFe"": 1,
  ""destinacao"": 1,
  ""localDestinacao"": 1,
  ""operacao"": 1,
  ""operacaoInternacional"": ""Não"",
- ""naturezaDaOperacao"": ""Venda teste"",
- ""camposAdicionais"": [     
-   {     
-     ""campo"": ""CampoAdicionalTexto"",
-     ""tipo"": 1,
-     ""valor"": ""ValorQualquer""     
-   }     
- ]     
+ ""naturezaDaOperacao"": ""Venda teste""
 },
 ""itens"": [     
  {     
@@ -69,14 +48,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
    ""QuantidadeSeloIPI"": """",
    ""desconto"": 5,
    ""pauta"": 0,
-   ""MVA"": 0,
-   ""camposAdicionais"": [     
-     {     
-       ""campo"": ""CodigoGrupo"",
-       ""tipo"": 1,
-       ""valor"": ""G_123""     
-     }     
-   ]     
+   ""MVA"": 0
  },
  {     
    ""item"": 2,
@@ -95,14 +67,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
    ""QuantidadeSeloIPI"": """",
    ""desconto"": 6,
    ""pauta"": 0,
-   ""MVA"": 0,
-   ""camposAdicionais"": [     
-     {     
-       ""campo"": ""CodigoGrupo"",
-       ""tipo"": 1,
-       ""valor"": ""G_123""     
-     }     
-   ]     
+   ""MVA"": 0
  }     
 ]
 }")]

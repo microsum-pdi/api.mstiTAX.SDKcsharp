@@ -74,11 +74,5 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         [JsonProperty(Order = 8)]
         public double pCredSN { get; set; }
-
-        /// <summary>
-        /// Campos adicionais do emitente da operação comercial, para os quais, poderão ser criadas regras 
-        /// </summary>
-        [JsonProperty(Order = 9)]
-        public CampoAdicionalVM[] CamposAdicionais { get; set; }
     }
 }

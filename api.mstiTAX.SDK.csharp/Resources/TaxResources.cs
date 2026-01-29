@@ -79,13 +79,7 @@
         //Validações dos manipuladores fiscais
         public const string ManipuladorCampoNaoPreenchido = "O nome do campo a ser alterado deve ser informado";
         public const string ManipuladorValorNaoPreenchido = "O valor a ser atribuido ao campo deve ser informado";
-        public const string ManipuladorValorCaracterInvalido = "O caracter '=' não pode ser utilizado nos manipuladores da regra";
-
-        //Validações dos campos adicionais
-        public const string CampoAdicionalCampoNaoPreenchido = "O nome do campo adicional deve ser informado";
-        public const string CampoAdicionalTipoNaoPreenchido = "O tipo do campo adicional deve ser informado";
-        public const string CampoAdicionalTipoIncorreto = "Tipo do campo adicional informado incorretamente";
-        public const string CampoAdicionalValorNaoPreenchido = "O valor do campo adicional deve ser informado corretamente";
+        public const string ManipuladorValorCaracterInvalido = "O caracter '=' não pode ser utilizado nos manipuladores da regra";        
 
         //Validações do cenario fiscal
         public const string CenarioFiscalNaoInformaco = "O cenário fiscal deve ser preenchido";
