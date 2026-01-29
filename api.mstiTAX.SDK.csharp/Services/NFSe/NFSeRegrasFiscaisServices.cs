@@ -60,47 +60,9 @@ namespace api.mstiTAX.SDK.csharp.Services.NFSe
 
                 throw new Exception(DetalheErro);
             }
-        }
+        }      
+        
 
-        /// <summary>
-        /// Duplica uma regra fiscal para a NFS-e.
-        /// </summary>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public async Task<TaxResultVM<RegraFiscalNFSeVM>> Duplicar(string id)
-        {
-            string url = configAmbienteSDK.URL + "/api/tax/nfse/regrasfiscais/" + id + "/duplicar";
-
-            TaxResultVM<RegraFiscalNFSeVM> result = new TaxResultVM<RegraFiscalNFSeVM>();
-
-            try
-            {
-                HttpResponseMessage response = await ExecutaPost("", url);
-
-                var resposta = JsonConvert.DeserializeObject<TaxResultVM<RegraFiscalNFSeVM>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
-                {
-                    result
-                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
-                        .WithMessage("Erro ao duplicar Regra Fiscal para a NFS-e.");
-                }
-                else
-                {
-                    result = resposta;
-                }
-
-                return result;
-            }
-            catch (Exception ex)
-            {
-                string DetalheErro = "";
-                DetalheErro += "Erro ao duplicar uma Regra Fiscal para a NFS-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
-                DetalheErro += "Url: " + url + "\n";
-
-                throw new Exception(DetalheErro);
-            }
-        }
 
         /// <summary>
         /// Atualiza uma regra fiscal da NFS-e.
@@ -337,6 +299,11 @@ namespace api.mstiTAX.SDK.csharp.Services.NFSe
 
                 throw new Exception(DetalheErro);
             }
+        }
+
+        public Task<TaxResultVM<RegraFiscalNFSeVM>> Duplicar(string id)
+        {
+            throw new NotImplementedException();
         }
     }
 }

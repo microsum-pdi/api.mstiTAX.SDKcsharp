@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Interfaces
 {
-    internal interface INFSeRegrasFiscaisServices : IImposto<RegraFiscalNFSeVM>
+    public interface INFSeRegrasFiscaisServices : IImposto<RegraFiscalNFSeVM>
     {
         Task<TaxResultVM<RegraFiscalNFSeVM>> GetAll(RegraFiscalFiltroVM filtro);
         
