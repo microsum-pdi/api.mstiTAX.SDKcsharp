@@ -67,11 +67,5 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary> 
         [JsonProperty(Order = 8)]
         public string NaturezaDaOperacao { get; set; }
-
-        /// <summary>
-        /// Campos adicionais do cabeçalho da operação comercial, para os quais, poderão ser criadas regras 
-        /// </summary>
-        [JsonProperty(Order = 9)]
-        public CampoAdicionalVM[] CamposAdicionais { get; set; }
     }
 }

@@ -136,11 +136,5 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary> 
         [JsonProperty(Order = 18)]
         public double FCP { get; set; }
-
-        /// <summary>
-        /// Campos adicionais do item comercial, para os quais, poderão ser criadas regras 
-        /// </summary>
-        [JsonProperty(Order = 19)]
-        public CampoAdicionalVM[] CamposAdicionais { get; set; }
     }
 }

@@ -9,6 +9,8 @@
         public const string ClienteBdLoginNaoConfigurado = "Nesessário configurar o usuário (MongoDB:user) e senha (MongoDB:pass) do banco de dados no arquivo 'appsettings.json'";
 
         public const string ClienteTokenInexistente = "Não foi encontrado um cliente para o token especificado";
+        
+        public const string TokenAdmNecessario = "Operação permitida apenas para usuário administrativo";
 
         //Mensagens do cadastro de fórmulas        
         public const string ViolacaoFormulaPadrao = "Não é possível cadastrar ou editar fórmulas padrões";
@@ -30,7 +32,8 @@
         public const string CargaInicialFormulasPadroesFalha = "Erro ao executar a carga inicial de fórmulas";
         public const string ExclusaoFormulasPadroesSucesso = "Exclusão das fórmulas padrões executada com sucesso!";
         public const string ExclusaoFormulasPadroesFalha = "Erro ao excluir as fórmulas padrões";
-        public const string FormulaPadraoEditarFalha = "Não é possível editar uma fórmula padrão. Em vez disso, duplique-a e depois a exclua";
+        public const string FormulaPadraoEditarFalha = "Não é possível editar uma fórmula padrão. Em vez disso, duplique-a.";
+        public const string FormulaPadraoExcluirFalha = "Não é possível excluir uma fórmula padrão.";
 
         //Mensagens do cadastro de regras
         public const string RegraPadraoSimNaoInvalido = "Deve ser informado o valor 'Não' ou 'Sim'";
@@ -54,9 +57,10 @@
         public const string CargaInicialRegrasPadroesFalha = "Erro ao executar a carga inicial de regras tributárias";
         public const string ExclusaoRegrasPadroesSucesso = "Exclusão das regras padrões executada com sucesso!";
         public const string ExclusaoRegrasPadroesFalha = "Erro ao excluir as regras padrões";
-        public const string RegraPadraoEditarFalha = "Não é possível editar uma regra padrão. Em vez disso, duplique-a e depois a exclua";
+        public const string RegraPadraoEditarFalha = "Não é possível editar uma regra padrão. Em vez disso, duplique-a.";
         public const string RegraSalvarFalha = "Erro ao salvar a regra fiscal";
         public const string RegraSalvarFalhaNoProcessamento = "Houve um erro ao tentar executar o processamento da regra fiscal";
+        public const string RegraPadraoExcluirFalha = "Não é possível excluir uma regra padrão.";
 
         //Validações das aplicações de regras
         public const string SemRegrasDoTipoAliquota = "Não é possível calcular impostos, pois não foi encontrada nenhuma regra de manipulação de alíquotas, compatível com a operação comercial";
@@ -75,13 +79,7 @@
         //Validações dos manipuladores fiscais
         public const string ManipuladorCampoNaoPreenchido = "O nome do campo a ser alterado deve ser informado";
         public const string ManipuladorValorNaoPreenchido = "O valor a ser atribuido ao campo deve ser informado";
-        public const string ManipuladorValorCaracterInvalido = "O caracter '=' não pode ser utilizado nos manipuladores da regra";
-
-        //Validações dos campos adicionais
-        public const string CampoAdicionalCampoNaoPreenchido = "O nome do campo adicional deve ser informado";
-        public const string CampoAdicionalTipoNaoPreenchido = "O tipo do campo adicional deve ser informado";
-        public const string CampoAdicionalTipoIncorreto = "Tipo do campo adicional informado incorretamente";
-        public const string CampoAdicionalValorNaoPreenchido = "O valor do campo adicional deve ser informado corretamente";
+        public const string ManipuladorValorCaracterInvalido = "O caracter '=' não pode ser utilizado nos manipuladores da regra";        
 
         //Validações do cenario fiscal
         public const string CenarioFiscalNaoInformaco = "O cenário fiscal deve ser preenchido";

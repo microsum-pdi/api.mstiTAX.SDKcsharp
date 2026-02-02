@@ -19,12 +19,18 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
     {
         private readonly ConfigAmbienteSDK _configAmbienteSDK;
         private readonly IConfiguracoesAmbienteServices _configuracoesAmbienteServices;
+        
         private readonly IFormulasImpostosServices _formulasImpostosServices;
+        
         private readonly INFSeImpostosServices _nfseImpostosServices;
+        private readonly INFSeRegrasFiscaisServices _nfseRegrasFiscaisServices;
+
         private readonly INFeImpostosServices _nfeImpostosServices;
         private readonly INFeRegrasFiscaisServices _nfeRegrasFiscaisServices;
+        
         private readonly INFCeImpostosServices _nfceImpostosServices;
         private readonly INFCeRegrasFiscaisServices _nfceRegrasFiscaisServices;
+        
         private readonly IHealthCheckServices _healthCheckServices;
         private readonly IVariaveisFiscaisServices _variaveisFiscaisServices;
         private readonly IIBPTServices _iIBPTServices;
@@ -44,6 +50,7 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
             _iIBPTServices = new IBPTServices(_configAmbienteSDK);
             _exportarImportarServicos = new ExportarImportarServicos(_configAmbienteSDK);
             _nfseImpostosServices = new NFSeImpostosServices(_configAmbienteSDK);
+            _nfseRegrasFiscaisServices = new NFSeRegrasFiscaisServices(_configAmbienteSDK);
         }
 
         /// <summary>
@@ -89,6 +96,15 @@ namespace api.mstiTAX.SDK.csharp.Services.SDKService
         {
             this.VerificaConfiguracaoSDK();
             return _nfseImpostosServices;
+        }
+
+        /// <summary>
+        /// Serviço de regras fiscais da nota fiscal de serviço
+        /// </summary>
+        public INFSeRegrasFiscaisServices ServicoNotaFiscalDeServicos()
+        {
+            this.VerificaConfiguracaoSDK();
+            return _nfseRegrasFiscaisServices;
         }
 
         /// <summary>

@@ -8,41 +8,20 @@
 			"lucroRealCumulativo": "Não",
 			"industrialOuEquiparado": "Não",
 			"indIEDest": 1,
-			"pCredSN": 3.5,
-			"camposAdicionais": [
-				{
-					"campo": "CampoAdicionalTexto",
-					"tipo": 0,
-					"valor": 10
-				}
-			]
+			"pCredSN": 3.5
 		},
 		"destinatario": {
 			"uf": "SP",
 			"contribuinteICMS": "Não",
 			"regimeTributario": 3,
 			"indIEDest": 1,
-			"pCredSN": 0,
-			"camposAdicionais": [
-				{
-					"campo": "CampoAdicionalTexto",
-					"tipo": 1,
-					"valor": "ValorQualquer"
-				}
-			]
+			"pCredSN": 0
 		},
 		"finNFe": 1,
 		"destinacao": 2,
 		"localDestinacao": 2,
 		"operacao": 1,
-		"operacaoInternacional": "Não",
-		"camposAdicionais": [
-			{
-				"campo": "CampoAdicionalTexto",
-				"tipo": 1,
-				"valor": "ValorQualquer"
-			}
-		]
+		"operacaoInternacional": "Não"
 	},
 	"itens": [
 		{
@@ -61,14 +40,7 @@
 			"QuantidadeSeloIPI": "",
 			"desconto": 5,
 			"pauta": 0,
-			"MVA": 0,
-			"camposAdicionais": [
-				{
-					"campo": "CodigoGrupo",
-					"tipo": 1,
-					"valor": "G_123"
-				}
-			]
+			"MVA": 0
 		},
 		{
 			"item": 2,
@@ -86,14 +58,7 @@
 			"QuantidadeSeloIPI": "",
 			"desconto": 5,
 			"pauta": 0,
-			"MVA": 0,
-			"camposAdicionais": [
-				{
-					"campo": "CodigoGrupo",
-					"tipo": 1,
-					"valor": "G_123"
-				}
-			]
+			"MVA": 0
 		}
 	]
 }
