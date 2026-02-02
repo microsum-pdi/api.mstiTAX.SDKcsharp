@@ -98,6 +98,7 @@
         public const string NFSeCenarioFiscalNaoInformaco = "O cenário fiscal deve ser preenchido";
         public const string NFSeCodigoCidadeIncorreto = "O código da cidade deve ser preenchido com 7 caracteres numéricos [Tabela IBGE]";
         public const string NFSeCodigoPaisIncorreto = "O código do país deve ser preenchido com 4 caracteres numéricos [Tabela BACEN]";
+        public const string NFSePessoaTipoIncorreto = "O tipo da pessoa, deve ser preenchido com um dos valores: 'Física' ou 'Jurídica'";
         public const string NFSePrestadorNaoInformado = "Dados do prestador do serviço devem ser informados";
         public const string NFSeTomadorNaoInformado = "Dados do tomador do serviço devem ser informados";
 

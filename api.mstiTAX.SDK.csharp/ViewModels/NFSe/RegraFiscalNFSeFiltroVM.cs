@@ -102,6 +102,11 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
         public string CodigoCidade { get; set; }
 
         public string CodigoPais { get; set; }
+
+        /// <summary>
+        /// Tipo da pessoa: 'Física' ou 'Jurídica'
+        /// </summary>
+        public string PessoaTipo { get; set; }
     }
 
     public class ItemFiscalRegraNFSeFiltroVM

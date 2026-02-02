@@ -33,5 +33,9 @@
         public const int RegimeTributarioSimplesNacional = 1;
         public const int RegimeTributarioSimplesNacionalExcessoSublimite = 2;
         public const int RegimeTributarioNormal = 3;
+
+        public const string PessoaTipoFisica = "Física";
+        public const string PessoaTipoJuridica = "Jurídica";
+        
     }
 }

@@ -9,11 +9,13 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
   ""CenarioFiscal"": {
     ""Prestador"": {
       ""CodigoCidade"": ""5208707"",
-      ""CodigoPais"": ""1058""
+      ""CodigoPais"": ""1058"",
+      ""PessoaTipo"": ""Jurídica""
     },
     ""Tomador"": {
       ""CodigoCidade"": ""5208707"",
-      ""CodigoPais"": ""1058""
+      ""CodigoPais"": ""1058"",
+      ""PessoaTipo"": ""Física""
     },
     ""CodigoPaisPrestacao"": ""1058"",
     ""CodigoCidadePrestacao"": ""5208707"",
@@ -138,5 +140,11 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
 
         [JsonProperty(Order = 2)]
         public string CodigoPais { get; set; }
+
+        /// <summary>
+        /// Tipo da pessoa: 'Física' ou 'Jurídica'
+        /// </summary>
+        [JsonProperty(Order = 3)]
+        public string PessoaTipo { get; set; }
     }
 }
