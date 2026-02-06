@@ -1,17 +1,18 @@
-﻿//using api.mstiTAX.SDK.csharp.ViewModels.Notifications;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using NJsonSchema.Annotations;
+using System;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Formulas
 {
     [JsonSchemaExtensionData("example",
 @"{
     ""padrao"": ""Não"",
+    ""AtualizacaoResponsael"": ""usuario@dominio.com.br"",
     ""nome"": ""Credito Simples Nacional"",    
     ""descricao"": ""Valor do crédito do ICMS que pode ser aproveitado nos termos do art. 23 da LC 123 (Simples Nacional)"",
     ""expressao"": ""Arredonda((Emitente.pCredSN / 100 * (Item.Quantidade * Item.ValorUnitario - Item.Desconto + (Item.Seguro + Item.Frete + Item.Despesas))), 2)""
 }")]
-    public class FormulaImpostoVM //: TaxNotificavel
+    public class FormulaImpostoVM
     {
         public FormulaImpostoVM(
             string Padrao,
@@ -24,46 +25,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Formulas
             this.Nome = Nome;
             this.Descricao = Descricao;
             this.Expressao = Expressao;
-
-            //ExecutaValidacoes();
         }
-
-        //private void ExecutaValidacoes()
-        //{
-        //    if (Padrao == "Sim")
-        //    {
-        //        AddNotification("FormulaImposto.Padrao (" + Padrao + ")", TaxResources.ViolacaoFormulaPadrao);
-        //    }
-
-        //    if (string.IsNullOrEmpty(Nome))
-        //    {
-        //        AddNotification("FormulaImposto.Nome ('')", TaxResources.FormulaNomeInvalido);
-        //    }
-        //    else
-        //    {
-        //        if (Nome.StartsWith("MSTI-"))
-        //        {
-        //            AddNotification("FormulaImposto.Nome (" + Nome + ")", TaxResources.FormulaViolacaoDeNomeReservado);
-        //        }
-        //    }
-
-        //    if (string.IsNullOrEmpty(Descricao))
-        //    {
-        //        AddNotification("FormulaImposto.Descrição ('')", TaxResources.FormulaDescricaoInvalida);
-        //    }
-
-        //    if (string.IsNullOrEmpty(Expressao))
-        //    {
-        //        AddNotification("FormulaImposto.Expressao ('')", TaxResources.FormulaExpressaoInvalida);
-        //    }
-        //    else
-        //    {
-        //        if (Expressao.Contains("="))
-        //        {
-        //            AddNotification("FormulaImposto.Expressao (" + Expressao + ")", TaxResources.FormulaExpressaoCaracterInvalido);
-        //        }
-        //    }
-        //}
 
         /// <summary>
         /// Identificador único da fórmula no banco de dados
@@ -71,28 +33,41 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Formulas
         [JsonProperty(Order = 1)]
         public string Id { get; set; }
 
+        /// <summary>
+        /// Descrição do responsável pela última atualização da fórmula
+        /// </summary>
+        [JsonProperty(Order = 2)]
+        public string AtualizacaoResponsael { get; set; } = "MICROSUM TECNOLOGIA";
+
+        /// <summary>
+        /// Data da última atualização da fórmula (formato yyyy-MM-dd hh:mm:ss)
+        /// </summary>
+        [JsonProperty(Order = 3)]
+        public DateTime? AtualizacaoData { get; set; }
+
         /// <summary> 
         /// Nome resumido da fórmula 
         /// <para>Deve ser um nome curto e não pode iniciar com "MSTI-"</para> 
         /// </summary> 
-        [JsonProperty(Order = 2)]
+        [JsonProperty(Order = 4)]
         public string Nome { get; set; }
 
         /// <summary>
         /// Indica que esta é uma fórmula padrão, definida pela Microsum, portanto, não pode ser editada pelo usuário comum
         /// </summary>
+        [JsonProperty(Order = 5)]
         public string Padrao { get; set; }
 
         /// <summary>
         /// Texto que descreve a fórmula
         /// </summary>
-        [JsonProperty(Order = 4)]
+        [JsonProperty(Order = 6)]
         public string Descricao { get; set; }
 
         /// <summary>
         /// Expressão matemática da fórmula
         /// </summary>
-        [JsonProperty(Order = 5)]
+        [JsonProperty(Order = 7)]
         public string Expressao { get; set; }
     }
 }

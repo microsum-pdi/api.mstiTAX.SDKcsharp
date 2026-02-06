@@ -9,7 +9,7 @@
         public const string ClienteBdLoginNaoConfigurado = "Nesessário configurar o usuário (MongoDB:user) e senha (MongoDB:pass) do banco de dados no arquivo 'appsettings.json'";
 
         public const string ClienteTokenInexistente = "Não foi encontrado um cliente para o token especificado";
-        
+
         public const string TokenAdmNecessario = "Operação permitida apenas para usuário administrativo";
 
         //Mensagens do cadastro de fórmulas        
@@ -34,6 +34,7 @@
         public const string ExclusaoFormulasPadroesFalha = "Erro ao excluir as fórmulas padrões";
         public const string FormulaPadraoEditarFalha = "Não é possível editar uma fórmula padrão. Em vez disso, duplique-a.";
         public const string FormulaPadraoExcluirFalha = "Não é possível excluir uma fórmula padrão.";
+        public const string FormulaViolacaoAtualizacaoResponsael = "O responsável pela atualização da fórmula, deve ser preenchido com um valor diferente de 'MICROSUM TECNOLOGIA'";
 
         //Mensagens do cadastro de regras
         public const string RegraPadraoSimNaoInvalido = "Deve ser informado o valor 'Não' ou 'Sim'";
@@ -61,6 +62,7 @@
         public const string RegraSalvarFalha = "Erro ao salvar a regra fiscal";
         public const string RegraSalvarFalhaNoProcessamento = "Houve um erro ao tentar executar o processamento da regra fiscal";
         public const string RegraPadraoExcluirFalha = "Não é possível excluir uma regra padrão.";
+        public const string RegraViolacaoAtualizacaoResponsael = "O responsável pela atualização da regra, deve ser preenchido com um valor diferente de 'MICROSUM TECNOLOGIA'";
 
         //Validações das aplicações de regras
         public const string SemRegrasDoTipoAliquota = "Não é possível calcular impostos, pois não foi encontrada nenhuma regra de manipulação de alíquotas, compatível com a operação comercial";
@@ -79,7 +81,7 @@
         //Validações dos manipuladores fiscais
         public const string ManipuladorCampoNaoPreenchido = "O nome do campo a ser alterado deve ser informado";
         public const string ManipuladorValorNaoPreenchido = "O valor a ser atribuido ao campo deve ser informado";
-        public const string ManipuladorValorCaracterInvalido = "O caracter '=' não pode ser utilizado nos manipuladores da regra";        
+        public const string ManipuladorValorCaracterInvalido = "O caracter '=' não pode ser utilizado nos manipuladores da regra";
 
         //Validações do cenario fiscal
         public const string CenarioFiscalNaoInformaco = "O cenário fiscal deve ser preenchido";
