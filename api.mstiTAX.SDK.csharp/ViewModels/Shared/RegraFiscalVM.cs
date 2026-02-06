@@ -31,7 +31,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Descrição do responsável pela última atualização da regra
         /// </summary>
         [JsonProperty(Order = 2)]
-        public string AtualizacaoResponsael { get; set; } = "MICROSUM TECNOLOGIA";
+        public string AtualizacaoResponsavel { get; set; } = "MICROSUM TECNOLOGIA";
 
         /// <summary>
         /// Data da última atualização da regra (formato yyyy-MM-dd hh:mm:ss)

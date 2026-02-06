@@ -5,7 +5,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     [JsonSchemaExtensionData("example",
 @"{
     ""Padrao"": ""Não"",
-    ""AtualizacaoResponsael"": ""usuario@dominio.com.br"",
+    ""AtualizacaoResponsavel"": ""usuario@dominio.com.br"",
     ""Tipo"": ""Imposto"",    
     ""Ativa"": ""Sim"",    
     ""Descricao"": ""ICMS - Emissão de NF-e por Simples Nacional para destinatário não contribuinte, dentro do estado e NCM 12345678"",

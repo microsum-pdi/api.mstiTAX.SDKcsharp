@@ -7,7 +7,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Formulas
     [JsonSchemaExtensionData("example",
 @"{
     ""padrao"": ""Não"",
-    ""AtualizacaoResponsael"": ""usuario@dominio.com.br"",
+    ""AtualizacaoResponsavel"": ""usuario@dominio.com.br"",
     ""nome"": ""Credito Simples Nacional"",    
     ""descricao"": ""Valor do crédito do ICMS que pode ser aproveitado nos termos do art. 23 da LC 123 (Simples Nacional)"",
     ""expressao"": ""Arredonda((Emitente.pCredSN / 100 * (Item.Quantidade * Item.ValorUnitario - Item.Desconto + (Item.Seguro + Item.Frete + Item.Despesas))), 2)""
@@ -37,7 +37,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Formulas
         /// Descrição do responsável pela última atualização da fórmula
         /// </summary>
         [JsonProperty(Order = 2)]
-        public string AtualizacaoResponsael { get; set; } = "MICROSUM TECNOLOGIA";
+        public string AtualizacaoResponsavel { get; set; } = "MICROSUM TECNOLOGIA";
 
         /// <summary>
         /// Data da última atualização da fórmula (formato yyyy-MM-dd hh:mm:ss)
