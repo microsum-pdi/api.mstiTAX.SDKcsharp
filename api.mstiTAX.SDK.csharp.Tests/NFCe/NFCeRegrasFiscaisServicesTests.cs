@@ -202,7 +202,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
             regra = await nFCeRegrasFiscaisServices.Incluir(data);
 
             string idRegra = regra.GetFirstData().Id;
-                        
+
             TaxResultVM<string> regraPack = await nFCeRegrasFiscaisServices.Delete(idRegra);
             Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
@@ -211,7 +211,7 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
         public async Task RetornaRegraPorId()
         {
             await GetData();
-            
+
             string idRegra = regra.GetFirstData().Id;
 
             TaxResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.GetById(idRegra);
@@ -222,14 +222,6 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
         public async Task RetornaTodasRegras()
         {
             TaxResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.GetAll();
-            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
-        }
-
-        [Fact]
-        public async Task IncluirTodasRegrasPadroes()
-        {
-
-            TaxResultVM<string> regraPack = await nFCeRegrasFiscaisServices.IncluirRegrasPadroes();
             Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
 

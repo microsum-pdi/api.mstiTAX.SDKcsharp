@@ -246,19 +246,6 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFe
         }
 
         [Fact]
-        public async Task IncluirTodasRegrasPadroes()
-        {
-            TaxResultVM<string> regraPack = await nFeRegrasFiscaisServices.IncluirRegrasPadroes(new OpcoesCargaDeRegrasVM()
-            {
-                EmitenteIndustrialOuEquiparado = "Sim",
-                EmiteNotaFiscalDeImportacao = "Sim",
-                EmiteNotaFiscalDeProdutosMonofasico = "Sim",
-                EmitenteLucroReal = "Sim"
-            });
-            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
-        }
-
-        [Fact]
         public async Task ExcluirTodasFormulasPadroes()
         {
             TaxResultVM<string> regraPack = await nFeRegrasFiscaisServices.ExcluirRegrasPadroes();

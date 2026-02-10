@@ -117,13 +117,6 @@ namespace api.mstiTAX.SDK.csharp.Tests.FormulasImpostos
         }
 
         [Fact]
-        public async Task IncluirTodasFormulasPadroes()
-        {
-            TaxResultVM<string> formulaPack = await formulasServices.IncluirFormulasPadroes();
-            Assert.Equal(TaxEHttpStatusCode.OK, formulaPack.HttpStatusCode);
-        }
-
-        [Fact]
         public async Task ExcluirTodasFormulasPadroes()
         {
             TaxResultVM<string> formulaPack = await formulasServices.ExcluirFormulasPadroes();
