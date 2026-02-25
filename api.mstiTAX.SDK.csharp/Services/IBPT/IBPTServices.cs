@@ -30,7 +30,7 @@ namespace api.mstiTAX.SDK.csharp.Services.IBPT
         /// <returns></returns>
         public async Task<TaxResultVM<string>> AtualizaTabelaIBPT(IFormFile ArquivoCSV)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/acessorios/ibpt/atualizartabela";
+            string url = configAmbienteSDK.URL + "/tax/api/acessorios/ibpt/atualizartabela";
 
             try
             {
@@ -66,7 +66,7 @@ namespace api.mstiTAX.SDK.csharp.Services.IBPT
         /// <returns>O resultado da atualização da tabela IBPT.</returns>
         public async Task<TaxResultVM<string>> AtualizaTabelaIBPT(byte[] conteudoArquivo)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/acessorios/ibpt/atualizartabela/bytearray";
+            string url = configAmbienteSDK.URL + "/tax/api/acessorios/ibpt/atualizartabela/bytearray";
             try
             {
                 HttpResponseMessage response = await ExecutaPost(conteudoArquivo, url);

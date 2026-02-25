@@ -23,7 +23,7 @@ namespace api.mstiTAX.SDK.csharp.Services.HealthCheck
         /// </summary>
         public async Task<TaxResultVM<string>> HealthCheck()
         {
-            string url = $"{_configAmbienteSDK.URL}/api/tax/health";
+            string url = $"{_configAmbienteSDK.URL}/tax/api/health";
             TaxResultVM<string> result = new TaxResultVM<string>();
 
             try

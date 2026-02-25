@@ -61,7 +61,7 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
 
         public async Task<TaxResultVM<string>> Exportar(ExportacaoPayloadVM payload)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/exportar-regras-e-formulas";
+            string url = configAmbienteSDK.URL + "/tax/api/exportar-regras-e-formulas";
  
             try
             {
@@ -92,7 +92,7 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
 
         public async Task<TaxResultVM<string>> Importar(byte[] conteudoArquivo)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/importar-regras-e-formulas/bytearray";
+            string url = configAmbienteSDK.URL + "/tax/api/importar-regras-e-formulas/bytearray";
 
             try
             {
@@ -114,7 +114,7 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
 
         public async Task<TaxResultVM<string>> Importar(MultipartFormDataContent form)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/importar-regras-e-formulas";
+            string url = configAmbienteSDK.URL + "/tax/api/importar-regras-e-formulas";
 
             try
             {

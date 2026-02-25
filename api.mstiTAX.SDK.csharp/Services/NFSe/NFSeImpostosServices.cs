@@ -27,7 +27,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFSe
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<AplicarRegrasFiscaisNFSeRespostaVM>> CalcularImpostos(OperacaoComercialNFSeVM operacaoComercial)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/nfse/impostos";
+            string url = configAmbienteSDK.URL + "/tax/api/nfse/impostos";
 
             TaxResultVM<AplicarRegrasFiscaisNFSeRespostaVM> result = new TaxResultVM<AplicarRegrasFiscaisNFSeRespostaVM>();
 

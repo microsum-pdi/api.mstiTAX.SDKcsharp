@@ -29,7 +29,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<RegraFiscalVM>> Incluir([FromBody] RegraFiscalVM regra)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/nfce/regrasfiscais";
+            string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais";
             TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
             try
@@ -69,7 +69,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<RegraFiscalVM>> Duplicar(string id)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/nfce/regrasfiscais/" + id + "/duplicar";
+            string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais/" + id + "/duplicar";
 
             TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
@@ -110,7 +110,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<RegraFiscalVM>> Atualizar([FromBody] RegraFiscalVM regra)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/nfce/regrasfiscais";
+            string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais";
 
             TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
@@ -151,7 +151,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<string>> Delete(string id)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/nfce/regrasfiscais/" + id;
+            string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais/" + id;
 
             TaxResultVM<string> result = new TaxResultVM<string>();
 
@@ -191,7 +191,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<RegraFiscalVM>> GetById(string id)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/nfce/regrasfiscais/" + id;
+            string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais/" + id;
 
             TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
@@ -228,7 +228,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         {
             string queryString = filtro?.ToQueryString();
 
-            string url = configAmbienteSDK.URL + "/api/tax/nfce/regrasfiscais?" + queryString;
+            string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais?" + queryString;
 
             TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 
@@ -270,7 +270,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
         /// <exception cref="Exception"></exception>
         public async Task<TaxResultVM<string>> ExcluirRegrasPadroes()
         {
-            string url = configAmbienteSDK.URL + "/api/tax/nfce/regrasfiscais/padroes/excluirtodas";
+            string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais/padroes/excluirtodas";
 
             TaxResultVM<string> result = new TaxResultVM<string>();
 
@@ -305,7 +305,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
 
         public async Task<TaxResultVM<RegraFiscalVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
         {
-            string url = configAmbienteSDK.URL + "/api/tax/nfce/regrasfiscais";
+            string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais";
 
             TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
 

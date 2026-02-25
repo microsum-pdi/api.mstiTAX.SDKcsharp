@@ -27,7 +27,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// <returns></returns>
         public async Task<TaxResultVM<FormulaImpostoVM>> Incluir(FormulaImpostoVM formula)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/formulas";
+            string url = configAmbienteSDK.URL + "/tax/api/formulas";
 
             TaxResultVM<FormulaImpostoVM> result = new TaxResultVM<FormulaImpostoVM>();
 
@@ -66,7 +66,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// <returns></returns>
         public async Task<TaxResultVM<FormulaImpostoVM>> Duplicar(string id)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/formulas/" + id + "/duplicar";
+            string url = configAmbienteSDK.URL + "/tax/api/formulas/" + id + "/duplicar";
 
             TaxResultVM<FormulaImpostoVM> result = new TaxResultVM<FormulaImpostoVM>();
 
@@ -105,7 +105,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// <returns></returns>
         public async Task<TaxResultVM<FormulaImpostoVM>> Atualizar(FormulaImpostoVM formula)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/formulas";
+            string url = configAmbienteSDK.URL + "/tax/api/formulas";
 
             TaxResultVM<FormulaImpostoVM> result = new TaxResultVM<FormulaImpostoVM>();
 
@@ -145,7 +145,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// <returns></returns>
         public async Task<TaxResultVM<string>> Delete(string id)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/formulas/" + id;
+            string url = configAmbienteSDK.URL + "/tax/api/formulas/" + id;
 
             TaxResultVM<string> result = new TaxResultVM<string>();
 
@@ -184,7 +184,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// <returns></returns>
         public async Task<TaxResultVM<FormulaImpostoVM>> GetById(string id)
         {
-            string url = configAmbienteSDK.URL + "/api/tax/formulas/" + id;
+            string url = configAmbienteSDK.URL + "/tax/api/formulas/" + id;
 
             TaxResultVM<FormulaImpostoVM> result = new TaxResultVM<FormulaImpostoVM>();
 
@@ -223,7 +223,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// <returns></returns>
         public async Task<TaxResultVM<FormulaImpostoVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
         {
-            string url = configAmbienteSDK.URL + "/api/tax/formulas?$limit=" + limit + "&skip=" + skip;
+            string url = configAmbienteSDK.URL + "/tax/api/formulas?$limit=" + limit + "&skip=" + skip;
 
             if (filter != null)
             {
@@ -268,7 +268,7 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// <returns></returns>
         public async Task<TaxResultVM<string>> ExcluirFormulasPadroes()
         {
-            string url = configAmbienteSDK.URL + "/api/tax/formulas/padroes/excluirtodas";
+            string url = configAmbienteSDK.URL + "/tax/api/formulas/padroes/excluirtodas";
             TaxResultVM<string> result = new TaxResultVM<string>();
 
             try
