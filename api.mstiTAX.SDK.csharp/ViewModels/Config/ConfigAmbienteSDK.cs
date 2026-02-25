@@ -9,7 +9,6 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Config
 
         }
 
-
         public ConfigAmbienteSDK(string token, string url)
         {
             Token = token;

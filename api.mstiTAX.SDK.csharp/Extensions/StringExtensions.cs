@@ -13,9 +13,6 @@ namespace api.mstiTAX.SDK.csharp.Extensions
 {
     public static class StringExtensions
     {
-
-
-
         /// <summary>
         /// Obtem uma substring com o tamanho máximo indicado
         /// </summary>
@@ -32,7 +29,6 @@ namespace api.mstiTAX.SDK.csharp.Extensions
             return source.Substring(0, maxLength);
         }
 
-
         /// <summary>
         /// Verifica se uma string é nula, vazia ou espaço em branco
         /// </summary>
@@ -46,7 +42,6 @@ namespace api.mstiTAX.SDK.csharp.Extensions
             }
             return false;
         }
-
 
         /// <summary>
         /// Verifica se uma string não é nula, vazia ou espaço em branco
@@ -79,7 +74,6 @@ namespace api.mstiTAX.SDK.csharp.Extensions
             return text.Substring(0, pos) + replace + text.Substring(pos + search.Length);
         }
 
-
         /// <summary>
         /// Substitui a última ocorrência pelo valor informado
         /// </summary>
@@ -95,7 +89,6 @@ namespace api.mstiTAX.SDK.csharp.Extensions
 
             return text.Remove(place, search.Length).Insert(place, replace);
         }
-
 
         /// <summary>
         /// <para>Substitui uma parte da string, somente se a palavra inteira coincidir com a pesquisa</para> 
@@ -462,8 +455,6 @@ namespace api.mstiTAX.SDK.csharp.Extensions
             return Encoding.ASCII.GetBytes(value);
         }
 
-
-
         /// <summary>
         /// Converte uma string em Base64 para um array de bytes
         /// </summary>
@@ -644,7 +635,6 @@ namespace api.mstiTAX.SDK.csharp.Extensions
             return strInput;
         }
 
-
         /// <summary>
         /// Remove todos os espaços em branco de uma string
         /// </summary>
@@ -659,7 +649,6 @@ namespace api.mstiTAX.SDK.csharp.Extensions
                 .Where(c => !Char.IsWhiteSpace(c))
                 .ToArray());
         }
-
 
         /// <summary>
         /// Remove Caracteres especificos de uma string
