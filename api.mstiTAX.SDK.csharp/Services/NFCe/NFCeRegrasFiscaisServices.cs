@@ -262,47 +262,6 @@ namespace api.mstiTAX.SDK.csharp.Services.NFCe
             }
         }        
 
-        /// <summary>
-        /// Exclui todas as regras padrões da NFC-e.
-        /// </summary>
-        /// <param name="regra"></param>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        public async Task<TaxResultVM<string>> ExcluirRegrasPadroes()
-        {
-            string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais/padroes/excluirtodas";
-
-            TaxResultVM<string> result = new TaxResultVM<string>();
-
-            try
-            {
-                HttpResponseMessage response = await ExecutaDelete(url);
-
-                var resposta = JsonConvert.DeserializeObject<TaxResultVM<string>>(await response.Content.ReadAsStringAsync());
-
-                if (resposta == null)
-                {
-                    result
-                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
-                        .WithMessage("Erro ao excluir regras padrões");
-                }
-                else
-                {
-                    result = resposta;
-                }
-
-                return result;
-            }
-            catch (Exception ex)
-            {
-                string DetalheErro = "";
-                DetalheErro += "Erro ao excluir regras padrões." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
-                DetalheErro += "Url: " + url + "\n";
-
-                throw new Exception(DetalheErro);
-            }
-        }
-
         public async Task<TaxResultVM<RegraFiscalVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
         {
             string url = configAmbienteSDK.URL + "/tax/api/nfce/regrasfiscais";
