@@ -9,12 +9,5 @@ namespace api.mstiTAX.SDK.csharp.Interfaces
     public interface INFSeRegrasFiscaisServices : IImposto<RegraFiscalNFSeVM>
     {
         Task<TaxResultVM<RegraFiscalNFSeVM>> GetAll(RegraFiscalFiltroVM filtro);
-        
-        /// <summary>
-        /// Exclui todas as regras padrões da NFS-e.
-        /// </summary>
-        /// <returns></returns>
-        /// <exception cref="Exception"></exception>
-        Task<TaxResultVM<string>> ExcluirRegrasPadroes();
     }
 }
