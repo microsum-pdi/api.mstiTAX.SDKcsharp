@@ -4,7 +4,6 @@ using api.mstiTAX.SDK.csharp.Interfaces;
 using api.mstiTAX.SDK.csharp.ViewModels;
 using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using api.mstiTAX.SDK.csharp.ViewModels.NFSe;
-using api.mstiTAX.SDK.csharp.ViewModels.Shared;
 using Microsoft.AspNetCore.Mvc;
 using Newtonsoft.Json;
 using System;
@@ -184,7 +183,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFSe
             }
         }
 
-        public async Task<TaxResultVM<RegraFiscalNFSeVM>> GetAll(RegraFiscalFiltroVM filtro)
+        public async Task<TaxResultVM<RegraFiscalNFSeVM>> GetAll(RegraFiscalNFSeFiltroVM filtro)
         {
             string queryString = filtro?.ToQueryString();
 
