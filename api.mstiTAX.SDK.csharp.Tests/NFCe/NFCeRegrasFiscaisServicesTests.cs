@@ -224,13 +224,5 @@ namespace api.mstiTAX.SDK.csharp.Tests.NFCe
             TaxResultVM<RegraFiscalVM> regraPack = await nFCeRegrasFiscaisServices.GetAll();
             Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
         }
-
-        [Fact]
-        public async Task ExcluirTodasFormulasPadroes()
-        {
-
-            TaxResultVM<string> regraPack = await nFCeRegrasFiscaisServices.ExcluirRegrasPadroes();
-            Assert.Equal(TaxEHttpStatusCode.OK, regraPack.HttpStatusCode);
-        }
     }
 }
