@@ -217,10 +217,8 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
         public async Task<TaxResultVM<RegraFiscalVM>> GetAll(RegraFiscalFiltroVM filtro)
         {
             string queryString = filtro?.ToQueryString();
-
             string url = configAmbienteSDK.URL + "/tax/api/nfe/regrasfiscais?" + queryString;
-
-            TaxResultVM<RegraFiscalVM> result = new TaxResultVM<RegraFiscalVM>();
+            var result = new TaxResultVM<RegraFiscalVM>();
 
             try
             {
@@ -230,9 +228,8 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
 
                 if (resposta == null)
                 {
-                    result
-                        .WithStatusCode(TaxEHttpStatusCode.BadRequest)
-                        .WithMessage("Erro ao buscar as Regras Fiscais da NF-e.");
+                    result.WithStatusCode(TaxEHttpStatusCode.BadRequest)
+                          .WithMessage("Erro ao buscar as Regras Fiscais da NF-e.");
                 }
                 else
                 {

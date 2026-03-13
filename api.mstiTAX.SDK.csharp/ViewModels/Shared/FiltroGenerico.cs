@@ -1,6 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Extensions;
 using System;
-using System.Linq;
+using System.Collections.Generic;
 using System.Web;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
@@ -34,25 +34,39 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         {
             try
             {
-                var properties = from p in GetType().GetProperties()
-                                 where p.GetValue(this, null) != null
-                                 && !(p.PropertyType == typeof(string) && string.IsNullOrEmpty(p.GetValue(this, null).ToString()))
-                                 && !(p.PropertyType.IsClass && IsObjectEmpty(p.GetValue(this, null)))
-                                 select p.Name + "=" + HttpUtility.UrlEncode(p.GetValue(this, null).ToString());
-
-                return string.Join("&", properties.ToArray());
+                var properties = GetRecursiveProperties(this);
+                return string.Join("&", properties);
             }
             catch (Exception ex)
             {
-                throw new Exception("Erro ao montar QueryString." + ex.TaxGetAllInnerExceptionMessages());
+                throw new Exception("Erro ao montar QueryString: " + ex.TaxGetAllInnerExceptionMessages());
             }
         }
 
-        private bool IsObjectEmpty(object obj)
+        private List<string> GetRecursiveProperties(object obj, string prefix = "")
         {
-            return obj.GetType().GetProperties().All(p => !p.GetIndexParameters().Any() && (p.GetValue(obj) == null
-                    || (p.PropertyType == typeof(string) && string.IsNullOrEmpty(p.GetValue(obj).ToString()))
-                    || (p.PropertyType.IsClass && IsObjectEmpty(p.GetValue(obj)))));
+            var result = new List<string>();
+            if (obj == null) return result;
+
+            var props = obj.GetType().GetProperties();
+
+            foreach (var it in props)
+            {
+                var value = it.GetValue(obj, null);
+                if (value == null) continue;
+
+                string name = string.IsNullOrEmpty(prefix) ? it.Name : $"{prefix}.{it.Name}";
+
+                if (it.PropertyType == typeof(string) || it.PropertyType.IsValueType)
+                {
+                    if (!(it.PropertyType == typeof(string) && string.IsNullOrWhiteSpace(value.ToString())))
+                        result.Add($"{name}={HttpUtility.UrlEncode(value.ToString())}");
+                }
+                else if (it.PropertyType.IsClass)
+                    result.AddRange(GetRecursiveProperties(value, name));
+            }
+
+            return result;
         }
     }
 }
