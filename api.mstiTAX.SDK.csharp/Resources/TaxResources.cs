@@ -37,6 +37,7 @@
         public const string FormulaViolacaoAtualizacaoResponsavel = "O responsável pela atualização da fórmula, deve ser preenchido com um valor diferente de 'MICROSUM TECNOLOGIA'";
 
         //Mensagens do cadastro de regras
+        public const string RegraDescricaoDuplicada = "Já existe uma regra cadastrada com essa descrição";
         public const string RegraPadraoSimNaoInvalido = "Deve ser informado o valor 'Não' ou 'Sim'";
         public const string NCMPreenchidoIncorretamente = "NCM do item deve possuir até 8 caracteres numéricos";
         public const string ViolacaoRegraPadrao = "Não é possível cadastrar ou editar regras padrões";
