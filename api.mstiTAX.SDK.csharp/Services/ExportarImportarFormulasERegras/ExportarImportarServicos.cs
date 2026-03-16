@@ -14,6 +14,7 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
     public class ExportarImportarServicos : GenericServices, IExportarImportarServicos
     {
         private ConfigAmbienteSDK configAmbienteSDK;
+        private readonly string OBRIGATORIO = "Obrigatório especificar os IDs das regras a serem exportadas";
 
         public ExportarImportarServicos(ConfigAmbienteSDK configAmbienteSDK) : base(configAmbienteSDK)
         {
@@ -25,10 +26,11 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
             if(!payload.RegrasNFe.Any()) 
                 return new TaxResultVM<string>()
                     .WithStatusCode(TaxEHttpStatusCode.BadRequest)
-                    .WithMessage("Obrigatório especificar os IDs das regras a serem exportadas");
+                    .WithMessage(OBRIGATORIO);
 
             payload.RegrasNFCe = new string[] { "-1" };
-            payload.Formulas = new string[] { "-1" };
+            payload.RegrasNFSe = new string[] { "-1" };
+            payload.Formulas   = new string[] { "-1" };
 
             return await Exportar(payload);
         }
@@ -38,10 +40,25 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
             if(!payload.RegrasNFCe.Any()) 
                 return new TaxResultVM<string>()
                     .WithStatusCode(TaxEHttpStatusCode.BadRequest)
-                    .WithMessage("Obrigatório especificar os IDs das regras a serem exportadas");
+                    .WithMessage(OBRIGATORIO);
 
-            payload.RegrasNFe = new string[] { "-1" };
-            payload.Formulas = new string[] { "-1" };
+            payload.RegrasNFe  = new string[] { "-1" };
+            payload.RegrasNFSe = new string[] { "-1" };
+            payload.Formulas   = new string[] { "-1" };
+
+            return await Exportar(payload);
+        }
+
+        public async Task<TaxResultVM<string>> ExportarRegrasNFSe(ExportacaoPayloadVM payload)
+        {
+            if(!payload.RegrasNFSe.Any()) 
+                return new TaxResultVM<string>()
+                    .WithStatusCode(TaxEHttpStatusCode.BadRequest)
+                    .WithMessage(OBRIGATORIO);
+
+            payload.RegrasNFe  = new string[] { "-1" };
+            payload.RegrasNFCe = new string[] { "-1" };
+            payload.Formulas   = new string[] { "-1" };
 
             return await Exportar(payload);
         }
@@ -53,8 +70,9 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
                     .WithStatusCode(TaxEHttpStatusCode.BadRequest)
                     .WithMessage("Obrigatório especificar os IDs das fórmulas a serem exportadas");
 
-            payload.RegrasNFe = new string[] { "-1" };
+            payload.RegrasNFe  = new string[] { "-1" };
             payload.RegrasNFCe = new string[] { "-1" };
+            payload.RegrasNFSe = new string[] { "-1" };
 
             return await Exportar(payload);
         }

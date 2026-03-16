@@ -22,6 +22,11 @@ namespace api.mstiTAX.SDK.csharp.Services.ExportarImportarFormulasERegras
         Task<TaxResultVM<string>> ExportarRegrasNFCe(ExportacaoPayloadVM payload);        
         
         /// <summary>
+        /// Exporta regras da NFS-e com base nos IDs fornecidos no payload.
+        /// </summary>
+        Task<TaxResultVM<string>> ExportarRegrasNFSe(ExportacaoPayloadVM payload);        
+        
+        /// <summary>
         /// Exporta fórmulas com base nos IDs fornecidos no payload.
         /// </summary>
         Task<TaxResultVM<string>> ExportarFormulas(ExportacaoPayloadVM payload);        
