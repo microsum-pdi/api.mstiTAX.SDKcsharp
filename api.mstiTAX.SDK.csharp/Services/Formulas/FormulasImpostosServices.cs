@@ -223,12 +223,9 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
         /// <returns></returns>
         public async Task<TaxResultVM<FormulaImpostoVM>> GetAll(int limit = 100, int skip = 0, string filter = "")
         {
-            string url = configAmbienteSDK.URL + "/tax/api/formulas?$limit=" + limit + "&skip=" + skip;
+            string url = $"{configAmbienteSDK.URL}/tax/api/formulas?$limit={limit}&skip={skip}";
 
-            if (filter != null)
-            {
-                url += "&filter=" + filter;
-            }
+            if (filter != null) url += "&filter=" + filter;
 
             TaxResultVM<FormulaImpostoVM> result = new TaxResultVM<FormulaImpostoVM>();
 
@@ -251,6 +248,46 @@ namespace api.mstiTAX.SDK.csharp.Services.Formulas
 
                 return result;
 
+            }
+            catch (Exception ex)
+            {
+                string DetalheErro = "";
+                DetalheErro += "Erro ao buscar as fórmulas." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
+                DetalheErro += "Url: " + url + "\n";
+
+                throw new Exception(DetalheErro);
+            }
+        }        
+
+        /// <summary>
+        /// Obtem todas as fórmulas de impostos cadastradas
+        /// </summary>
+        /// <returns></returns>
+        public async Task<TaxResultVM<FormulaImpostoVM>> GetAllPadrao(int limit = 100, int skip = 0, string filter = null, string padrao = null)
+        {
+            string url = $"{configAmbienteSDK.URL}/tax/api/formulas?$limit={limit}&skip={skip}";
+
+            if (filter != null) url += "&filter=" + filter;
+            if (padrao != null) url += "&padrao=" + padrao;
+
+            var result = new TaxResultVM<FormulaImpostoVM>();
+
+            try
+            {
+                HttpResponseMessage response = await ExecutaGet(url);
+                var resposta = JsonConvert.DeserializeObject<TaxResultVM<FormulaImpostoVM>>(await response.Content.ReadAsStringAsync());
+
+                if (resposta == null)
+                {
+                    result.WithStatusCode(TaxEHttpStatusCode.BadRequest)
+                          .WithMessage("Erro ao buscar as fórmulas.");
+                }
+                else
+                {
+                    result = resposta;
+                }
+
+                return result;
             }
             catch (Exception ex)
             {

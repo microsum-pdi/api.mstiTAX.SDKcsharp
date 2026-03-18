@@ -11,5 +11,11 @@ namespace api.mstiTAX.SDK.csharp.Interfaces.Formulas
         /// </summary>
         /// <returns></returns>
         Task<TaxResultVM<string>> ExcluirFormulasPadroes();
+
+        /// <summary>
+        /// Obtem todas as fórmulas de impostos cadastradas.
+        /// </summary>
+        /// <returns></returns>
+        Task<TaxResultVM<FormulaImpostoVM>> GetAllPadrao(int limit = 100, int skip = 0, string filter = "", string padrao = "");
     }
 }
