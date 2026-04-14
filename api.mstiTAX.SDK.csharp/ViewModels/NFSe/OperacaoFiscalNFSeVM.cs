@@ -333,5 +333,56 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
         /// </summary>
         [JsonProperty(PropertyName = "@trib_totTrib_vTotTrib_vTotTribMun")]
         public double @trib_totTrib_vTotTrib_vTotTribMun { get; set; }
+
+        #region IBSCBS
+        /// <summary>
+        /// Código de Situação Tributária do IBS e da CBS
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_Valores_Trib_gIBSCBS_CST")]
+        public string @IBSCBS_Valores_Trib_gIBSCBS_CST { get; set; }
+
+        /// <summary>
+        /// Código de Classificação Tributária do IBS e da CBS
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_Valores_Trib_gIBSCBS_cClassTrib")]
+        public string @IBSCBS_Valores_Trib_gIBSCBS_cClassTrib { get; set; }
+
+        /// <summary>
+        /// Código e classificação do crédito presumido: IBS e CBS
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_Valores_Trib_gIBSCBS_cCredPres")]
+        public string @IBSCBS_Valores_Trib_gIBSCBS_cCredPres { get; set; }
+
+        /// <summary>
+        /// Código de Situação Tributária do IBS e da CBS de tributação regular
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_Valores_Trib_gIBSCBS_gTribRegular_CSTReg")]
+        public string @IBSCBS_Valores_Trib_gIBSCBS_gTribRegular_CSTReg { get; set; }
+
+        /// <summary>
+        /// Código da Classificação Tributária do IBS e da CBS de tributação regular
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_Valores_Trib_gIBSCBS_gTribRegular_cClassTribReg")]
+        public string @IBSCBS_Valores_Trib_gIBSCBS_gTribRegular_cClassTribReg { get; set; }
+
+        /// <summary>
+        /// Percentual de diferimento para o IBS estadual
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_Valores_Trib_gIBSCBS_gDif_pDifUF")]
+        public double @IBSCBS_Valores_Trib_gIBSCBS_gDif_pDifUF { get; set; }
+
+        /// <summary>
+        /// Percentual de diferimento para o IBS municipal
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_Valores_Trib_gIBSCBS_gDif_pDifMun")]
+        public double @IBSCBS_Valores_Trib_gIBSCBS_gDif_pDifMun { get; set; }
+
+        /// <summary>
+        /// Percentual de diferimento para a CBS         
+        /// </summary>
+        [JsonProperty(PropertyName = "@IBSCBS_Valores_Trib_gIBSCBS_gDif_pDifCBS")]
+        public double @IBSCBS_Valores_Trib_gIBSCBS_gDif_pDifCBS { get; set; }
+        #endregion
+
     }
 }
