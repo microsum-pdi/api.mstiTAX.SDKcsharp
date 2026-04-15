@@ -277,8 +277,7 @@ namespace api.mstiTAX.SDK.csharp.Services.NFe
             }
             catch (Exception ex)
             {
-                string DetalheErro = "";
-                DetalheErro += "Erro ao buscar as Regras Fiscais da NF-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
+                string DetalheErro = "Erro ao buscar as Regras Fiscais da NF-e." + " - " + ex.TaxGetAllInnerExceptionMessages() + "\n";
                 DetalheErro += "Url: " + url + "\n";
 
                 throw new Exception(DetalheErro);
