@@ -360,3 +360,4 @@ var resultNFe = await NFeImpostosServices.CalcularImpostos(operacao);
 Ao analisar a resposta dessa operação, é possível ver quais Regras Fiscais foram aplicadas em cada um dos Itens da Operação Comercial e quais Regras foram aplicadas de forma global.  Além disso, na resposta também é possível ver os valores de cada imposto calculado por item assim como os totais.
 
 Para um entendimento melhor das entidades usadas, foi deixado um breve resumo de cada campo em cada ViewModel usada nos serviços.
+
