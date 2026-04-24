@@ -139,7 +139,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double vFCPSTRet { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_qBCMono - Valor total da quantidade tributada do ICMS monofásico próprio [W06b]
+        /// @ICMSTot_qBCMono - Valor total da quantidade tributada do ICMS monofásico próprio [W06b.1]
         /// </summary>
         public double qBCMono { get; set; } = 0;
 
@@ -149,7 +149,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double vICMSMono { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_qBCMonoReten - Valor total da quantidade tributada do ICMS monofásico sujeito a retenção [W06c]
+        /// @ICMSTot_qBCMonoReten - Valor total da quantidade tributada do ICMS monofásico sujeito a retenção [W06c.1]
         /// </summary>
         public double qBCMonoReten { get; set; } = 0;
 
@@ -159,7 +159,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double vICMSMonoReten { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_qBCMonoRet - Valor total da quantidade tributada do ICMS monofásico retido anteriormente [W06d]
+        /// @ICMSTot_qBCMonoRet - Valor total da quantidade tributada do ICMS monofásico retido anteriormente [W06d.1]
         /// </summary>
         public double qBCMonoRet { get; set; } = 0;
 
