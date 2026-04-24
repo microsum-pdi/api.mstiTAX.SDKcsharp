@@ -13,7 +13,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// NCM - Nomenclatura Comum no Mercosul
         /// </summary>
         [JsonProperty(Order = 1)]
-        public string NCM { get; set; }
+        public List<string> NCM { get; set; }
 
         /// <summary>
         /// ANP - Código do produto na Agência Nacional de Petróleo
@@ -27,7 +27,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// <returns></returns>
         public bool AlgumCampoPreenchido()
         {
-            if (!string.IsNullOrEmpty(NCM)) return true;
+            if (NCM != null) return true;
             if (ANP?.Any() ?? false) return true;
             return false;
         }
