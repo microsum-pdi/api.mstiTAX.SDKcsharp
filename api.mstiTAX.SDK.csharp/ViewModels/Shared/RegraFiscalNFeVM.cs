@@ -42,7 +42,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         ""naturezaDaOperacao"": ""Venda de produtos""
   },
 ""ItemFiscal"":{
-        ""NCM"": """",
+        ""NCM"": [""01022990"", ""01022980""],
         ""ANP"": [""123"", ""456""]
   },
 ""Manipuladores"": [
