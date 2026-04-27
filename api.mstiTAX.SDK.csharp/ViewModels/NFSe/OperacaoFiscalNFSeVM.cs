@@ -50,38 +50,38 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
         /// <summary>
         /// Valor da Base de Cálculo do PIS/COFINS
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_vBCPisCofins")]
-        public double @trib_tribNac_piscofins_vBCPisCofins { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_vBCPisCofins")]
+        public double @trib_tribFed_piscofins_vBCPisCofins { get; set; }
 
         /// <summary>
         /// Valor do PIS
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_vPis")]
-        public double @trib_tribNac_piscofins_vPis { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_vPis")]
+        public double @trib_tribFed_piscofins_vPis { get; set; }
 
         /// <summary>
         /// Valor da COFINS
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_vCofins")]
-        public double @trib_tribNac_piscofins_vCofins { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_vCofins")]
+        public double @trib_tribFed_piscofins_vCofins { get; set; }
 
         /// <summary>
         /// Valor da Retenção da Contribuição Previdenciária (INSS)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_vRetCP")]
-        public double @trib_tribNac_vRetCP { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_vRetCP")]
+        public double @trib_tribFed_vRetCP { get; set; }
 
         /// <summary>
         /// Valor da Retenção do Imposto de Renda Retido na Fonte (IRRF)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_vRetIRRF")]
-        public double @trib_tribNac_vRetIRRF { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_vRetIRRF")]
+        public double @trib_tribFed_vRetIRRF { get; set; }
 
         /// <summary>
         /// Valor da Retenção da Contribuição Social sobre o Lucro Líquido (CSLL)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_vRetCSLL")]
-        public double @trib_tribNac_vRetCSLL { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_vRetCSLL")]
+        public double @trib_tribFed_vRetCSLL { get; set; }
 
         /// <summary>
         /// Valor total de tributos federais (PIS/COFINS, INSS, IRRF, CSLL)
@@ -231,38 +231,38 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
         /// <summary>
         /// Código de Situação Tributária (CST) do PIS/COFINS (00 a 09)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_CST")]
-        public string @trib_tribNac_piscofins_CST { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_CST")]
+        public string @trib_tribFed_piscofins_CST { get; set; }
 
         /// <summary>
         /// Valor da Base de Cálculo do PIS/COFINS
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_vBCPisCofins")]
-        public double @trib_tribNac_piscofins_vBCPisCofins { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_vBCPisCofins")]
+        public double @trib_tribFed_piscofins_vBCPisCofins { get; set; }
 
         /// <summary>
         /// Alíquota do PIS (em percentual)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_pAliqPis")]
-        public double @trib_tribNac_piscofins_pAliqPis { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_pAliqPis")]
+        public double @trib_tribFed_piscofins_pAliqPis { get; set; }
 
         /// <summary>
         /// Alíquota da COFINS (em percentual)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_pAliqCofins")]
-        public double @trib_tribNac_piscofins_pAliqCofins { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_pAliqCofins")]
+        public double @trib_tribFed_piscofins_pAliqCofins { get; set; }
 
         /// <summary>
         /// Valor do PIS
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_vPis")]
-        public double @trib_tribNac_piscofins_vPis { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_vPis")]
+        public double @trib_tribFed_piscofins_vPis { get; set; }
 
         /// <summary>
         /// Valor da COFINS
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_vCofins")]
-        public double @trib_tribNac_piscofins_vCofins { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_vCofins")]
+        public double @trib_tribFed_piscofins_vCofins { get; set; }
 
         /// <summary>
         /// Tipo de retenção do PIS/COFINS
@@ -271,26 +271,26 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
         /// <para>1 - Retido</para>
         /// <para>2 - Não Retido</para>
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_piscofins_tpRetPisCofins")]
-        public string @trib_tribNac_piscofins_tpRetPisCofins { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_tpRetPisCofins")]
+        public string @trib_tribFed_piscofins_tpRetPisCofins { get; set; }
 
         /// <summary>
         /// Valor da Retenção da Contribuição Previdenciária (INSS)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_vRetCP")]
-        public double @trib_tribNac_vRetCP { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_vRetCP")]
+        public double @trib_tribFed_vRetCP { get; set; }
 
         /// <summary>
         /// Valor da Retenção do Imposto de Renda Retido na Fonte (IRRF)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_vRetIRRF")]
-        public double @trib_tribNac_vRetIRRF { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_vRetIRRF")]
+        public double @trib_tribFed_vRetIRRF { get; set; }
 
         /// <summary>
         /// Valor da Retenção da Contribuição Social sobre o Lucro Líquido (CSLL)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribNac_vRetCSLL")]
-        public double @trib_tribNac_vRetCSLL { get; set; }
+        [JsonProperty(PropertyName = "@trib_tribFed_vRetCSLL")]
+        public double @trib_tribFed_vRetCSLL { get; set; }
 
         /// <summary>
         /// Percentual total de tributos federais
