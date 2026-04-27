@@ -32,74 +32,74 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.NFSe
         /// <summary>
         /// Valor da base de cálculo do ISSQN
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribMun_vBCISSQN")]
-        public double @trib_tribMun_vBCISSQN { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_tribMun_vBCISSQN")]
+        public double @Total_trib_tribMun_vBCISSQN { get; set; }
 
         /// <summary>
         /// Valor do ISSQN
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribMun_vISSQN")]
-        public double @trib_tribMun_vISSQN { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_tribMun_vISSQN")]
+        public double @Total_trib_tribMun_vISSQN { get; set; }
 
         /// <summary>
         /// Valor de redução da base de cálculo do benefício municipal
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribMun_BM_vRedBCBM")]
-        public double @trib_tribMun_BM_vRedBCBM { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_tribMun_BM_vRedBCBM")]
+        public double @Total_trib_tribMun_BM_vRedBCBM { get; set; }
 
         /// <summary>
         /// Valor da Base de Cálculo do PIS/COFINS
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_vBCPisCofins")]
-        public double @trib_tribFed_piscofins_vBCPisCofins { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_tribFed_piscofins_vBCPisCofins")]
+        public double @Total_trib_tribFed_piscofins_vBCPisCofins { get; set; }
 
         /// <summary>
         /// Valor do PIS
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_vPis")]
-        public double @trib_tribFed_piscofins_vPis { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_tribFed_piscofins_vPis")]
+        public double @Total_trib_tribFed_piscofins_vPis { get; set; }
 
         /// <summary>
         /// Valor da COFINS
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribFed_piscofins_vCofins")]
-        public double @trib_tribFed_piscofins_vCofins { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_tribFed_piscofins_vCofins")]
+        public double @Total_trib_tribFed_piscofins_vCofins { get; set; }
 
         /// <summary>
         /// Valor da Retenção da Contribuição Previdenciária (INSS)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribFed_vRetCP")]
-        public double @trib_tribFed_vRetCP { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_tribFed_vRetCP")]
+        public double @Total_trib_tribFed_vRetCP { get; set; }
 
         /// <summary>
         /// Valor da Retenção do Imposto de Renda Retido na Fonte (IRRF)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribFed_vRetIRRF")]
-        public double @trib_tribFed_vRetIRRF { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_tribFed_vRetIRRF")]
+        public double @Total_trib_tribFed_vRetIRRF { get; set; }
 
         /// <summary>
         /// Valor da Retenção da Contribuição Social sobre o Lucro Líquido (CSLL)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_tribFed_vRetCSLL")]
-        public double @trib_tribFed_vRetCSLL { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_tribFed_vRetCSLL")]
+        public double @Total_trib_tribFed_vRetCSLL { get; set; }
 
         /// <summary>
         /// Valor total de tributos federais (PIS/COFINS, INSS, IRRF, CSLL)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_totTrib_vTotTrib_vTotTribFed")]
-        public double @trib_totTrib_vTotTrib_vTotTribFed { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_totTrib_vTotTrib_vTotTribFed")]
+        public double @Total_trib_totTrib_vTotTrib_vTotTribFed { get; set; }
 
         /// <summary>
         /// Valor total de tributos estaduais
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_totTrib_vTotTrib_vTotTribEst")]
-        public double @trib_totTrib_vTotTrib_vTotTribEst { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_totTrib_vTotTrib_vTotTribEst")]
+        public double @Total_trib_totTrib_vTotTrib_vTotTribEst { get; set; }
 
         /// <summary>
         /// Valor total de tributos municipais (ISSQN)
         /// </summary>
-        [JsonProperty(PropertyName = "@trib_totTrib_vTotTrib_vTotTribMun")]
-        public double @trib_totTrib_vTotTrib_vTotTribMun { get; set; }
+        [JsonProperty(PropertyName = "@Total_trib_totTrib_vTotTrib_vTotTribMun")]
+        public double @Total_trib_totTrib_vTotTrib_vTotTribMun { get; set; }
     }
 
     [ComVisible(true)]
