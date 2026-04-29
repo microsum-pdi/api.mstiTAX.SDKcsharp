@@ -84,147 +84,147 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     public class ICMSTot
     {
         /// <summary>
-        /// @ICMSTot_vBC - Base de cálculo do ICMS
+        /// @ICMSTot_vBC - Base de cálculo do ICMS [W03]
         /// </summary>
         public double vBC { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vICMS - Valor total do ICMS
+        /// @ICMSTot_vICMS - Valor total do ICMS [W04]
         /// </summary>
         public double vICMS { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vICMSDeson - Valor total do ICMS desonerado
+        /// @ICMSTot_vICMSDeson - Valor total do ICMS desonerado [W04a]
         /// </summary>
         public double vICMSDeson { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vFCPUFDest - Valor total do ICMS relativo ao Fundo de Combate à Pobreza (FCP) para a UF de destino
+        /// @ICMSTot_vFCPUFDest - Valor total do ICMS relativo ao Fundo de Combate à Pobreza (FCP) para a UF de destino [W04c]
         /// </summary>
         public double vFCPUFDest { get; set; }
 
         /// <summary>
-        /// @ICMSTot_vICMSUFDest - Valor total do ICMS de partilha para a UF do destinatário
+        /// @ICMSTot_vICMSUFDest - Valor total do ICMS de partilha para a UF do destinatário [W04e]
         /// </summary>
         public double vICMSUFDest { get; set; }
 
         /// <summary>
-        /// @ICMSTot_vICMSUFRemet - Valor total do ICMS de partilha para a UF do remetente
+        /// @ICMSTot_vICMSUFRemet - Valor total do ICMS de partilha para a UF do remetente [W04g]
         /// </summary>
         public double vICMSUFRemet { get; set; }
 
         /// <summary>
-        /// @ICMSTot_vFCP - Valor total do FCP (Fundo de Combate à Pobreza)
+        /// @ICMSTot_vFCP - Valor total do FCP (Fundo de Combate à Pobreza) [W04h]
         /// </summary>
         public double vFCP { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vBCST - Base de cálculo do ICMS de Substituição Tributária
+        /// @ICMSTot_vBCST - Base de cálculo do ICMS de Substituição Tributária [W05]
         /// </summary>
         public double vBCST { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vST - Valor total do ICMS de Substituição Tributária
+        /// @ICMSTot_vST - Valor total do ICMS de Substituição Tributária [W06]
         /// </summary>
         public double vST { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vFCPST - Valor total do FCP (Fundo de Combate à Pobreza) retido por substituição tributária
+        /// @ICMSTot_vFCPST - Valor total do FCP (Fundo de Combate à Pobreza) retido por substituição tributária [W06a]
         /// </summary>
         public double vFCPST { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vFCPSTRet - Valor total do FCP (Fundo de Combate à Pobreza) retido anteriormente por substituição tributária
+        /// @ICMSTot_vFCPSTRet - Valor total do FCP (Fundo de Combate à Pobreza) retido anteriormente por substituição tributária [W06b]
         /// </summary>
         public double vFCPSTRet { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_qBCMono - Valor total da quantidade tributada do ICMS monofásico próprio
+        /// @ICMSTot_qBCMono - Valor total da quantidade tributada do ICMS monofásico próprio [W06b.1]
         /// </summary>
         public double qBCMono { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vICMSMono - Valor total do ICMS monofásico próprio
+        /// @ICMSTot_vICMSMono - Valor total do ICMS monofásico próprio [W06c]
         /// </summary>
         public double vICMSMono { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_qBCMonoReten - Valor total da quantidade tributada do ICMS monofásico sujeito a retenção
+        /// @ICMSTot_qBCMonoReten - Valor total da quantidade tributada do ICMS monofásico sujeito a retenção [W06c.1]
         /// </summary>
         public double qBCMonoReten { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vICMSMonoReten - Valor total do ICMS monofásico sujeito a retenção
+        /// @ICMSTot_vICMSMonoReten - Valor total do ICMS monofásico sujeito a retenção [W06d]
         /// </summary>
         public double vICMSMonoReten { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_qBCMonoRet - Valor total da quantidade tributada do ICMS monofásico retido anteriormente
+        /// @ICMSTot_qBCMonoRet - Valor total da quantidade tributada do ICMS monofásico retido anteriormente [W06d.1]
         /// </summary>
         public double qBCMonoRet { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vICMSMonoRet - Valor do ICMS monofásico retido anteriormente
+        /// @ICMSTot_vICMSMonoRet - Valor do ICMS monofásico retido anteriormente [W06e]
         /// </summary>
         public double vICMSMonoRet { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vProd - Valor total dos produtos e serviços
+        /// @ICMSTot_vProd - Valor total dos produtos e serviços [W07]
         /// </summary>
         public double vProd { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vFrete - Valor total do frete
+        /// @ICMSTot_vFrete - Valor total do frete [W08]
         /// </summary>
         public double vFrete { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vSeg - Valor total do seguro
+        /// @ICMSTot_vSeg - Valor total do seguro [W09]
         /// </summary>
         public double vSeg { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vDesc - Valor total do desconto
+        /// @ICMSTot_vDesc - Valor total do desconto [W10]
         /// </summary>
         public double vDesc { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vII - Valor total do II (Imposto de Importação)
+        /// @ICMSTot_vII - Valor total do II (Imposto de Importação) [W11]
         /// </summary>
         public double vII { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vIPI - Valor total do IPI
+        /// @ICMSTot_vIPI - Valor total do IPI [W12]
         /// </summary>
         public double vIPI { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vIPIDevol - Valor total do IPI devolvido. Deve ser informado quando preenchido o Grupo Tributos Devolvidos na emissão de nota finNFe=4 (devolução) nas operações com não contribuintes do IPI. Corresponde ao total da soma dos campos id: UA04.
+        /// @ICMSTot_vIPIDevol - Valor total do IPI devolvido. Deve ser informado quando preenchido o Grupo Tributos Devolvidos na emissão de nota finNFe=4 (devolução) nas operações com não contribuintes do IPI. Corresponde ao total da soma dos campos id: UA04. [W12a]
         /// </summary>
         public double vIPIDevol { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vPIS - Valor total do PIS
+        /// @ICMSTot_vPIS - Valor total do PIS [W13]
         /// </summary>
         public double vPIS { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vCOFINS - Valor total do COFINS
+        /// @ICMSTot_vCOFINS - Valor total do COFINS [W14]
         /// </summary>
         public double vCOFINS { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vOutro - Outras Despesas acessórias
+        /// @ICMSTot_vOutro - Outras Despesas acessórias [W15]
         /// </summary>
         public double vOutro { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vNF - Valor total da NF-e
+        /// @ICMSTot_vNF - Valor total da NF-e [W16]
         /// </summary>
         public double vNF { get; set; } = 0;
 
         /// <summary>
-        /// @ICMSTot_vTotTrib - Valor estimado total de impostos federais, estaduais e municipais
+        /// @ICMSTot_vTotTrib - Valor estimado total de impostos federais, estaduais e municipais [W16a]
         /// </summary>
         public double vTotTrib { get; set; } = 0;
     }
@@ -238,62 +238,62 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     public class ISSQNtot
     {
         /// <summary>
-        /// @ISSQNtot_vServ - Valor total dos serviços sob não-incidência ou não tributados pelo ICMS
+        /// @ISSQNtot_vServ - Valor total dos serviços sob não-incidência ou não tributados pelo ICMS [W18]
         /// </summary>
         public double vServ { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_vBC - Base de cálculo do ISS
+        /// @ISSQNtot_vBC - Base de cálculo do ISS [W19]
         /// </summary>
         public double vBC { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_vISS - Valor total do ISS
+        /// @ISSQNtot_vISS - Valor total do ISS [W20]
         /// </summary>
         public double vISS { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_vPIS - Valor do PIS sobre serviços
+        /// @ISSQNtot_vPIS - Valor do PIS sobre serviços [W21]
         /// </summary>
         public double vPIS { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_vCOFINS - Valor do COFINS sobre serviços
+        /// @ISSQNtot_vCOFINS - Valor do COFINS sobre serviços [W22]
         /// </summary>
         public double vCOFINS { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_dCompet - Data da prestação do serviço (AAAA-MM-DD)
+        /// @ISSQNtot_dCompet - Data da prestação do serviço (AAAA-MM-DD) [W22a]
         /// </summary>
         public string dCompet { get; set; } = "";
 
         /// <summary>
-        /// @ISSQNtot_vDeducao - Valor dedução para redução da base de cálculo
+        /// @ISSQNtot_vDeducao - Valor dedução para redução da base de cálculo [W22b]
         /// </summary>
         public double vDeducao { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_vOutro - Valor outras retenções
+        /// @ISSQNtot_vOutro - Valor outras retenções [W22c]
         /// </summary>
         public double vOutro { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_vDescIncond - Valor desconto incondicionado
+        /// @ISSQNtot_vDescIncond - Valor desconto incondicionado [W22d]
         /// </summary>
         public double vDescIncond { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_vDescCond - Valor desconto condicionado
+        /// @ISSQNtot_vDescCond - Valor desconto condicionado [UW22e10]
         /// </summary>
         public double vDescCond { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_vISSRet - Valor total da retenção de ISS
+        /// @ISSQNtot_vISSRet - Valor total da retenção de ISS [W22f]
         /// </summary>
         public double vISSRet { get; set; } = 0;
 
         /// <summary>
-        /// @ISSQNtot_cRegTrib - Código do regime especial de tributação
+        /// @ISSQNtot_cRegTrib - Código do regime especial de tributação [W22g]
         /// </summary>
         public int cRegTrib { get; set; } = 0;
     }
@@ -459,7 +459,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public class ImpostoDevolVM
         {
             /// <summary>
-            /// Percentual de mercadoria devolvida
+            /// Percentual de mercadoria devolvida [UA02]
             /// </summary>
             public string pDevol { get; set; }
 
@@ -477,7 +477,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
             public class IPIDevolVM
             {
                 /// <summary>
-                /// Valor do IPI devolvido
+                /// Valor do IPI devolvido [UA04]
                 /// </summary>
                 public string vIPIDevol { get; set; }
             }
