@@ -108,6 +108,16 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         public double @ICMS_pRedBC { get; set; }
 
         /// <summary>
+        /// N14a - cBenefRBC - Código de Benefício Fiscal na UF aplicado ao item quando houver RBC.
+        /// <para></para>
+        /// 
+        /// Código de Benefício Fiscal utilizado pela UF, aplicado ao item quando houver RBC. 
+        /// Obs.: Deve ser utilizado o mesmo código adotado na EFD e outras declarações, nas UF que o exigem
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_cBenefRBC")]
+        public double @ICMS_cBenefRBC { get; set; }
+
+        /// <summary>
         /// Valor do ICMS desonerado [N28a]
         /// </summary>
         [JsonProperty(PropertyName = "@ICMS_vICMSDeson")]
@@ -130,6 +140,17 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary> 
         [JsonProperty(PropertyName = "@ICMS_motDesICMS")]
         public string @ICMS_motDesICMS { get; set; }
+
+        /// <summary>
+        /// N28b - indDeduzDeson - Indica se o valor do ICMS desonerado (vICMSDeson) deduz do valor do item (vProd).
+        /// <para></para> 
+        /// 
+        /// O campo só pode ser preenchido com: 
+        /// <para>0 - Valor do ICMS desonerado(vICMSDeson) não deduz do valor do item(vProd) / total da NF-e</para> 
+        /// <para>1 - Valor do ICMS desonerado(vICMSDeson) deduz do valor do item(vProd) / total da NF-e</para> 
+        /// </summary>
+        [JsonProperty(PropertyName = "@ICMS_indDeduzDeson")]
+        public string @ICMS_indDeduzDeson { get; set; }
 
         /// <summary>
         /// Valor da base de cálculo do ICMS [N15]
