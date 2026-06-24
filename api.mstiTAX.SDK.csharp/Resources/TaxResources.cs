@@ -64,6 +64,7 @@
         public const string RegraSalvarFalhaNoProcessamento = "Houve um erro ao tentar executar o processamento da regra fiscal";
         public const string RegraPadraoExcluirFalha = "Não é possível excluir uma regra padrão.";
         public const string RegraViolacaoAtualizacaoResponsavel = "O responsável pela atualização da regra, deve ser preenchido com um valor diferente de 'MICROSUM TECNOLOGIA'";
+        public const string RegraNaoPodeEvitarASiMesma = "Uma regra não pode evitar a si mesma. Verifique a lista de exceções (EvitarRegras).";
 
         //Validações das aplicações de regras
         public const string SemRegrasDoTipoAliquota = "Não é possível calcular impostos, pois não foi encontrada nenhuma regra de manipulação de alíquotas, compatível com a operação comercial";
