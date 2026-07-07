@@ -420,6 +420,18 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// </summary>
         public double gMono_vCBSMonoRet { get; set; } = 0;
         #endregion
+
+        #region Grupo total do Estorno de Crédito - gEstornoCred - [W59e]
+        /// <summary>
+        /// @IBSCBSTot_gEstornoCred_vIBSEstCred - Valor total do IBS estornado - vIBSEstCred [W59f]
+        /// </summary>
+        public double gEstornoCred_vIBSEstCred { get; set; } = 0;
+
+        /// <summary>
+        /// @IBSCBSTot_gEstornoCred_vCBSEstCred - Valor total da CBS estornada - vCBSEstCred [W59g]
+        /// </summary>
+        public double gEstornoCred_vCBSEstCred { get; set; } = 0;
+        #endregion
     }
 
     [ComVisible(true)]
