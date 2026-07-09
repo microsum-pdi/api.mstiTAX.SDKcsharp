@@ -1,5 +1,6 @@
 ﻿using api.mstiTAX.SDK.csharp.Enums;
 using System;
+using System.Collections.Generic;
 
 namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
 {
@@ -64,6 +65,26 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
         /// Regra à ser evitada
         /// </summary>
         public string EvitarRegra { get; set; } = "";
+
+        public List<string> Validar()
+        {
+            var messages = new List<string>();
+
+            if (ItemFiscal != null)
+            {
+                // Validar o código NCM. Se preenchido, deve ser apenas um código NCM numérico, de 1 até 8 caracteres
+                if (!string.IsNullOrWhiteSpace(ItemFiscal.NCM) && (!long.TryParse(ItemFiscal.NCM, out _) || ItemFiscal.NCM.Length > 8))
+                {
+                    messages.Add("O código NCM deve ser numérico e ter no máximo 8 caracteres.");
+                }
+                // Validar o código ANP. Se preenchido, deve ser apenas um código ANP numérico, de 1 até 9 caracteres
+                if (!string.IsNullOrWhiteSpace(ItemFiscal.ANP) && (!long.TryParse(ItemFiscal.ANP, out _) || ItemFiscal.ANP.Length > 9))
+                {
+                    messages.Add("O código ANP deve ser numérico e ter no máximo 9 caracteres.");
+                }
+            }
+            return messages;
+        }
     }
 
     public class ManipuladorFiltroVM
@@ -198,12 +219,12 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Shared
     public class ItemFiscalRegraFiltroVM
     {
         /// <summary>
-        /// NCM - Nomenclatura Comum no Mercosul
+        /// NCM - Nomenclatura Comum no Mercosul. Informar apenas um código NCM. Podendo ser completo ou apenas o início do código
         /// </summary>
         public string NCM { get; set; } = "";
 
         /// <summary>
-        /// ANP - Código do produto na Agência Nacional de Petróleo
+        /// ANP - Código do produto na Agência Nacional de Petróleo. Informar apenas um código ANP. Podendo ser completo ou apenas o início do código
         /// </summary>
         public string ANP { get; set; } = "";
     }
