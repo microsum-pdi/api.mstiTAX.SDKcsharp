@@ -17,7 +17,7 @@ namespace api.mstiTAX.SDK.csharp.Services
 
         public BaseRetryRequestService(ConfigAmbienteSDK _configAmbienteSDK)
         {
-            Trace.Assert(_configAmbienteSDK == null, ConfigAmbienteSDK.DEFAULT_MESSAGE_CONFIG_REQUERID);
+            Trace.Assert(_configAmbienteSDK == null, ConfigAmbienteSDK.DEFAULT_MESSAGE_CONFIG_REQUIRED);
 
             configAmbienteSDK = _configAmbienteSDK;
 

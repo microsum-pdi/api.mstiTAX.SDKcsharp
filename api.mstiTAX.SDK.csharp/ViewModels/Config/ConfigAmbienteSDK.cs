@@ -5,7 +5,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Config
 {
     public class ConfigAmbienteSDK
     {
-        public static readonly string DEFAULT_MESSAGE_CONFIG_REQUERID = "Necessário executar a configuração do ambiente (ConfigAmbienteSDKServices.ConfigurarAmbiente(new ConfigAmbienteSDK())), antes de comunicar com a API ami.TAX.";
+        public static readonly string DEFAULT_MESSAGE_CONFIG_REQUIRED = "Necessário executar a configuração do ambiente (ConfigAmbienteSDKServices.ConfigurarAmbiente(new ConfigAmbienteSDK())), antes de comunicar com a API ami.TAX.";
 
         /// <summary>
         /// Token de acesso do cliente da API.
@@ -38,7 +38,7 @@ namespace api.mstiTAX.SDK.csharp.ViewModels.Config
         public void VerificaConfiguracaoAmbiente()
         {
             if (string.IsNullOrEmpty(Token) || string.IsNullOrEmpty(URL))
-                throw new Exception(DEFAULT_MESSAGE_CONFIG_REQUERID);
+                throw new Exception(DEFAULT_MESSAGE_CONFIG_REQUIRED);
         }
     }
 }
