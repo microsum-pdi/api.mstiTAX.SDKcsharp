@@ -1,43 +1,16 @@
-﻿using api.mstiTAX.SDK.csharp.Extensions;
-using api.mstiTAX.SDK.csharp.ViewModels.Config;
-using Newtonsoft.Json;
-using System;
+﻿using api.mstiTAX.SDK.csharp.ViewModels.Config;
 using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Threading.Tasks;
 
 namespace api.mstiTAX.SDK.csharp.Services
 {
-    public class GenericServices
+    public class GenericServices : BaseRetryRequestService
     {
-        public readonly HttpClient _httpClient;
-
-        private ConfigAmbienteSDK configAmbienteSDK;
-
-        public GenericServices(ConfigAmbienteSDK configAmbienteSDK)
-        {
-            this.configAmbienteSDK = configAmbienteSDK;
-
-            if (configAmbienteSDK.HttpClient == null)
-            {
-                _httpClient = new HttpClient();
-            }
-            else
-            {
-                _httpClient = configAmbienteSDK.HttpClient;
-            }
-        }
+        public GenericServices(ConfigAmbienteSDK configAmbienteSDK): base(configAmbienteSDK) { }
 
         protected async Task<HttpResponseMessage> ExecutaPut<T>(T dados, string url)
         {
-            VerificaConfiguracaoAmbiente();
-            var request = new HttpRequestMessage(new HttpMethod("PUT"), url);
-            request.Headers.TryAddWithoutValidation("x-api-key", configAmbienteSDK.Token);
-            request.Content = new StringContent(JsonConvert.SerializeObject(dados));
-            request.Content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/json");
-
-            HttpResponseMessage response = await _httpClient.SendAsync(request);
-            return response;
+            return await SendRequestWithRetry(HttpMethod.Put, url, dados);
         }
 
         /// <summary>
@@ -48,58 +21,22 @@ namespace api.mstiTAX.SDK.csharp.Services
         /// <returns></returns>
         public async Task<HttpResponseMessage> ExecutaPostMultiPartFormAsync(string url, MultipartFormDataContent form)
         {
-            VerificaConfiguracaoAmbiente();
-            _httpClient.DefaultRequestHeaders.Accept.Clear();
-            _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            _httpClient.AddXApiKey(configAmbienteSDK.Token);
-
-            HttpResponseMessage response = await _httpClient.PostAsync(url, form);
-
-            return response;
+            return await ExecutaPost(form, url);
         }
 
         protected async Task<HttpResponseMessage> ExecutaPost<T>(T dados, string url)
         {
-            VerificaConfiguracaoAmbiente();
-            var request = new HttpRequestMessage(new HttpMethod("POST"), url);
-            request.Headers.TryAddWithoutValidation("x-api-key", configAmbienteSDK.Token);
-            request.Content = new StringContent(JsonConvert.SerializeObject(dados));
-            request.Content.Headers.ContentType = MediaTypeHeaderValue.Parse("application/json");
-
-            HttpResponseMessage response = await _httpClient.SendAsync(request);
-            return response;
+            return await SendRequestWithRetry(HttpMethod.Post, url, dados);
         }
 
         protected async Task<HttpResponseMessage> ExecutaGet(string url)
         {
-            VerificaConfiguracaoAmbiente();
-            _httpClient.DefaultRequestHeaders.Accept.Clear();
-            _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            _httpClient.AddXApiKey(configAmbienteSDK.Token);
-
-            HttpResponseMessage response = await _httpClient.GetAsync(url);
-            return response;
+            return await SendRequestWithRetry(HttpMethod.Get, url);
         }
 
         protected async Task<HttpResponseMessage> ExecutaDelete(string url)
         {
-            VerificaConfiguracaoAmbiente();
-            _httpClient.DefaultRequestHeaders.Accept.Clear();
-            _httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-            _httpClient.AddXApiKey(configAmbienteSDK.Token);
-
-            HttpResponseMessage response = await _httpClient.DeleteAsync(url);
-            return response;
-        }
-
-        private void VerificaConfiguracaoAmbiente()
-        {
-            if (configAmbienteSDK == null ||
-               string.IsNullOrEmpty(configAmbienteSDK?.Token) ||
-               string.IsNullOrEmpty(configAmbienteSDK?.URL))
-            {
-                throw new Exception("Necessário executar a configuração do ambiente (ConfigAmbienteSDKServices.ConfigurarAmbiente(new ConfigAmbienteSDK())), antes de comunicar com a API ami.TAX.");
-            }
+            return await SendRequestWithRetry(HttpMethod.Delete, url);
         }
     }
 }
